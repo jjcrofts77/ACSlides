@@ -1,554 +1,591 @@
 <!DOCTYPE html>
-<html>
+<!--
+  PROTOTYPE restyle of AC1L1.html (Lecture 1: module overview, revision of vectors, coordinate systems), December 2026.
+  The original AC1L1.html is unchanged.
+
+  As in the Lecture 2-6 and 8-10 prototypes, this version adds teaching material (marked NEW in the comments).
+  No history slide: the lecture has no main named theorem.
+
+  Updates and corrections (please check):
+    1. Course information updated from module-profile.md: seminars Thursday 15-16 and 16-17 (the slide said 16-17 and 17-18);
+       office MAE 303. Rooms and seminar group letters are left off because the profile does not record current ones.
+    2. Assessment: both exams are 2 hours, a formula sheet is provided, and only unstarred sheet questions are examinable (from the profile).
+    3. Reading list: "Kent et al." -> Nagle, Saff and Snider (R. Kent Nagle is the first author). Check the year/edition against the Amazon link.
+    4. "A vector is a three-dimensional object" -> a quantity with magnitude and direction (vectors live in R^2, R^3, ...).
+    5. "The unit vector" -> "a unit vector"; "if u ⊥ v then u·v = 0" -> "if and only if" (for non-zero vectors).
+    6. Row-vector pmatrix notation written as comma tuples (u1, u2, u3), as in later lectures.
+    7. Ex 1.3: notes that dividing by ρ is safe because the origin already lies on both surfaces.
+    8. The spherical-coordinates figure labels P = (ρ, θ, φ) but the formula is T(ρ, φ, θ); the text now says the order does not matter, the meaning of each angle does.
+    9. Typos: "it easy", "cartesian", the stray "<br>" in Ex 1.2.
+   10. Review slide: "you should / Be able to" -> "you should be able to". Items unchanged.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 1: Module overview, vectors and coordinate systems</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section>
-		<h1>Advanced Calculus</h1>
-		<h2>Lecture 1</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>			
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 1: Module overview, vectors and coordinate systems</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (dot vs cross table, quick checks, planes not through the origin, conversion table,
+    the quadrant tip, simple surfaces in each system, notation warning, common mistakes) can be skipped if time is short.
+  </aside>
+</section>
 
-	<section align="left">
-		<h1>Advanced Calculus L1</h1>
-		<br>
-		<ul>
-		<span style="color: #00FF00"> <li>Module overview/assessment</li></span>
-		<br>
-			<li>Revision of vectors</li>					
-				<ul>
-					<li>Vectors and scalars</li>
-					<li>Dot product</li>
-					<li>Cross product</li>						
-				</ul>
-				<br>
-			<li>Coordinate systems in 2- and 3-dimensions</li>					
-		</ul>
-	</section>
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	<section>
-	<h3><b>Course Information</b></h3>
-	<font size="6">
-	<p style="border-width:2px; border-style:solid; border-color:white; padding: .5em;">
-	Lecturer: Dr Jonathan Crofts<br>
-	Mary Anne Evans: Room 303<br>
-	Email: jonathan.crofts@ntu.ac.uk
-	</p>
-	
-	<h3><b>Timetable</b></h3>
-	<p style="border-width:2px; border-style:solid; border-color:white; padding: .5em;">
-	Lecture: 14-15, Thursday ABK 114<br>	
-	Seminars: Groups M1, P  16-17, Thursday CTLB P07<br>				
-	&emsp;&emsp;&emsp;&emsp;&emsp; Group M2 17-18, Thursday ABK 203
-	</p>
-				
-	<h3><b>Office hours</b></h3>
-	<p style="border-width:2px; border-style:solid; border-color:white; padding: .5em;">
-	9:00-10:00 Monday
-	</p>
-	</font>
-	</section>
-	
-	<section align="left">
-		<h3><b>Module content</b></h3>
-		<br>
-				
-		<ul>
-			<li><b>Vector Calculus (TERM 1)</b></li>
-			<ul>
-				<li>Differential calculus in several variables</li>
-				<li>Integral theorems of vector calculus</li>
-				<li>Real-world applications</li>
-			</ul><br>
-					
-			<span class="fragment fade-in">
-			<li><b> Complex analysis (TERM 2)</b></li>
-			<ul>
-				<li>Calculus of complex functions</li>
-				<li>Engineering applications</li>
-			</ul>
-		</ul></span>
-				
-	</section>
-		
-	<section align="left">
-	<h3 >Reading list</h3>
-				
-				
-	<ul>
-		<li>You will probably not need to buy a book for this module as <a href="https://jjcrofts77.github.io/Advanced-Calculus-MATH20471/intro.html#" target="_blank" style="color: red">notes</a> are provided, as well 
-			as supplementary material during seminars and via the <a href="https://now.ntu.ac.uk/" target="_blank" style="color: red">University's virtual learning service</a></li>
-		<br>
-		<li>However, the following books cover most of the material to be presented as well as providing a good basis for additional reading and learning</li>					
-		<ul>
-			<li>Jordan and Smith (2008), <a href="https://www.amazon.co.uk/Mathematical-Techniques-Introduction-Engineering-Physical/dp/0199282013" target="_blank" style="color: yellow">Mathematical techniques: an introduction 
-			for the engineering, physical and mathematical sciences</a></li>
-			<li>Kent <em>et al.</em> (2012), <a href="https://www.amazon.co.uk/Fundamentals-Differential-Equations-Boundary-Problems/dp/0321977106" target="_blank" style="color: yellow">Fundamentals of differential equations and 
-			boundary value problems</a></li>						
-			<li>Kwok (2010), <a href="https://www.amazon.co.uk/Applied-Complex-Variables-Scientists-Engineers/dp/0521701384" target="_blank" style="color: yellow">Applied complex variables for scientists and engineers</a></li>
-		</ul>
-	</ul>
-				
-	</section>
-	
-	<section align="left">
-	<h3>Assessment</h3>
-				
-	<ul>
-		<li>The module consists of two elements</li>
-		<ul>
-			<li>January Exam (E1): element 1 is worth 50% and covers the first half of the module (Vector Calculus) </li>
-			<li>Summer Exam (E2): element 2 is worth 50% and covers the second half of the module (Complex Analysis)</li>
-		</ul>
-		<br>
-		<li>See <a href="https://now.ntu.ac.uk/" target="_blank" style="color: red">NOW</a> for assessment details</li>			<br>		
-		<span class="fragment fade-in">
-		<li>Seminars are absolutely vital for high attainment in this course</li><br></span>
-		<span class="fragment fade-in">
-		<li>GOOD LUCK!!!</li>			</span>		
-	</ul>
-				
-	</section>
-			
-	<section align="left">
-	<h1>Advanced Calculus L1</h1>
-	<br>
-	<ul>
-		<li>Module overview/assessment</li>
-		<br>
-		<span style="color: #00FF00"> 
-		<li>Revision of vectors</li>					
-		<ul>
-			<li>Vectors and scalars</li>
-			<li>Dot product</li>
-			<li>Cross product</li>						
-		</ul></span>
-		<br>
-		<li>Coordinate systems in 2- and 3-dimensions</li>					
-	</ul>
-	</section>
-	
-	<section>
-		<section  align="left">
-		<h2>Revision of vectors</h2>					
-		<p>A <em>vector</em> is a three-dimensional object defined by its magnitude <em>and</em> direction</p>			
-	
-		<p>The magnitude of a vector $\displaystyle \mathbf{u} = \begin{pmatrix}u_1&u_2&u_3\end{pmatrix}$ is denoted by</p>
-	
-		\[
-			|\mathbf{u}| = \sqrt{u_1^2+u_2^2+u_3^2}.
-		\]
-		
-		<span class="fragment fade-in">	
-		<p><b style="color:red">Vector addition</b> is performed component-wise and best understood through a picture</p>
-		<img style="margin:0px;padding:0px;position:absolute;top:400px;left:300px"				
-				height="150"					
-				src="figures/VecAdd.png">	
-		</span>
-				
-		</section>	
-	
-		<section  align="left">
-		<h2>Properties of vectors</h2>
-		<ol>
-			<li>Two vectors $\displaystyle \mathbf{u}$ and $\displaystyle \mathbf{v}$ are parallel if 
-			$\displaystyle \mathbf{v}=\alpha\mathbf{u}$ for some scalar $\alpha\in\mathbb{R}$</li>
-			<li class="fragment fade-in">The <em>unit vector</em> is such that $|\mathbf{u}|=1$</li>
-			<span class="fragment fade-in">
-			<li>The angle $\theta$ between two vectors is given by
-			\[
-				\cos(\theta) = \frac{\mathbf{u}\cdot\mathbf{v}}{|\mathbf{u}||\mathbf{v}|}
-			\]
-			where
-			\[
-				\mathbf{u}\cdot\mathbf{v} = u_1v_1+u_2v_2+u_3v_3
-			\]
-			is the <b style='color:magenta'>dot product</b>
-			</li>
-			<li>If $\mathbf{u}\perp\mathbf{v}$ then $\mathbf{u}\cdot\mathbf{v}=0$</li>
-			<img style="margin:0px;padding:0px;position:absolute;top:250px;left:900px"				
-				height="150"					
-				src="figures/DotProdAngle.png">	
-			</span>
-			<span class="fragment fade-in">
-			<li>The <b style='color:red'>cross product</b> of the vectors $\displaystyle \mathbf{u}, \mathbf{v}\in\mathbb{R}^3$, denoted 
-			$\mathbf{u}\times\mathbf{v}$ is the vector that is perpendicular to both $\mathbf{u}$ and $\mathbf{v}$, and whose direction is that
-			of the right hand screw as it is turned from $\mathbf{u}$ to $\mathbf{v}$. 
-		
-			<br>
-			Its magnitude is
-		
-			\[
-				|\mathbf{u}\times\mathbf{v}| = |\mathbf{u}||\mathbf{v}|\sin(\theta)
-			\]
-		
-			where $\theta$ is the angle between $\mathbf{u}$ and $\mathbf{v}$
-			</li>
-			<img style="margin:0px;padding:0px;position:absolute;top:500px;left:900px"				
-				height="200"					
-				src="figures/CrossProd.png">	
-			</span>	
-		</ol>
-		</section>
-	
-		<section align="left">
-		<p>Recall that a useful way to remember how to compute the cross product is</p>
-		\[
-			\color{red}{\boxed{\color{white}{
-			\begin{align*}
-			\mathbf{u}\times\mathbf{v} = \mathrm{det}\begin{pmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\u_1&u_2&u_3\\v_1&v_2&v_3\end{pmatrix}
-			&= \begin{vmatrix}u_2&u_3\\v_2&v_3\end{vmatrix}\mathbf{i}-\begin{vmatrix}u_1&u_3\\v_1&v_3\end{vmatrix}\mathbf{j}+
-			\begin{vmatrix}u_1&u_2\\v_1&v_2\end{vmatrix}\mathbf{k}\\
-			&=\begin{pmatrix}u_2v_3-u_3v_2&u_3v_1-u_1v_3&u_1v_2-u_2v_1\end{pmatrix}
-			\end{align*}}}}
-		\]
-		<br>
-		<span class="fragment fade-in">
-		<h3>Example 1.1</h3> 
-		<p>Find a vector perpendicular to the plane passing through the origin that is spanned by the two vectors $\mathbf{u}=(1,1,1)$ and $\mathbf{v} = (1,2,1)$
-	
-		<h3>Solution</h3></span>
-		<span class="fragment fade-in">
-		To find a vector perpendicular to the plane we need to compute the cross product of $\mathbf{u}$ and $\mathbf{v}$ <em>i.e.</em>
-		\[
-			\mathbf{u}\times\mathbf{v} = \mathrm{det}\begin{pmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\1&1&1\\1&2&1\end{pmatrix}
-			= \begin{pmatrix}-1&0&1\end{pmatrix} \quad (\text{check this!})
-		\]
-		</span>
-		</section>
-		<section align="left">
-		<h3>Example 1.1 (ctd)</h3> 
-		<p>We can use the following equation of a plane to determine a formula in cartesian coordinates:</p>
-		\[
-			\color{red}{\boxed{\color{white}{
-			\mathbf{n}\cdot\mathbf{r} = a \quad a\in\mathbb{R}}}}
-		\]
-		<p>Here, $\mathbf{n}$ is a vector normal to the plane and $\mathbf{r}=(x , y, z)$ is a general point on the plane</p>
-		
-		<span class="fragment fade-in">
-		<p>It follows that</p>
-		\[
-		 \mathbf{n}\cdot\mathbf{r} = \begin{pmatrix}-1&0&1\end{pmatrix}\cdot \begin{pmatrix}x&y&z\end{pmatrix} = a
-		\]
-		<p>or</p>
-		\[
-		 z-x = a
-		\]
-		<p>Now, since the plane passes through $\begin{pmatrix}0& 0 &0\end{pmatrix}$ it easy to see that $a=0$ and that the plane is given by 
-		\[
-		 z-x=0
-		\]
-		</span>
-		</section>
-		<section align="left">
-		<p>The picture is as follows:</p>
-		
-		<img style="margin:0px;padding:0px"				
-				height="450"					
-				src="figures/Example1p1.png">		
-				
-		<p>Here we show the plane $z-x=0$ and the normal vector $\mathbf{n}=\begin{pmatrix}-1&0&1\end{pmatrix}$</p>		
-		</section>
-				
-	</section>
-	
-	<section align="left">
-	<h1>Advanced Calculus L1</h1>
-	<br>
-	<ul>
-		<li>Module overview/assessment</li>
-		<br>
-	
-		<li>Revision of vectors</li>					
-		<ul>
-			<li>Vectors and scalars</li>
-			<li>Dot product</li>
-			<li>Cross product</li>						
-		</ul>
-		<br>
-			<span style="color: #00FF00"> 
-		<li>Coordinate systems in 2- and 3-dimensions</li>					
-		</span>
-	</ul>
-	</section>
-	
-	<section>
-		<section align="left">
-		<h3>Coordinate systems in $\mathbb{R}^2$</h3>
-		<p>In two-dimensional space we typically employ either a standard Cartesian representation or
-		<b style="color:red">polar coordinates</b></p>
-		
-		<p>The two systems are related by a mapping $T$ as follows</p>
-	
-		\[
-			\color{#00FF00}{\boxed{\color{white}{
-			(x, y) = T(r, \theta) = \begin{pmatrix}r\cos(\theta)&r\sin(\theta)\end{pmatrix}}}}
-		\]
-		
-		<p>$T$ is a map from the strip</p>
-		\[
-			S = \left\{(r, \theta) ~|~ 0\leq r <\infty, ~0\leq \theta <2\pi\right\}
-		\]
-		<p>to $\mathbb{R}^2$</p>
-	
-		<p>The figure shows a polar coordinate system in 2D</p>
-		<img style="margin:0px;padding:0px;position:absolute;top:350px;left:850px"				
-			height="200"					
-			src="figures/PolarCoords.png">		
-		</section>
-		
-		<section align="left">		
-		<h3>Example 1.2</h3> 
-		<p>Replace the following polar equations by equivalent Cartesian equations</p>
-		<ol>
-			<li>$\displaystyle r\cos(\theta) = -4$</li>
-			<li>$\displaystyle r^2 = 4r\cos(\theta)$</li><br>
-			<li>$\displaystyle r = \frac{4}{2\cos(\theta)-\sin(\theta)}$</li>
-		</ol>
-	
-		<p><h3>Solution</h3></p>
-		<span class="fragment fade-in">
-		<p>1. Since $x=r\cos\theta$, the Cartesian equation is</p>
-		\[
-			\color{#00FF00}{\boxed{\color{white}{
-			x = -4}}}
-		\]
-		the graph of which is the vertical line passing through -4 on the $x$-axis
-		</span>
-		</section>
-		<section align="left">		
-		<h3>Example 1.2 (ctd)</h3> 
-		<p>2. Since $r^2=x^2+y^2$ and $x=r\cos\theta$ we have</p>
-		\[
-		 x^2+y^2 = 4x
-		\]
-		<p>or after completing the square in $x$:</p>
-		\[
-			\color{#00FF00}{\boxed{\color{white}{
-			(x-2)^2+y^2 = 4}}}
-		\]
-		<p>This is a circle of radius 2 centred at $(2, 0)$</p>
-		<span class="fragment fade-in">
-		<p>3. We can rewrite this as</p>
-		\[
-			r\left(2\cos\theta-\sin\theta\right) = 4
-		\]
-		<p>or</p>
-		\[
-			\color{#00FF00}{\boxed{\color{white}{
-			2x-y=4 \implies y = 2x-4}}}
-		\]
-		<p>This is the graph of a straight line with slope 2 and $y$-intercept -4</p>
-		</section>
-	</section>
-	
-	
-	<section>
-		<section align="left">
-		<h3>Vectors in $\mathbb{R}^3$: Cartesian representation</h3>
-		<p>The standard basis vectors:</p>
-		\[
-			\mathbf{i}=\begin{pmatrix}1&0&0\end{pmatrix},\quad\mathbf{j}=\begin{pmatrix}0&1&0\end{pmatrix},
-			\quad\mathbf{k}=\begin{pmatrix}0&0&1\end{pmatrix}
-		\]
-		<p>Any vector can be written as a linear combination of these three vectors <em>i.e.</em> they are 
-		<b style="color:magenta">basis vectors</b></p>
-		\[
-			\mathbf{u} = \begin{pmatrix}u_1&u_2&u_3\end{pmatrix} = u_1\mathbf{i}+u_2\mathbf{j}+u_3\mathbf{k}
-		\]
-		<p>Geometrically, we see that </p>
-	
-		<img style="margin:20px;padding:0px"				
-			height="200"					
-			src="figures/UnitVectors.png">		
-		
-		<p>Aside from Cartesian coordinate systems, there are two other common choices ...</p>
-		</section>
-		
-		<section align="left">
-		<h3>Cylindrical coordinates</h3>
-		<p>In <em>cylindrical coordinates</em> we have</p>
-		\[
-			\color{red}{\boxed{\color{white}{
-			\begin{pmatrix}x\\y\\z\end{pmatrix}=T(r,\theta,z)=\begin{pmatrix}r\cos(\theta)\\r\sin(\theta)\\z\end{pmatrix}}}}
-		\]
-		
-		<p>Here, $r$ and $\theta$ are polar coordinates of the vertical projection of $\begin{pmatrix}x&y&z\end{pmatrix}$ 
-		on to the $xy$-plane</p>
-		
-		<p>Geometrically, the picture is as follows</p>
-		<img style="margin:20px;padding:0px;position:absolute;top:350px;left:600px"				
-			height="300"					
-			src="figures/CylindricalCoords.png">	
-		</section>
-		
-		<section align="left">
-		<h3>Spherical coordinates</h3>
-		<p>In <em>spherical coordinates</em> we have</p>
-		\[
-			\color{red}{\boxed{\color{white}{
-			\begin{pmatrix}x\\y\\z\end{pmatrix}=T(\rho, \phi, \theta)=\begin{pmatrix}\rho\cos(\theta)\sin(\phi)
-			\\\rho\sin(\theta)\sin(\phi)\\\rho\cos(\phi)\end{pmatrix}}}}
-		\]
-		
-		<p>Here, $\rho$ is the distance of the point $\begin{pmatrix}x&y&z\end{pmatrix}$ from the origin, $\phi$ is the 
-		angle from the positive $z$-axis, and $\theta$ is the angle from cylindrical coordinates</p>
-		
-		<p>Geometrically, the picture is as follows</p>
-		<img style="margin:20px;padding:0px;position:absolute;top:400px;left:600px"				
-			height="300"					
-			src="figures/SphericalCoords.png">	
-		</section>
-		
-	</section>
-	
-	<section>
-		<section align="left">
-		<h3>Example 1.3</h3>
-		<p>Find a spherical coordinate equation for</p>
-		<ol>
-			<li>the cone \[z=\sqrt{x^2+y^2}\]</li>
-			<li>the sphere \[x^2+y^2+(z-1)^2=1\]</li>
-		</ol>
-	
-		<p><h3>Solution</h3></p>
-		<span class="fragment fade-in">
-		<p>1. Recall that</p>
-		\[
-			x=\rho\sin\phi\cos\theta,\quad y=\rho\sin\phi\sin\theta,\quad z=\rho\cos\phi
-		\]
-		<p>Substituting for $x, y, z$ we get</p>
-		\[
-			\begin{align*}
-				\rho\cos\phi &= \sqrt{\rho^2\sin^2\phi\cos^2\theta+\rho^2\sin^2\phi\sin^2\theta}\\
-				&=\sqrt{\rho^2\sin^2\phi}
-			\end{align*}
-		\]
-		</span>
-		</section>
-		<section align="left">
-		Or 
-		\[
-			\cos\phi = \sin\phi \implies \color{red}{\boxed{\color{white}{\phi = \frac{\pi}{4}}}} 
-		\]
-	
-		<span class="fragment fade-in">
-		<p>2. As above, substitute for $x, y, z$:</p>
-		\[
-			\begin{align*}
-			x^2+y^2+(z-1)^2&=1\\
-			\rho^2\sin^2\phi\cos^2\theta+\rho^2\sin^2\phi\sin^2\theta+\left(\rho\cos\phi-1\right)^2&=1\\
-			\rho^2\sin^2\phi\left(\cos^2\theta+\sin^2\theta\right)+\rho^2\cos^2\phi-2\rho\cos\phi+1&=1
-			\end{align*}
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>Or</p> 
-		\[
-			\rho^2\left(\sin^2\phi+\cos^2\phi\right) = 2\rho\cos\phi
-		\]
-		so that
-		\[
-			\rho^2=2\rho\cos\phi \implies \color{magenta}{\boxed{\color{white}{\rho=2\cos\phi}}}
-		\]
-		</span>
-		</section>
-	
-	</section>
-	
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 1</h2>
+  <ul class="agenda">
+    <li class="current">Module overview and assessment</li>
+    <li>Revision of vectors: vectors and scalars, dot product, cross product</li>
+    <li>Coordinate systems in 2 and 3 dimensions</li>
+  </ul>
+</section>
 
-	<section>
-	<h2 style="color:#00FF00">Lecture 1 Review</h2>
-	<br>
-				
-	<ul>						
-		<li>In this lecture we covered</li>
-		<ul>
-			<li>Module/assessment overview</li>
-			<li>Revision of Vectors</li>
-			<li>Coordinate systems in 2- and 3- dimensions</li>
-		</ul><br>
-		<li>After this lecture you should</li>
-		<ul>
-			<li>Be able to solve basic vector problems (revision)</li>
-			<li>Be aware of the different coordinate systems used to describe 2- and 3-dimensional space</li>
-		</ul><br>
-	</ul>			
-	</font> 
-	</section>
-					 <!-- ################################################### -->
- <!-- ################################################### -->
+<!-- ===================================================== Course info -->
+<section>
+  <h3>Course information</h3>
+  <div class="cols even">
+    <div>
+      <div class="box key">
+        <span class="box-title">Lecturer</span>
+        <p>Dr Jonathan Crofts<br>Office: Mary Anne Evans, room 303 (MAE 303)<br>Email: jonathan.crofts@ntu.ac.uk</p>
+      </div>
+      <div class="box key">
+        <span class="box-title">Office hour</span>
+        <p>Monday 9:00–10:00</p>
+      </div>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <div>
+      <div class="box key">
+        <span class="box-title">Timetable (Thursdays)</span>
+        <p>Lecture: 14:00–15:00<br>Seminars: 15:00–16:00 or 16:00–17:00 (one group each)</p>
+        <p class="small muted">Rooms and your seminar group: see your NTU timetable.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Updated from module-profile.md. The original slide had seminars at 16-17 and 17-18, which are out of date.
+    Add rooms and seminar group letters here once confirmed.
+  </aside>
+</section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
+<section>
+  <h3>Module content</h3>
+  <ul>
+    <li><strong>Vector Calculus (Term 1)</strong>
+      <ul>
+        <li>Differential calculus in several variables</li>
+        <li>Integral theorems of vector calculus</li>
+        <li>Real-world applications</li>
+      </ul>
+    </li>
+    <li class="fragment"><strong>Complex Analysis (Term 2)</strong>
+      <ul>
+        <li>Calculus of complex functions</li>
+        <li>Engineering applications</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="fragment small"><span class="accent">Where Term 1 is heading:</span> the three big results are Green's, Gauss's and Stokes' theorems (Lectures 7, 9, 10).
+  Today's dot and cross products, and the coordinate systems, are the tools for all of them.</p>
+</section>
+
+<section class="dense">
+  <h3>Reading list</h3>
+  <ul>
+    <li>You will probably not need to buy a book for this module, as
+    <a href="https://jjcrofts77.github.io/Advanced-Calculus-MATH20471/intro.html#" target="_blank" rel="noopener">notes</a> are provided, as well
+    as supplementary material during seminars and via the University's virtual learning service,
+    <a href="https://now.ntu.ac.uk/" target="_blank" rel="noopener">NOW</a></li>
+    <li>However, the following books cover most of the material, and are a good basis for further reading
+      <ul>
+        <li>Jordan and Smith (2008), <a href="https://www.amazon.co.uk/Mathematical-Techniques-Introduction-Engineering-Physical/dp/0199282013" target="_blank" rel="noopener"><em>Mathematical Techniques: An Introduction
+        for the Engineering, Physical and Mathematical Sciences</em></a></li>
+        <li>Nagle, Saff and Snider, <a href="https://www.amazon.co.uk/Fundamentals-Differential-Equations-Boundary-Problems/dp/0321977106" target="_blank" rel="noopener"><em>Fundamentals of Differential Equations and
+        Boundary Value Problems</em></a></li>
+        <li>Kwok (2010), <a href="https://www.amazon.co.uk/Applied-Complex-Variables-Scientists-Engineers/dp/0521701384" target="_blank" rel="noopener"><em>Applied Complex Variables for Scientists and Engineers</em></a></li>
+      </ul>
+    </li>
+  </ul>
+  <aside class="notes">The original cited "Kent et al. (2012)"; the first author is R. Kent Nagle. Check the year of the edition you want to recommend.</aside>
+</section>
+
+<section>
+  <h3>Assessment</h3>
+  <table class="compare">
+    <thead><tr><th>Element</th><th>When</th><th>Weight</th><th>Covers</th></tr></thead>
+    <tbody>
+      <tr><td>E1: 2-hour exam</td><td>January</td><td>50%</td><td>Term 1: Vector Calculus</td></tr>
+      <tr><td>E2: 2-hour exam</td><td>May</td><td>50%</td><td>Term 2: Complex Analysis</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>A formula sheet is provided in both exams. See <a href="https://now.ntu.ac.uk/" target="_blank" rel="noopener">NOW</a> for full assessment details</li>
+    <li>Unstarred problem-sheet questions are examinable; starred ones are optional challenges</li>
+    <li class="fragment">Seminars are absolutely vital for high attainment in this course</li>
+    <li class="fragment">Good luck!</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 1</h2>
+  <ul class="agenda">
+    <li class="done">Module overview and assessment</li>
+    <li class="current">Revision of vectors: vectors and scalars, dot product, cross product</li>
+    <li>Coordinate systems in 2 and 3 dimensions</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Vectors (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §1.1</span>
+    <h3>Revision of vectors</h3>
+    <p>A <em>vector</em> is a quantity with a magnitude <em>and</em> a direction; a <em>scalar</em> has a magnitude only.
+    In this course vectors usually live in $\mathbb R^2$ or $\mathbb R^3$.</p>
+    <p>The magnitude of a vector $\mathbf{u} = (u_1,\ u_2,\ u_3)$ is</p>
+    \[ |\mathbf{u}| = \sqrt{u_1^2+u_2^2+u_3^2} \]
+    <div class="fragment">
+      <p><strong>Vector addition</strong> is performed component-wise and is best understood through a picture</p>
+      <figure>
+        <img src="figures/transparent/VecAdd.png" style="max-height:180px"
+             alt="The parallelogram rule: u and v drawn from the same point, with u + v as the diagonal.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Properties of vectors</h3>
+    <div class="cols wide-left">
+      <ol>
+        <li>Two vectors $\mathbf{u}$ and $\mathbf{v}$ are parallel if $\mathbf{v}=\alpha\mathbf{u}$ for some scalar $\alpha\in\mathbb{R}$</li>
+        <li class="fragment">A <em>unit vector</em> is one with $|\mathbf{u}|=1$. For any non-zero $\mathbf u$, $\ \hat{\mathbf u} = \mathbf u/|\mathbf u|$ is a unit vector</li>
+        <li class="fragment">The angle $\theta$ between two vectors is given by
+          $\displaystyle \cos\theta = \frac{\mathbf{u}\cdot\mathbf{v}}{|\mathbf{u}||\mathbf{v}|}$, where
+          $\mathbf{u}\cdot\mathbf{v} = u_1v_1+u_2v_2+u_3v_3$ is the <strong>dot product</strong>.
+          For non-zero vectors, $\mathbf{u}\perp\mathbf{v}$ if and only if $\mathbf{u}\cdot\mathbf{v}=0$</li>
+        <li class="fragment">The <strong>cross product</strong> $\mathbf{u}\times\mathbf{v}$ of $\mathbf{u}, \mathbf{v}\in\mathbb{R}^3$ is the vector perpendicular to both
+          $\mathbf{u}$ and $\mathbf{v}$, in the direction of a right-hand screw turned from $\mathbf{u}$ to $\mathbf{v}$, with magnitude
+          $|\mathbf{u}\times\mathbf{v}| = |\mathbf{u}||\mathbf{v}|\sin\theta$</li>
+      </ol>
+      <div>
+        <figure class="fragment" data-fragment-index="2">
+          <img src="figures/transparent/DotProdAngle.png" style="max-height:130px"
+               alt="Two vectors u and v from a common point with the angle theta between them.">
+        </figure>
+        <figure class="fragment" data-fragment-index="3">
+          <img src="figures/transparent/CrossProd.png" style="max-height:220px"
+               alt="Unit vectors u-hat and v-hat spanning a shaded parallelogram, with u-hat cross v-hat perpendicular to both; the parallelogram's area is the magnitude of the cross product.">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: dot vs cross -->
+  <section>
+    <h3>Dot product or cross product?</h3>
+    <table class="compare">
+      <thead><tr><th></th><th>$\mathbf u\cdot\mathbf v$</th><th>$\mathbf u\times\mathbf v$</th></tr></thead>
+      <tbody>
+        <tr><td>Result</td><td>a scalar</td><td>a vector (only in $\mathbb R^3$)</td></tr>
+        <tr><td>Size</td><td>$|\mathbf u||\mathbf v|\cos\theta$</td><td>$|\mathbf u||\mathbf v|\sin\theta$ = area of the parallelogram</td></tr>
+        <tr><td>Zero when</td><td>$\mathbf u\perp\mathbf v$</td><td>$\mathbf u\parallel\mathbf v$</td></tr>
+        <tr><td>Order</td><td>$\mathbf u\cdot\mathbf v=\mathbf v\cdot\mathbf u$</td><td>$\mathbf u\times\mathbf v=-\,\mathbf v\times\mathbf u$</td></tr>
+        <tr><td>Used for</td><td>angles, projections, work (L5), flux (L8)</td><td>normals to planes and surfaces (L8), area, curl (L3)</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment small"><span class="accent">Self-check:</span> $\mathbf u\times\mathbf v$ must be perpendicular to both, so
+    $(\mathbf u\times\mathbf v)\cdot\mathbf u = 0$ and $(\mathbf u\times\mathbf v)\cdot\mathbf v = 0$. Always test this.</p>
+  </section>
+
+  <!-- NEW: quick check 1 -->
+  <section>
+    <div class="box check">
+      <span class="box-title">Quick check (1 minute)</span>
+      <p>What is the angle between $\mathbf u=(1,0,1)$ and $\mathbf v=(0,1,1)$?</p>
+      <ol class="choices">
+        <li>$\pi/3$ (60°)</li>
+        <li>$\pi/4$ (45°)</li>
+        <li>$\pi/2$ (90°)</li>
+        <li>$\pi/6$ (30°)</li>
+      </ol>
+    </div>
+    <div class="fragment">
+      <p><strong class="accent">Answer: A.</strong> $\mathbf u\cdot\mathbf v = 1$ and $|\mathbf u||\mathbf v| = \sqrt2\cdot\sqrt2 = 2$, so $\cos\theta = \tfrac12$.</p>
+      <p class="muted">B forgets one of the magnitudes ($\cos\theta = 1/\sqrt2$). C assumes the vectors are perpendicular because they share only one non-zero component.</p>
+    </div>
+  </section>
+
+  <section class="denser">
+    <p>Recall that a useful way to remember how to compute the cross product is</p>
+    <div class="box key">
+      \[
+      \begin{align*}
+        \mathbf{u}\times\mathbf{v} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\u_1&u_2&u_3\\v_1&v_2&v_3\end{vmatrix}
+        &= \begin{vmatrix}u_2&u_3\\v_2&v_3\end{vmatrix}\mathbf{i}-\begin{vmatrix}u_1&u_3\\v_1&v_3\end{vmatrix}\mathbf{j}+
+        \begin{vmatrix}u_1&u_2\\v_1&v_2\end{vmatrix}\mathbf{k}\\
+        &=(u_2v_3-u_3v_2,\ \ u_3v_1-u_1v_3,\ \ u_1v_2-u_2v_1)
+      \end{align*}
+      \]
+    </div>
+    <div class="fragment">
+      <div class="box example">
+        <span class="box-title">Example 1.1</span>
+        <p>Find a vector perpendicular to the plane through the origin that is spanned by the two vectors $\mathbf{u}=(1,1,1)$ and $\mathbf{v} = (1,2,1)$</p>
+      </div>
+      <span class="solution-label">Solution</span>
+    </div>
+    <div class="fragment">
+      <p>To find a vector perpendicular to the plane we compute the cross product of $\mathbf{u}$ and $\mathbf{v}$:</p>
+      \[
+        \mathbf{u}\times\mathbf{v} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\1&1&1\\1&2&1\end{vmatrix}
+        = (1-2,\ 1-1,\ 2-1) = \answer{(-1,\ 0,\ 1)}
+      \]
+      <p class="small muted">Check: $(-1,0,1)\cdot(1,1,1) = 0$ and $(-1,0,1)\cdot(1,2,1)=0$ ✓.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 1.1 (ctd)</h3>
+    <div class="cols even">
+      <div>
+        <p>We can use the following equation of a plane to find a formula in Cartesian coordinates:</p>
+        \[ \mathbf{n}\cdot\mathbf{r} = a, \qquad a\in\mathbb{R} \]
+        <p>Here, $\mathbf{n}$ is a vector normal to the plane and $\mathbf{r}=(x , y, z)$ is a general point on the plane</p>
+        <div class="fragment">
+          <p>It follows that</p>
+          \[ \mathbf{n}\cdot\mathbf{r} = (-1,\ 0,\ 1)\cdot (x,\ y,\ z) = z-x = a \]
+          <p>Since the plane passes through $(0, 0, 0)$, it is easy to see that $a=0$, and the plane is $\ \answer{z-x=0}$</p>
         </div>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L1-ex11-plane.svg" style="height:360px;max-width:100%"
+             alt="The plane z = x, containing the vectors u = (1, 1, 1) and v = (1, 2, 1), with the normal n = (-1, 0, 1) at right angles to it.">
+      </figure>
+    </div>
+  </section>
+
+  <!-- NEW: plane not through origin + quick check 2 -->
+  <section class="dense">
+    <h3>Planes that do not pass through the origin</h3>
+    <p>If the plane passes through the point $\mathbf r_0$, then $a = \mathbf n\cdot\mathbf r_0$:</p>
+    \[ \mathbf n\cdot\mathbf r = \mathbf n\cdot\mathbf r_0 \quad\iff\quad \mathbf n\cdot(\mathbf r-\mathbf r_0) = 0 \]
+    <p class="small">In words: every vector $\mathbf r-\mathbf r_0$ lying in the plane is perpendicular to $\mathbf n$. This is the idea behind tangent planes in Lectures 3 and 4.</p>
+    <div class="box check fragment">
+      <span class="box-title">Quick check (1 minute)</span>
+      <p>The plane through $(1,2,3)$ with normal $\mathbf n=(2,-1,1)$ is</p>
+      <ol class="choices">
+        <li>$2x-y+z=3$</li>
+        <li>$2x-y+z=0$</li>
+        <li>$x+2y+3z=3$</li>
+        <li>$2x-y+z=6$</li>
+      </ol>
+    </div>
+    <p class="fragment"><strong class="accent">Answer: A.</strong> $a = (2,-1,1)\cdot(1,2,3) = 2-2+3 = 3$.
+    <span class="muted">B assumes the plane goes through the origin. C swaps the roles of the point and the normal. D adds the components instead of using the dot product.</span></p>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 1</h2>
+  <ul class="agenda">
+    <li class="done">Module overview and assessment</li>
+    <li class="done">Revision of vectors: vectors and scalars, dot product, cross product</li>
+    <li class="current">Coordinate systems in 2 and 3 dimensions</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Polar (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §1.1.1</span>
+    <h3>Coordinate systems in $\mathbb{R}^2$</h3>
+    <div class="cols wide-left">
+      <div>
+        <p>In two-dimensional space we typically use either Cartesian coordinates or <strong>polar coordinates</strong>.
+        The two systems are related by a mapping $T$:</p>
+        \[ (x, y) = T(r, \theta) = (r\cos\theta,\ r\sin\theta) \]
+        <p>$T$ is a map from the strip</p>
+        \[ S = \left\{(r, \theta) \;\middle|\; 0\leq r <\infty,\ 0\leq \theta <2\pi\right\} \]
+        <p>to $\mathbb{R}^2$. The figure shows a polar coordinate system in 2D</p>
+      </div>
+      <figure>
+        <img src="figures/transparent/PolarCoords.png" style="max-height:300px"
+             alt="A point at distance r from the origin and at angle theta from the positive x-axis, with its x and y coordinates shown as dashed lines.">
+      </figure>
+    </div>
+  </section>
+
+  <!-- NEW: back conversion + quadrant -->
+  <section>
+    <h3>Going back: from $(x,y)$ to $(r,\theta)$</h3>
+    \[ r = \sqrt{x^2+y^2}, \qquad \cos\theta = \frac{x}{r},\quad \sin\theta = \frac{y}{r} \]
+    <div class="box check fragment">
+      <span class="box-title">Watch the quadrant</span>
+      <p>$\tan\theta = y/x$ is true, but $\theta = \arctan(y/x)$ can give the wrong angle. For $(x,y)=(-1,1)$, $\arctan(-1) = -\pi/4$,
+      but the point is in the second quadrant: $\theta = 3\pi/4$. Always check the signs of $x$ and $y$ (or sketch the point).</p>
+    </div>
+    <p class="fragment small"><span class="accent">Useful substitutions</span> for the next example: $x = r\cos\theta$, $y=r\sin\theta$, $x^2+y^2=r^2$.
+    Multiplying a polar equation through by $r$ often produces one of these.</p>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 1.2</span>
+      <p>Replace the following polar equations by equivalent Cartesian equations:
+      (1) $r\cos\theta = -4$, $\quad$ (2) $r^2 = 4r\cos\theta$, $\quad$ (3) $r = \dfrac{4}{2\cos\theta-\sin\theta}$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>1. Since $x=r\cos\theta$, the Cartesian equation is $\ \answer{x = -4}$: the vertical line through $-4$ on the $x$-axis</p>
+    </div>
+    <div class="fragment">
+      <p>2. Since $r^2=x^2+y^2$ and $r\cos\theta=x$, we have $x^2+y^2 = 4x$, or after completing the square in $x$,
+      $\ \answer{(x-2)^2+y^2 = 4}$: a circle of radius $2$ centred at $(2, 0)$</p>
+    </div>
+    <div class="fragment">
+      <p>3. Rewrite as $r(2\cos\theta-\sin\theta) = 4$, <em>i.e.</em> $2x-y=4$, so $\ \answer{y = 2x-4}$: a straight line with slope $2$ and $y$-intercept $-4$</p>
+    </div>
+    <figure class="fragment">
+      <img src="figures/svg/L1-ex12.svg" style="height:175px;max-width:100%"
+           alt="Three small plots: the vertical line x = -4; the circle of radius 2 centred at (2, 0), passing through the origin; the line y = 2x - 4.">
+    </figure>
+  </section>
+
+  <!-- NEW: quick check 3 -->
+  <section>
+    <div class="box check">
+      <span class="box-title">Quick check (2 minutes)</span>
+      <p>Which curve is $r = 6\sin\theta$?</p>
+      <ol class="choices">
+        <li>The circle $x^2+(y-3)^2=9$</li>
+        <li>The circle $x^2+y^2=36$</li>
+        <li>The line $y=6$</li>
+        <li>The circle $(x-3)^2+y^2=9$</li>
+      </ol>
+    </div>
+    <div class="fragment">
+      <p><strong class="accent">Answer: A.</strong> Multiply by $r$: $r^2 = 6r\sin\theta$, so $x^2+y^2=6y$, and completing the square gives $x^2+(y-3)^2=9$.</p>
+      <p class="muted">B treats $r=6\sin\theta$ as $r=6$. C confuses $r\sin\theta=6$ with $r=6\sin\theta$. D uses $\cos$ instead of $\sin$ (compare Example 1.2(2)).</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== 3D coordinates (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §1.1.2–1.1.3</span>
+    <h3>Vectors in $\mathbb{R}^3$: Cartesian representation</h3>
+    <div class="cols wide-left">
+      <div>
+        <p>The standard basis vectors are</p>
+        \[ \mathbf{i}=(1,\ 0,\ 0),\quad\mathbf{j}=(0,\ 1,\ 0),\quad\mathbf{k}=(0,\ 0,\ 1) \]
+        <p>Any vector can be written as a linear combination of these three vectors, <em>i.e.</em> they are <strong>basis vectors</strong>:</p>
+        \[ \mathbf{u} = (u_1,\ u_2,\ u_3) = u_1\mathbf{i}+u_2\mathbf{j}+u_3\mathbf{k} \]
+        <p class="fragment">Aside from Cartesian coordinates, there are two other common choices ...</p>
+      </div>
+      <figure>
+        <img src="figures/transparent/UnitVectors.png" style="max-height:260px"
+             alt="Right-handed x, y and z axes with the unit vectors i, j and k along them.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Cylindrical coordinates</h3>
+    <div class="cols wide-left">
+      <div>
+        <p>In <em>cylindrical coordinates</em> we have</p>
+        <div class="box key">
+          \[ (x,\ y,\ z)=T(r,\theta,z)=(r\cos\theta,\ r\sin\theta,\ z) \]
         </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+        <p>Here, $r$ and $\theta$ are the polar coordinates of the vertical projection of $(x, y, z)$ on to the $xy$-plane</p>
+        <p class="small muted">Polar coordinates in the $xy$-plane, with $z$ unchanged.</p>
+      </div>
+      <figure>
+        <img src="figures/transparent/CylindricalCoords.png" style="max-height:380px"
+             alt="A point P = (r, theta, z) in 3D, with its projection on the xy-plane at distance r from the origin and angle theta, and height z.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Spherical coordinates</h3>
+    <div class="cols wide-left">
+      <div>
+        <p>In <em>spherical coordinates</em> we have</p>
+        <div class="box key">
+          \[ (x,\ y,\ z)=T(\rho, \phi, \theta)=(\rho\sin\phi\cos\theta,\ \rho\sin\phi\sin\theta,\ \rho\cos\phi) \]
+        </div>
+        <p>Here, $\rho$ is the distance of the point $(x, y, z)$ from the origin, $\phi\in[0,\pi]$ is the
+        angle from the positive $z$-axis, and $\theta\in[0,2\pi)$ is the same angle as in cylindrical coordinates</p>
+        <div class="box check fragment">
+          <span class="box-title">Notation warning</span>
+          <p>Books disagree: many physics texts swap $\theta$ and $\phi$, and some write $r$ for $\rho$ (as Lecture 9 does).
+          The order of the letters does not matter; what each angle <strong>measures</strong> does. Check before using a formula from elsewhere.</p>
+        </div>
+      </div>
+      <figure>
+        <img src="figures/transparent/SphericalCoords.png" style="max-height:340px"
+             alt="A point P at distance rho from the origin, at angle phi from the positive z-axis, and with angle theta round from the x-axis.">
+      </figure>
+    </div>
+  </section>
+
+  <!-- NEW: simple surfaces -->
+  <section>
+    <h3>Choosing coordinates: what is "simple" in each system?</h3>
+    <table class="compare">
+      <thead><tr><th>Equation</th><th>Surface</th><th>Best system</th></tr></thead>
+      <tbody>
+        <tr><td>$z = $ const</td><td>horizontal plane</td><td>Cartesian or cylindrical</td></tr>
+        <tr><td>$r = a$</td><td>cylinder of radius $a$ about the $z$-axis</td><td>cylindrical</td></tr>
+        <tr><td>$\rho = a$</td><td>sphere of radius $a$ centred at the origin</td><td>spherical</td></tr>
+        <tr><td>$\phi = $ const</td><td>cone about the $z$-axis (half-angle $\phi$)</td><td>spherical</td></tr>
+        <tr><td>$\theta = $ const</td><td>half-plane through the $z$-axis</td><td>cylindrical or spherical</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment small"><span class="accent">Tip:</span> pick the system in which the boundary of your region is "coordinate = constant".
+    This choice makes the integrals in Lectures 4, 8 and 9 much easier.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 1.3 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 1.3</span>
+      <p>Find a spherical coordinate equation for (1) the cone $z=\sqrt{x^2+y^2}$ and (2) the sphere $x^2+y^2+(z-1)^2=1$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>1. Recall that $x=\rho\sin\phi\cos\theta$, $\ y=\rho\sin\phi\sin\theta$, $\ z=\rho\cos\phi$. Substituting for $x, y, z$ we get</p>
+      \[
+        \rho\cos\phi = \sqrt{\rho^2\sin^2\phi\cos^2\theta+\rho^2\sin^2\phi\sin^2\theta} =\sqrt{\rho^2\sin^2\phi} = \rho\sin\phi
+      \]
+      <p class="small muted">($\sin\phi\geq 0$ because $0\leq\phi\leq\pi$.)</p>
+    </div>
+    <div class="fragment">
+      <p>For $\rho\neq 0$ this gives $\cos\phi = \sin\phi$, so $\ \answer{\phi = \frac{\pi}{4}}$ (the origin, $\rho = 0$, lies on this cone anyway).</p>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 1.3 (ctd)</h3>
+    <div class="cols even">
+      <div>
+        <p>2. As above, substitute for $x, y, z$:</p>
+        \[
+        \begin{align*}
+          \rho^2\sin^2\phi\cos^2\theta+\rho^2\sin^2\phi\sin^2\theta+\left(\rho\cos\phi-1\right)^2&=1\\
+          \rho^2\sin^2\phi\left(\cos^2\theta+\sin^2\theta\right)+\rho^2\cos^2\phi-2\rho\cos\phi+1&=1
+        \end{align*}
+        \]
+        <div class="fragment">
+          <p>or $\ \rho^2\left(\sin^2\phi+\cos^2\phi\right) = 2\rho\cos\phi$, so that</p>
+          \[ \rho^2=2\rho\cos\phi \implies \answer{\rho=2\cos\phi} \]
+          <p class="small muted">Dividing by $\rho$ loses nothing: the origin is on the sphere, at $\phi=\pi/2$.
+          Check: at $\phi=0$, $\rho = 2$, the top of the sphere $(0,0,2)$ ✓.</p>
+        </div>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L1-ex13.svg" style="height:270px;max-width:100%"
+             alt="Left: the cone z = sqrt(x squared plus y squared), opening upwards with half-angle pi over 4. Right: the sphere of radius 1 centred at (0, 0, 1), touching the origin.">
+      </figure>
+    </div>
+  </section>
+</section>
+
+<!-- NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>The sign of the $\mathbf j$-component of a cross product.</li>
+        <li>Writing $\mathbf u\times\mathbf v = \mathbf v\times\mathbf u$: the order matters.</li>
+        <li>Forgetting to divide by both magnitudes when finding an angle.</li>
+        <li>Assuming a plane goes through the origin.</li>
+        <li>$\theta=\arctan(y/x)$ in the wrong quadrant.</li>
+        <li>Mixing up $\theta$ and $\phi$ in spherical coordinates.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Dot $\mathbf u\times\mathbf v$ with $\mathbf u$ and with $\mathbf v$: both should give $0$.</li>
+        <li>$|\cos\theta|\leq 1$; if not, there is an arithmetic slip.</li>
+        <li>Substitute a known point into your plane or surface equation.</li>
+        <li>Sketch the point to fix the quadrant.</li>
+        <li>Convert back: your Cartesian answer should give the polar equation again.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 1 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Module/assessment overview</li>
+        <li>Revision of vectors</li>
+        <li>Coordinate systems in 2 and 3 dimensions</li>
+      </ul>
+    </li>
+    <li>After this lecture you should be able to
+      <ul>
+        <li>Solve basic vector problems (revision)</li>
+        <li>Be aware of the different coordinate systems used to describe 2- and 3-dimensional space</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 1 Q1–Q4, Q7 · Read: Notes §1.1</p>
+  <aside class="notes">The "you should" items are as in the original, apart from merging "Be able to" into the lead-in.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-
-
