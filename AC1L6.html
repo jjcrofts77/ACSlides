@@ -1,505 +1,606 @@
 <!DOCTYPE html>
-<html>
+<!--
+  PROTOTYPE restyle of AC1L6.html (Lecture 6: line integrals ctd, conservative fields), December 2026.
+  The original AC1L6.html is unchanged.
+
+  As in the Lecture 8-10 prototypes, this version adds teaching material (marked NEW in the comments).
+
+  Corrections to the original content (please check):
+    1. "Properties of line integrals": the original said int_{-C} f ds = -int_C f ds. That is false for
+       scalar line integrals (reversing C leaves them unchanged); it is true for int_C F.dr. Both are now stated.
+    2. Component test: "conservative if and only if" needs the domain to be simply connected (e.g. all of R^3).
+       Added, with the vortex field (AC1L3 Ex 3.2(ii)) as the counterexample, and the test written as curl F = 0.
+    3. Typos: "it can be show" -> "shown"; "Caclulating" -> "Calculating"; "The result overpage" -> "The result
+       on the previous slide".
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 6: Line integrals (ctd) and conservative fields</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <section>
-	<h1>Advanced Calculus</h1>
-    <h2>Lecture 6</h2>
-    <p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-    <p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	<!-- ################################################### -->
-    <!-- ################################################### -->			
-	<section align="left">
-	<h1>Advanced Calculus L6</h1>
-	<br>
-	<ul>	
-		<li style="color:#00FF00">Line integrals (ctd)</li>
-		<br>
-		<li>Conservative fields</li>
-		
-		<ul>
-		<li>Potential functions</li>										
-		<li>Independence of path and the curl operator</li>
-		</ul>
-	</ul>
-	</section>
-	
-	<section>
-		<section  align="left">	
-		<h3>How to evaluate a line integral</h3>
-		<p>Recall from last week that to integrate a continuous function $f(x,y,z)$ over a curve $C$:</p>
-		<ol>
-			<li><p>Find a parametrisation of $C$,</p>
-			\[
-			\mathbf{r}(t) = (g(t), h(t), k(t)), \quad t\in[a, b]
-			\]
-			</li><br>
-			<li><p>Evaluate the integral as</p>
-			\[
-			\int_C f(x,y,z)\,\mathrm{d}s = \int_a^b f(g(t),h(t),k(t))|\mathbf{r}'(t)|\,\mathrm{d}t
-			\]
-			</li>
-		</ol>	
-		<br><br>
-		<p class="fragment fade-in" style="color:#00FF00">Note that if $f$ has constant value 1, then the integral of $f$ over $C$ gives the length of $C$</p>
-		</section>
-		
-		<section  align="left">	
-		<h3>Properties of line integrals</h3>
-		<p>Line integrals have the useful property that if a curve $C$ is made by joining a finite number of curves 
-		$C_1, C_2, \ldots, C_n$ end to end, then the integral of a function over $C$ is the 
-		<span style="color:#00FF00"><b>sum of the integrals</b></span> over the curves that make it up</p>
-		<br>
-		
-		\[
-		\color{red}{\boxed{\color{white}{
-		 \int_C f\,\mathrm{d}s = \int_{C_1}f\,\mathrm{d}s + \int_{C_2}f\,\mathrm{d}s +\cdots+\int_{C_n}f\,\mathrm{d}s
-		 }}}
-		\]
-		
-		<br>
-		<span class="fragment fade-in">
-		<p>The line integral along a curve changes sign when the curve's orientation is reversed. 
-		Specifically, the <span style="color:#00FF00"><b>integral along the reversed curve</b></span>, denoted $-C$, is the negative of the integral along the original 
-		curve $C$, <em>i.e.</em></p>
-		<br>
-		\[
-		\color{red}{\boxed{\color{white}{
-		\int_{-C}f\,\mathrm{d}s = -\int_{C}f\,\mathrm{d}s 
-		}}}
-		\]
-		</span>
-		</section>
-	</section>
-	
-	<section>
-		<section  align="left">	
-		<h3>Example 6.1</h3>
-		<p>Let</p>
-		\[
-		\mathbf{F} = \left(y^2-x^2\right)\mathbf{i}+\left(x^2+y^2\right)\mathbf{j}
-		\]
-		<p> and let $C$ be the boundary of the region $\mathcal{D}$ in the first quadrant bounded by the triangle 
-		$y=0$, $x=3$ and $y=x$, oriented counter-clockwise.</p>
-		
-		<p>(a) Sketch the region $\mathcal{D}$</p>
-		<p>(b) Evaluate $\displaystyle \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$ directly by parametrising $C$</p>
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>We begin by drawing the region $\mathcal{D}$</p>
-		
-		<p>Note also that $C = C_1 +C_2+C_3$ consists of three sections</p>
-		
-		<p>(traversed counter-clockwise)</p>
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:450px;left:850px"				
-				height="175"					
-				src="figures/Example6p1Region.png">
-		
-		</span>
-		</section>
-		
-		<section  align="left">	
-		<h3>Example 6.1 (ctd)</h3>
-		<p>We have three integrals to compute</p>
-		<p>$C_1:$</p>
-		\[
-		\begin{align*}
-		\mathbf{r}(t) &= (3t,0) \quad t\in[0,1]\\
-		\mathbf{r}'(t) &= (3, 0)\\
-		\mathbf{F}(\mathbf{r}(t)) &= (-9t^2, 9t^2)\\
-		\end{align*}
-		\]
-		<span class="fragment fade-in">
-		<p>Therefore</p>
-		\[
-		\begin{align*}
-		\int_{C_1}\mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \int_0^1\mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t\\
-		&=\int_0^1 -27t^2\,\mathrm{d}t\\
-		&=\bigg[-9t^3\bigg]_0^1 = -9
-		\end{align*}
-		\]
-		</span>
-		</section>
-		
-		<section  align="left">	
-		<h3>Example 6.1 (ctd)</h3>
-		<p>We have three integrals to compute</p>
-		<p>$C_2:$</p>
-		\[
-		\begin{align*}
-		\mathbf{r}(t) &= (3,3t) \quad t\in[0,1]\\
-		\mathbf{r}'(t) &= (0, 3)\\
-		\mathbf{F}(\mathbf{r}(t)) &= (9t^2-9, 9t^2+9)\\
-		\end{align*}
-		\]
-		<span class="fragment fade-in">
-		<p>Therefore</p>
-		\[
-		\begin{align*}
-		\int_{C_2}\mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \int_0^1\mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t\\
-		&=27\int_0^1 t^2+1\,\mathrm{d}t\\
-		&=27\bigg[\frac{1}{3}t^3+t\bigg]_0^1 = 27\left(\frac{4}{3}\right) = 36
-		\end{align*}
-		\]
-		</span>
-		</section>
-		
-		<section  align="left">	
-		<span style="font-size:24px">
-		<h3>Example 6.1 (ctd)</h3>
-		<p>We have three integrals to compute</p>
-		<p>$-C_3:$</p>
-		\[
-		\begin{align*}
-		\mathbf{r}(t) &= (3t,3t) \quad t\in[0,1]\\
-		\mathbf{r}'(t) &= (3, 3)\\
-		\mathbf{F}(\mathbf{r}(t)) &= (0, 18t^2)\\
-		\end{align*}
-		\]
-		<span class="fragment fade-in">
-		<p>Therefore</p>
-		\[
-		\begin{align*}
-		\int_{-C_3}\mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \int_0^1\mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t\\
-		&=\int_0^1 54t^2\,\mathrm{d}t\\
-		&=\bigg[18t^3\bigg]_0^1 = 18
-		\end{align*}
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>The final result is $\int_{C_3}\mathbf{F}\cdot\mathrm{d}\mathbf{r}=-18 \implies$</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		\int_{C}\mathbf{F}\cdot\mathrm{d}\mathbf{r} = \int_{C_1}\mathbf{F}\cdot\mathrm{d}\mathbf{r}+\int_{C_2}\mathbf{F}\cdot\mathrm{d}\mathbf{r}
-		+\int_{C_3}\mathbf{F}\cdot\mathrm{d}\mathbf{r} = -9 + 36 - 18 = 9
-		}}}
-		\]
-		</span>
-		</span>
-		</section>
-	</section>
-	
-	<section align="left">
-	<h1>Advanced Calculus L6</h1>
-	<br>
-	<ul>	
-		<li>Line integrals (ctd)</li>
-		<br>
-		<li style="color:#00FF00">Conservative fields</li>
-		
-		<ul>
-		<li>Potential functions</li>										
-		<li>Independence of path and the curl operator</li>
-		</ul>
-	</ul>
-	</section>
-			
-	<section>
-	<section  align="left">		
-	<h3>Conservative fields</h3>
-	
-	<textBox touch-action="none">
-		<boxTitle>
-		<h3>Definition 6.1</h3>
-		</boxTitle>
-		<p>Let $\mathbf{F}$ be a field defined on an open region $\mathcal{D}$ in space, and suppose for any 
-		two points $A$ and $B$ the integral </p>
-		\[
-			\int_A^B\mathbf{F}\cdot\mathrm{d}\mathbf{r}
-		\]
-		<p>is the same over all paths. Then the integral is said to be <b>path independent in $\mathcal{D}$</b> and 
-		the field $\mathbf{F}$ is said to be <b>conservative on $\mathcal{D}$</b></p>
-		<p></p>
-	</textBox>	
-		
-		<p style="color:#00FF00" class="fragment fade-in">The word conservative here comes from physics where it refers to fields in which energy is conserved</p>
-	</section>			
-	
-	<section  align="left">		
-	<h3>Potential functions</h3>
-	
-	<textBox touch-action="none">
-		<boxTitle>
-		<h3>Definition 6.2</h3>
-		</boxTitle>
-		<p>If $\mathbf{F}$ is a field defined on $\mathcal{D}$ and</p>		
-		\[
-			\mathbf{F} = \nabla f
-		\]
-		<p>for some scalar function $f$ on $\mathcal{D}$, then $f$ is called a <b>potential function</b> for $\mathbf{F}$</p>
-		<p></p>
-	</textBox>	
-	<span class="fragment fade-in">
-	
-	<p>Importantly, it can be show that in this case the integral $\displaystyle \int_C \mathbf{F}\cdot\mathrm{d}\mathbf{r}~$
-	greatly simplifies:</p>
-	\[
-	\color{red}{\boxed{\color{white}{
-	 \int_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} = \int_C\nabla f\cdot\mathrm{d}\mathbf{r} = f(B)-f(A)
-	 }}}
-	\]
-	<p>where $A, B$ are respectively the start and end points of $C$</p>
-	
-	<p style="color:#00FF00">This is the vector calculus equivalent of the Fundamental Theorem of Calculus</p>
-	</span>
-	</section>
-	
-	<section  align="left">		
-	<h3>Some important consequences</h3>
-	
-	<p>The result overpage tells us that for a conservative field $\mathbf{F}$ the line integral $\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$ 
-	depends only on the endpoints and not the specific path joining them</p>
-	
-	<span class="fragment fade-in">
-	<textBox touch-action="none">
-		<boxTitle>
-		<h3>Theorem 6.1</h3>
-		</boxTitle>
-		<p>The following statements are equivalent:</p>		
-		<ol>
-			<li>$\displaystyle \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} = 0$ around every closed loop in $\mathcal{D}~~~$</li>
-			<li>The field $\mathbf{F}$ is conservative on $\mathcal{D}$</li>
-		</ol>
-		<p></p>
-	</textBox>	
-	</span>
-	</section>
-	
-	</section>
-	
-	<section  align="left">		
-	<h3>Example 6.2</h3>
-	<p>Find the work done by the conservative field </p>
-	\[
-	 \mathbf{F} = (yz, xz, xy) = \nabla\left(xyz\right)
-	\]
-	<p>along any smooth curve $C$ joining $(-1, 3, 9)$ to $(1, 6, -4)$</p>
-	
-	<h3>Solution</h3>
-	<span class="fragment fade-in">
-	<p>With $f(x,y,z) = xyz$, we have </p>
-	\[
-		\begin{align*}
-		\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} &=\int_A^B \nabla f\cdot \mathrm{d}\mathbf{r}\\
-		&= f(B)-f(A)\\
-		&= \left.xyz\right|_{(1, 6, -4)} - \left.xyz\right|_{(-1, 3 , 9)}\\
-		&=(1)(6)(-4) - (-1)(3)(9)\\
-		&=-24+27 = 3
-		\end{align*}
-	\]
-	</span>
-	<p class="fragment fade-in" style="color:#00FF00"> Here we were provided with the potential function, but what if we aren't ...</p>
-	</section>
-	
-	<section>
-		<section  align="left">		
-		<span style="font-size:24px">
-		<h3>Finding potentials for conservative fields</h3>
-	
-		<textBox touch-action="none">
-			<boxTitle>
-			<h3>Component test for conservative fields</h3>
-			</boxTitle>
-			<p>Let $\mathbf{F} = (g(x,y,z), h(x,y,z), k(x,y,z))$ be a field, then $\mathbf{F}$ is <b>conservative</b>
-			if and only if</p>		
-			\[
-				\frac{\partial k}{\partial y} = \frac{\partial h}{\partial z}, \quad \frac{\partial g}{\partial z} = \frac{\partial k}{\partial x}, \quad
-				\text{and}\quad \frac{\partial h}{\partial x} = \frac{\partial g}{\partial y}
-			\]		
-			<p></p>
-		</textBox>	
-	
-		<span class="fragment fade-in">
-		<p>When we know $\mathbf{F}$ is conservative then we usually want to find a potential function</p>
-			
-		<p>This requires solving $\nabla f = \mathbf{F}$, <em>i.e.</em></p>
-		\[
-			\left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z}\right) = 
-			\left(g(x,y,z), h(x,y,z), k(x,y,z)\right)
-		\]
-		<p>Or integrating</p>
-		\[
-			\color{red}{\boxed{\color{white}{
-			\frac{\partial f}{\partial x} = g, \quad\frac{\partial f}{\partial y} = h, \quad\frac{\partial f}{\partial z} = k
-			}}}
-		\]
-		</span>
-		</span>	
-		</section>	
-		
-		<section  align="left">				
-		<h3>Example 6.3</h3>
-		<p>Show that</p> 
-		\[
-		\mathbf{F} = (e^x\cos{y}+yz, xz-e^x\sin{y}, xy+z)
-		\]
-		<p>is conservative and find a potential function for it</p>
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>Applying the test to</p>
-		\[
-		 g = e^x\cos{y}+yz, \quad h = xz-e^x\sin{y}, \quad k = xy+z
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>we find</p>
-		\[
-		 \frac{\partial k}{\partial y} = x = \frac{\partial h}{\partial z},\quad\frac{\partial g}{\partial z} = y = \frac{\partial k}{\partial x},
-		 \quad\frac{\partial h}{\partial x} = -e^x\sin{y}+z = \frac{\partial g}{\partial y}
-		\]
-		<p>Proving the field <em>is</em> conservative</p> 
-		
-		</span>
-		</section>
-		
-		<section  align="left">				
-		<h3>Example 6.3 (ctd)</h3>
-		<p>Thus there exists an $f$ with $\nabla f=\mathbf{F}$</p> 
-		
-		<span class="fragment fade-in">
-		<p>We find $f$ by integrating</p>
-		\[
-		\frac{\partial f}{\partial x} = e^x\cos{y}+yz,\quad\frac{\partial f}{\partial y} = xz-e^x\sin{y},\quad 
-		\frac{\partial f}{\partial z} = xy+z
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>Integrating the first equation wrt $x$:</p>
-		\[
-		 f(x,y,z) = e^x\cos{y} + xyz + M(y,z)
-		\]
-		<span class="fragment fade-in">
-		<p>Caclulating $\partial f/\partial y$ and matching with our previous expression gives</p>
-		\[
-		 -e^x\sin{y} + xz + \frac{\partial M}{\partial y} = -e^x\sin{y} + xz
-		\]
-		<p>so $\partial M/\partial y = 0$ meaning $M$ is a function of $z$ only so</p>
-		\[
-		 f(x,y,z) = e^x\cos{y}+xyz+N(z)
-		\]
-		</span>
-		</section>
-		
-		<section  align="left">				
-		<h3>Example 6.3 (ctd)</h3>
-		<p>Computing $\partial f/\partial z$ and matching with our previous expression gives
-		\[
-		 xy+\frac{\partial N}{\partial z} = xy+z		 
-		\]
-		<p>so</p>
-		\[
-		 N(z) = \frac{z^2}{2} + C
-		\]
-		<span class="fragment fade-in">
-		<p>Hence</p>
-		\[ 
-			\color{red}{\boxed{\color{white}{
-			f(x,y,z) = e^x\cos{y}+xyz+\frac{z^2}{2}+C
-			}}}
-		\]
-		</span>
-		</section>
-	</section>				
-				
-	<section>
-	<h2 style="color:#00FF00">Lecture 6 Review</h2>
-	<br>
-					
-	<ul>						
-		<li>In this lecture we covered</li>
-		<ul><li>Line integrals (ctd)</li>
-			<li>Conservative fields</li>
-			<ul>
-				<li>Potential functions</li>							
-				<li>Independence of path and the curl operator</li>
-			</ul>
-		</ul><br>
-		<li>After this lecture you should be able to</li>
-		<ul>
-			<li>Identify a conservative vector field by calculating its curl and explain why this condition is important</li>
-			<li>Determine the potential function for a given conservative field</li>
-			<li>Apply the Fundamental Theorem for Line Integrals to efficiently evaluate line integrals for conservative fields, 
-			thereby demonstrating path independence</li>
-		</ul><br>					
-	</ul>			
-					
-	</section>					
-	<!-- ################################################### -->
-	<!-- ################################################### -->
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 6: Line integrals (ctd) and conservative fields</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (two kinds of line integral, takeaways, why f(B) − f(A) works, the hole warning,
+    quick checks, recipe, common mistakes) can be skipped if time is short.
+  </aside>
+</section>
+
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 6</h2>
+  <ul class="agenda">
+    <li class="current">Line integrals (ctd)</li>
+    <li>Conservative fields
+      <ul><li>Potential functions</li><li>Independence of path and the curl operator</li></ul>
+    </li>
+  </ul>
+</section>
+
+<!-- ===================================================== Recap (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §4.2.2</span>
+    <h3>How to evaluate a line integral</h3>
+    <p>Recall from last week that to integrate a continuous function $f(x,y,z)$ over a curve $C$:</p>
+    <ol>
+      <li>Find a parametrisation of $C$,
+      \[
+      \mathbf{r}(t) = (g(t), h(t), k(t)), \quad t\in[a, b]
+      \]
+      </li>
+      <li>Evaluate the integral as
+      \[
+      \int_C f(x,y,z)\,\mathrm{d}s = \int_a^b f(g(t),h(t),k(t))|\mathbf{r}'(t)|\,\mathrm{d}t
+      \]
+      </li>
+    </ol>
+    <p class="fragment accent">Note that if $f$ has constant value 1, then the integral of $f$ over $C$ gives the length of $C$</p>
+  </section>
+
+  <section>
+    <h3>Properties of line integrals</h3>
+    <p>Line integrals have the useful property that if a curve $C$ is made by joining a finite number of curves
+    $C_1, C_2, \ldots, C_n$ end to end, then the integral of a function over $C$ is the
+    <strong>sum of the integrals</strong> over the curves that make it up</p>
+    \[
+     \answer{\int_C f\,\mathrm{d}s = \int_{C_1}f\,\mathrm{d}s + \int_{C_2}f\,\mathrm{d}s +\cdots+\int_{C_n}f\,\mathrm{d}s}
+    \]
+    <div class="fragment">
+      <p>Reversing the curve's orientation (written $-C$) affects the two kinds of line integral differently:</p>
+      \[
+      \answer{\int_{-C}f\,\mathrm{d}s = +\int_{C}f\,\mathrm{d}s}
+      \qquad\text{but}\qquad
+      \answer{\int_{-C}\mathbf{F}\cdot\mathrm{d}\mathbf{r} = -\int_{C}\mathbf{F}\cdot\mathrm{d}\mathbf{r}}
+      \]
+      <p class="small muted">$\mathrm{d}s = |\mathbf{r}'(t)|\,\mathrm{d}t$ is a length, so it is always positive; $\mathrm{d}\mathbf{r}$ is a vector and points the other way on $-C$.</p>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <aside class="notes">
+      Corrected from the original, which said ∫_{-C} f ds = −∫_C f ds. That is false for scalar line integrals
+      (mass of a wire doesn't depend on which end you start). The sign change is for ∫ F·dr, which is what Ex 6.1 uses.
+    </aside>
+  </section>
+</section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
+<!-- ===================================================== NEW: two kinds -->
+<section>
+  <h3>Two kinds of line integral</h3>
+  <table class="compare">
+    <tr><th></th><th>Scalar: $\displaystyle\int_C f\,\mathrm{d}s$</th><th>Vector: $\displaystyle\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$</th></tr>
+    <tr><td>Integrand</td><td>a scalar field $f$</td><td>a vector field $\mathbf{F}$</td></tr>
+    <tr><td>In terms of $t$</td><td>$f(\mathbf{r}(t))\,|\mathbf{r}'(t)|\,\mathrm{d}t$</td><td>$\mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,\mathrm{d}t$</td></tr>
+    <tr><td>Meaning</td><td>length ($f=1$), mass of a wire</td><td>work done by a force, circulation</td></tr>
+    <tr><td>Reverse the curve</td><td>unchanged</td><td>changes sign</td></tr>
+    <tr><td>Square root?</td><td>yes, in $|\mathbf{r}'(t)|$</td><td>no</td></tr>
+  </table>
+  <p class="fragment accent">Everything from now on in this lecture is about the vector kind, $\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$.</p>
+</section>
+
+<!-- ===================================================== Example 6.1 (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §4.2.2</span>
+    <div class="cols wide-left">
+      <div>
+        <div class="box example">
+          <span class="box-title">Example 6.1</span>
+          <p>Let $\mathbf{F} = \left(y^2-x^2\right)\mathbf{i}+\left(x^2+y^2\right)\mathbf{j}$
+          and let $C$ be the boundary of the region $\mathcal{D}$ in the first quadrant bounded by the triangle
+          $y=0$, $x=3$ and $y=x$, oriented counter-clockwise.</p>
+          <p>(a) Sketch the region $\mathcal{D}$</p>
+          <p>(b) Evaluate $\displaystyle \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$ directly by parametrising $C$</p>
         </div>
+        <span class="solution-label">Solution</span>
+        <div class="fragment" data-fragment-index="1">
+          <p>We begin by drawing the region $\mathcal{D}$. Note also that $C = C_1 +C_2+C_3$ consists of three sections
+          (traversed counter-clockwise).</p>
         </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+      </div>
+      <figure class="fragment" data-fragment-index="1">
+        <img src="figures/svg/L6-triangle.svg" style="max-height:330px"
+             alt="The triangle with vertices (0,0), (3,0) and (3,3). C1 runs along the x-axis to (3,0), C2 up the line x = 3 to (3,3), and C3 back down the diagonal y = x to the origin.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 6.1 (ctd)</h3>
+    <p>We have three integrals to compute</p>
+    <div class="cols even" style="align-items:start">
+      <div>
+        <p>$C_1:$</p>
+        \[
+        \begin{align*}
+        \mathbf{r}(t) &= (3t,0) \quad t\in[0,1]\\
+        \mathbf{r}'(t) &= (3, 0)\\
+        \mathbf{F}(\mathbf{r}(t)) &= (-9t^2, 9t^2)
+        \end{align*}
+        \]
+        <div class="fragment">
+          <p>Therefore</p>
+          \[
+          \int_{C_1}\mathbf{F}\cdot\mathrm{d}\mathbf{r} = \int_0^1 -27t^2\,\mathrm{d}t = \bigg[-9t^3\bigg]_0^1 = -9
+          \]
+        </div>
+      </div>
+      <div class="fragment">
+        <p>$C_2:$</p>
+        \[
+        \begin{align*}
+        \mathbf{r}(t) &= (3,3t) \quad t\in[0,1]\\
+        \mathbf{r}'(t) &= (0, 3)\\
+        \mathbf{F}(\mathbf{r}(t)) &= (9t^2-9, 9t^2+9)
+        \end{align*}
+        \]
+        <p>Therefore</p>
+        \[
+        \begin{align*}
+        \int_{C_2}\mathbf{F}\cdot\mathrm{d}\mathbf{r} &= 27\int_0^1 (t^2+1)\,\mathrm{d}t\\
+        &=27\bigg[\frac{1}{3}t^3+t\bigg]_0^1 = 27\left(\frac{4}{3}\right) = 36
+        \end{align*}
+        \]
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 6.1 (ctd)</h3>
+    <p>$-C_3$ (the diagonal traversed from $(0,0)$ to $(3,3)$, which is easier to parametrise):</p>
+    \[
+    \mathbf{r}(t) = (3t,3t) \quad t\in[0,1],\qquad
+    \mathbf{r}'(t) = (3, 3),\qquad
+    \mathbf{F}(\mathbf{r}(t)) = (0, 18t^2)
+    \]
+    <div class="fragment">
+      <p>Therefore</p>
+      \[
+      \int_{-C_3}\mathbf{F}\cdot\mathrm{d}\mathbf{r} = \int_0^1 54t^2\,\mathrm{d}t = \bigg[18t^3\bigg]_0^1 = 18
+      \]
+    </div>
+    <div class="fragment">
+      <p>The final result is $\int_{C_3}\mathbf{F}\cdot\mathrm{d}\mathbf{r}=-18 \implies$</p>
+      \[
+      \answer{
+      \oint_{C}\mathbf{F}\cdot\mathrm{d}\mathbf{r} = \int_{C_1}\mathbf{F}\cdot\mathrm{d}\mathbf{r}+\int_{C_2}\mathbf{F}\cdot\mathrm{d}\mathbf{r}
+      +\int_{C_3}\mathbf{F}\cdot\mathrm{d}\mathbf{r} = -9 + 36 - 18 = 9}
+      \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 6.1: what to take away</h3>
+    <div class="box theorem">
+      <span class="box-title">Tip: parametrise the easy way, then fix the sign</span>
+      <p>$C_3$ runs from $(3,3)$ down to $(0,0)$. It is easier to parametrise $-C_3$ (upwards, $t\in[0,1]$) and use $\int_{C_3} = -\int_{-C_3}$. Each piece of a straight-line path: $\mathbf{r}(t) = A + t(B-A)$, $t\in[0,1]$.</p>
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Look ahead</span>
+      <p>The loop integral is $9\neq0$. After today's Theorem 6.1, that tells us at once that $\mathbf{F}$ is <strong>not conservative</strong>.
+      In Lecture 7, Green's theorem gives the same $9$ in one line: $\displaystyle\iint_\mathcal{D}(2x-2y)\,\mathrm{d}A = \int_0^3\!\!\int_0^x(2x-2y)\,\mathrm{d}y\,\mathrm{d}x = 9$.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 6</h2>
+  <ul class="agenda">
+    <li class="done">Line integrals (ctd)</li>
+    <li class="current">Conservative fields
+      <ul><li>Potential functions</li><li>Independence of path and the curl operator</li></ul>
+    </li>
+  </ul>
+</section>
+
+<!-- ===================================================== Conservative fields (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §4.2.3</span>
+    <h3>Conservative fields</h3>
+    <div class="cols wide-left">
+      <div class="box definition">
+        <span class="box-title">Definition 6.1</span>
+        <p>Let $\mathbf{F}$ be a field defined on an open region $\mathcal{D}$ in space, and suppose for any
+        two points $A$ and $B$ the integral</p>
+        \[
+          \int_A^B\mathbf{F}\cdot\mathrm{d}\mathbf{r}
+        \]
+        <p>is the same over all paths. Then the integral is said to be <strong>path independent in $\mathcal{D}$</strong> and
+        the field $\mathbf{F}$ is said to be <strong>conservative on $\mathcal{D}$</strong></p>
+      </div>
+      <figure>
+        <img src="figures/svg/L6-paths.svg" style="max-height:230px"
+             alt="Left: two different curves C1 and C2 from A to B. Right: C1 followed by C2 reversed makes a closed loop.">
+      </figure>
+    </div>
+    <p class="fragment accent">The word conservative here comes from physics where it refers to fields in which energy is conserved</p>
+    <aside class="notes">
+      Gravity near the ground: carrying a box upstairs by the lift or by the stairs takes the same work against gravity.
+      Only the change in height matters. Friction is the classic non-conservative force: a longer route costs more.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Potential functions</h3>
+    <div class="box definition">
+      <span class="box-title">Definition 6.2</span>
+      <p>If $\mathbf{F}$ is a field defined on $\mathcal{D}$ and $\mathbf{F} = \nabla f$
+      for some scalar function $f$ on $\mathcal{D}$, then $f$ is called a <strong>potential function</strong> for $\mathbf{F}$</p>
+    </div>
+    <div class="fragment">
+      <p>Importantly, it can be shown that in this case the integral $\displaystyle \int_C \mathbf{F}\cdot\mathrm{d}\mathbf{r}~$
+      greatly simplifies:</p>
+      \[
+       \answer{\int_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} = \int_C\nabla f\cdot\mathrm{d}\mathbf{r} = f(B)-f(A)}
+      \]
+      <p>where $A, B$ are respectively the start and end points of $C$</p>
+      <p class="accent">This is the vector calculus equivalent of the Fundamental Theorem of Calculus</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Why $f(B)-f(A)$? The chain rule</h3>
+    <p>Let $\mathbf{r}(t)$, $t\in[a,b]$, run along $C$ from $A=\mathbf{r}(a)$ to $B=\mathbf{r}(b)$. By the chain rule (Lecture 2):</p>
+    \[
+      \frac{\mathrm{d}}{\mathrm{d}t}f(\mathbf{r}(t)) = \frac{\partial f}{\partial x}x'(t)+\frac{\partial f}{\partial y}y'(t)+\frac{\partial f}{\partial z}z'(t) = \nabla f(\mathbf{r}(t))\cdot\mathbf{r}'(t)
+    \]
+    <div class="fragment">
+      <p>So the integrand is an exact derivative, and the ordinary Fundamental Theorem of Calculus finishes the job:</p>
+      \[
+        \int_C\nabla f\cdot\mathrm{d}\mathbf{r} = \int_a^b\frac{\mathrm{d}}{\mathrm{d}t}f(\mathbf{r}(t))\,\mathrm{d}t = f(\mathbf{r}(b)) - f(\mathbf{r}(a)) = f(B)-f(A).
+      \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Picture it</span>
+      <p>$f$ is a height above a map, and $\nabla f\cdot\mathrm{d}\mathbf{r}$ is the climb on each small step. However you walk, the total climb is the height at the end minus the height at the start.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Some important consequences</h3>
+    <p>The result on the previous slide tells us that for a conservative field $\mathbf{F}$ the line integral $\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$
+    depends only on the endpoints and not the specific path joining them</p>
+    <div class="fragment box theorem">
+      <span class="box-title">Theorem 6.1</span>
+      <p>The following statements are equivalent:</p>
+      <ol>
+        <li>$\displaystyle \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} = 0$ around every closed loop in $\mathcal{D}$</li>
+        <li>The field $\mathbf{F}$ is conservative on $\mathcal{D}$</li>
+      </ol>
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Why (see the picture two slides back)</span>
+      <p>Going out along $C_1$ and back along $C_2$ reversed is a closed loop, so
+      $\oint = \int_{C_1}-\int_{C_2}$. "Every loop gives $0$" is the same as "every pair of paths gives the same answer".</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Example 6.2 -->
+<section>
+  <span class="notes-ref">Notes §4.2.3</span>
+  <div class="box example">
+    <span class="box-title">Example 6.2</span>
+    <p>Find the work done by the conservative field $\mathbf{F} = (yz, xz, xy) = \nabla\left(xyz\right)$
+    along any smooth curve $C$ joining $(-1, 3, 9)$ to $(1, 6, -4)$</p>
+  </div>
+  <span class="solution-label">Solution</span>
+  <div class="fragment">
+    <p>With $f(x,y,z) = xyz$, we have</p>
+    \[
+      \begin{align*}
+      \int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} &=\int_A^B \nabla f\cdot \mathrm{d}\mathbf{r} = f(B)-f(A)
+      = \left.xyz\right|_{(1, 6, -4)} - \left.xyz\right|_{(-1, 3 , 9)}\\
+      &=(1)(6)(-4) - (-1)(3)(9) =-24+27 = \answer{3}
+      \end{align*}
+    \]
+  </div>
+  <p class="fragment accent">Here we were provided with the potential function, but what if we aren't ...</p>
+  <aside class="notes">Point out: no parametrisation at all, and the answer is the same for every curve.</aside>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>$\mathbf{F} = (y,\ x,\ 2z) = \nabla(xy+z^2)$. What is $\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$ along a wiggly curve $C$ from $(0,0,0)$ to $(1,2,3)$?</p>
+    <ol class="choices">
+      <li>$11$</li>
+      <li>$6$</li>
+      <li>$0$</li>
+      <li>It depends on the curve</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> $f(1,2,3) - f(0,0,0) = (1\cdot2 + 3^2) - 0 = 11$. The wiggles don't matter.</p>
+    <p class="muted">B adds the coordinates; C confuses this with a closed loop; D forgets that $\mathbf{F}$ is a gradient.</p>
+  </div>
+  <aside class="notes">Poll A–D.</aside>
+</section>
+
+<!-- ===================================================== Finding potentials (vertical stack) -->
+<section>
+  <section class="dense">
+    <span class="notes-ref">Notes §4.2.3</span>
+    <h3>Finding potentials for conservative fields</h3>
+    <div class="box theorem">
+      <span class="box-title">Component test for conservative fields</span>
+      <p>Let $\mathbf{F} = (g(x,y,z), h(x,y,z), k(x,y,z))$ be a field on a <strong>simply connected</strong> domain $\mathcal{D}$ (for example all of $\mathbb{R}^3$), then $\mathbf{F}$ is <strong>conservative</strong>
+      if and only if</p>
+      \[
+        \frac{\partial k}{\partial y} = \frac{\partial h}{\partial z}, \quad \frac{\partial g}{\partial z} = \frac{\partial k}{\partial x}, \quad
+        \text{and}\quad \frac{\partial h}{\partial x} = \frac{\partial g}{\partial y}
+      \]
+      <p>The three conditions say exactly that $\nabla\times\mathbf{F} = \mathbf{0}$.</p>
+    </div>
+    <div class="fragment">
+      <p>When we know $\mathbf{F}$ is conservative then we usually want to find a potential function.
+      This requires solving $\nabla f = \mathbf{F}$, <em>i.e.</em></p>
+      \[
+        \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z}\right) =
+        \left(g(x,y,z), h(x,y,z), k(x,y,z)\right)
+      \]
+      <p>Or integrating</p>
+      \[
+        \answer{\frac{\partial f}{\partial x} = g, \quad\frac{\partial f}{\partial y} = h, \quad\frac{\partial f}{\partial z} = k}
+      \]
+    </div>
+    <aside class="notes">
+      Changed from the original: added "simply connected" (no holes that a loop can wrap round) and the curl form.
+      Without it the "if" direction is false: see the next slide.
+    </aside>
+  </section>
+
+  <section class="dense">
+    <h3>Watch out: a field with a hole</h3>
+    <div class="cols wide-left">
+      <div>
+        <p>The vortex field from Lecture 3, $\displaystyle\mathbf{F} = \frac{-y\,\mathbf{i}+x\,\mathbf{j}}{x^2+y^2}$, is undefined at the origin.</p>
+        <ul>
+          <li class="fragment">It passes the component test: $\dfrac{\partial}{\partial x}\Big(\dfrac{x}{x^2+y^2}\Big) = \dfrac{y^2-x^2}{(x^2+y^2)^2} = \dfrac{\partial}{\partial y}\Big(\dfrac{-y}{x^2+y^2}\Big)$.</li>
+          <li class="fragment">But round the unit circle, $\mathbf{r}=(\cos t,\sin t)$: $\mathbf{F}\cdot\mathbf{r}'= \sin^2t+\cos^2t = 1$, so $\displaystyle\oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} = 2\pi \neq 0$.</li>
+        </ul>
+        <div class="fragment box key">
+          <span class="box-title">So: not conservative on the punctured plane</span>
+          <p>Curl $=\mathbf{0}$ proves "conservative" only on a domain with <strong>no holes</strong> for a loop to wrap round (simply connected). You will meet this again in Term 2: $\oint\mathrm{d}z/z = 2\pi i$.</p>
+        </div>
+      </div>
+      <figure>
+        <img src="figures/svg/L6-vortex.svg" style="max-height:380px"
+             alt="Arrows of the vortex field circling anticlockwise round a hole at the origin. A circle C round the hole has circulation 2 pi; a small loop away from the hole has circulation 0.">
+      </figure>
+    </div>
+    <aside class="notes">
+      For exams on this module, fields are usually defined on all of R^3, where the test is safe.
+      Sheet 7 Q3 is about g(|r|) r; don't work it here.
+    </aside>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 6.3</span>
+      <p>Show that $\mathbf{F} = (e^x\cos{y}+yz,\ xz-e^x\sin{y},\ xy+z)$
+      is conservative and find a potential function for it</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>Applying the test to</p>
+      \[
+       g = e^x\cos{y}+yz, \quad h = xz-e^x\sin{y}, \quad k = xy+z
+      \]
+    </div>
+    <div class="fragment">
+      <p>we find</p>
+      \[
+       \frac{\partial k}{\partial y} = x = \frac{\partial h}{\partial z},\quad\frac{\partial g}{\partial z} = y = \frac{\partial k}{\partial x},
+       \quad\frac{\partial h}{\partial x} = -e^x\sin{y}+z = \frac{\partial g}{\partial y}
+      \]
+      <p>Proving the field <em>is</em> conservative (it is defined on all of $\mathbb{R}^3$)</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 6.3 (ctd)</h3>
+    <p>Thus there exists an $f$ with $\nabla f=\mathbf{F}$</p>
+    <div class="fragment">
+      <p>We find $f$ by integrating</p>
+      \[
+      \frac{\partial f}{\partial x} = e^x\cos{y}+yz,\quad\frac{\partial f}{\partial y} = xz-e^x\sin{y},\quad
+      \frac{\partial f}{\partial z} = xy+z
+      \]
+    </div>
+    <div class="fragment">
+      <p>Integrating the first equation wrt $x$:</p>
+      \[
+       f(x,y,z) = e^x\cos{y} + xyz + M(y,z)
+      \]
+    </div>
+    <div class="fragment">
+      <p>Calculating $\partial f/\partial y$ and matching with our previous expression gives</p>
+      \[
+       -e^x\sin{y} + xz + \frac{\partial M}{\partial y} = -e^x\sin{y} + xz
+      \]
+      <p>so $\partial M/\partial y = 0$ meaning $M$ is a function of $z$ only so</p>
+      \[
+       f(x,y,z) = e^x\cos{y}+xyz+N(z)
+      \]
+    </div>
+    <aside class="notes">Stress: the "constant" of integration with respect to x is a function M(y, z), not a number.</aside>
+  </section>
+
+  <section>
+    <h3>Example 6.3 (ctd)</h3>
+    <p>Computing $\partial f/\partial z$ and matching with our previous expression gives</p>
+    \[
+     xy+\frac{\partial N}{\partial z} = xy+z
+    \]
+    <p>so</p>
+    \[
+     N(z) = \frac{z^2}{2} + C
+    \]
+    <div class="fragment">
+      <p>Hence</p>
+      \[
+        \answer{f(x,y,z) = e^x\cos{y}+xyz+\frac{z^2}{2}+C}
+      \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 6.3: what to take away</h3>
+    <div class="box key">
+      <span class="box-title">Always check: take the gradient of your answer</span>
+      \[
+        \nabla\Big(e^x\cos y+xyz+\tfrac{z^2}{2}\Big) = \big(e^x\cos y+yz,\ -e^x\sin y+xz,\ xy+z\big) = \mathbf{F}\ ✓
+      \]
+    </div>
+    <div class="fragment box theorem">
+      <span class="box-title">A quick way to guess $f$ (then check it)</span>
+      <p>Integrate each component in its own variable and keep every <strong>different</strong> term once:</p>
+      \[
+        \int g\,\mathrm{d}x = e^x\cos y + xyz,\qquad \int h\,\mathrm{d}y = xyz + e^x\cos y,\qquad \int k\,\mathrm{d}z = xyz + \tfrac{z^2}{2}
+      \]
+      <p>Terms that appear more than once ($e^x\cos y$, $xyz$) are the same term: $f = e^x\cos y + xyz + \tfrac{z^2}{2}$. This guess can fail, so always check with $\nabla f$.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: recipe -->
+<section class="dense">
+  <h3>Recipe: a line integral $\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$</h3>
+  <ol>
+    <li class="fragment"><strong>Is $\nabla\times\mathbf{F}=\mathbf{0}$</strong> on a domain with no holes (e.g. all of $\mathbb{R}^3$)?</li>
+    <li class="fragment"><strong>Yes:</strong> find $f$ with $\nabla f = \mathbf{F}$, check it, then the answer is $f(B)-f(A)$. For a closed loop it is $0$.</li>
+    <li class="fragment"><strong>No:</strong> parametrise $C$ piece by piece and compute $\int_a^b\mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,\mathrm{d}t$, as in Example 6.1. (For a closed loop in the plane, Lecture 7 gives a shortcut.)</li>
+  </ol>
+  <div class="fragment box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>Which of these fields on $\mathbb{R}^3$ are conservative? (More than one may be.)</p>
+    <ol class="choices">
+      <li>$(y,\ x,\ 0)$</li>
+      <li>$(-y,\ x,\ 0)$</li>
+      <li>$(y\cos x,\ \sin x,\ 0)$</li>
+      <li>$(yz,\ xz,\ xy)$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A, C and D</strong>, with potentials $xy$, $y\sin x$ and $xyz$. For B, $\nabla\times\mathbf{F} = (0,0,2)\neq\mathbf{0}$: it swirls.</p>
+  </div>
+  <aside class="notes">For the quick check, ask students to find the potential for each conservative one.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Changing the sign of a <em>scalar</em> line integral when the curve is reversed.</li>
+        <li>Forgetting $|\mathbf{r}'(t)|$ in $\int f\,\mathrm{d}s$, or putting it into $\int\mathbf{F}\cdot\mathrm{d}\mathbf{r}$.</li>
+        <li>Using $f(A)-f(B)$ instead of $f(B)-f(A)$.</li>
+        <li>Treating the "constant" in $\int g\,\mathrm{d}x$ as a number instead of a function $M(y,z)$.</li>
+        <li>Concluding "conservative" from curl $=\mathbf{0}$ when $\mathbf{F}$ is undefined somewhere (a hole).</li>
+        <li>Using $f(B)-f(A)$ for a field that is not conservative.</li>
+      </ul>
+    </div>
+    <div class="box theorem">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Check a potential by taking its gradient.</li>
+        <li>For a conservative field, any closed loop gives $0$.</li>
+        <li>A nonzero loop integral proves $\mathbf{F}$ is <em>not</em> conservative.</li>
+        <li>A length or mass ($\int f\,\mathrm{d}s$ with $f\ge0$) can't be negative.</li>
+        <li>Check each parametrisation at $t=0$ and $t=1$: does it start and end at the right points?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 6 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Line integrals (ctd)</li>
+        <li>Conservative fields
+          <ul>
+            <li>Potential functions</li>
+            <li>Independence of path and the curl operator</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>After this lecture you should be able to
+      <ul>
+        <li>Identify a conservative vector field by calculating its curl and explain why this condition is important</li>
+        <li>Determine the potential function for a given conservative field</li>
+        <li>Apply the Fundamental Theorem for Line Integrals to efficiently evaluate line integrals for conservative fields,
+        thereby demonstrating path independence</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 5 Q4–Q6 · Problem Sheet 7 Q3 · Read: Notes §4.2.3</p>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-
-
-

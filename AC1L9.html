@@ -1,62 +1,62 @@
 <!DOCTYPE html>
-<html>
+<!--
+  PROTOTYPE restyle of AC1L9.html (Lecture 9: the Divergence Theorem), December 2026.
+  The original AC1L9.html is unchanged.
+
+  As in the Lecture 8 prototype, this version adds teaching material (marked NEW in the comments).
+  The weather slides, the Green's-theorem wind simulation and the presenter pen are kept, restyled
+  for the light theme; their code is unchanged apart from colours and reveal.js 4 event calls.
+
+  Small changes to the original content (please check):
+    1. Ex 9.2: the Jacobian entries are written ∂x/∂r, ∂y/∂θ, ... instead of ∂φ1/∂r, ..., because
+       φ1, φ2, φ3 clash with the angle φ.
+    2. Ex 9.2: |J| is now explained as |det J|. With the columns in the order (r, θ, φ) the
+       determinant itself is −r² sin φ, which students who do the "exercise" will find.
+    3. Ex 9.2: "spherical quadrant" changed to "octant" (one eighth of the ball); limits written 0 ≤ r ≤ 2.
+    4. Ex 9.1: "seperate" corrected to "separate".
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
-  <!-- ===== Added: styles for the weather slides ===== -->
+  <title>Advanced Calculus, Lecture 9: The Divergence Theorem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
+  <!-- Weather slides (from AC1L9.html), restyled for the light theme -->
   <style>
-    .wx-hint { font-size: 18px; opacity: 0.7; }
     .wx-sim { position: relative; width: 720px; height: 340px; margin: 0; touch-action: none; }
     .wx-sim canvas { position: absolute; left: 0; top: 0; border-radius: 8px; }
-    .wx-controls { font-size: 20px; margin-top: 8px; text-align: left; }
-    .wx-controls button {
+    .reveal .wx-controls { font-size: 20px; margin-top: 10px; }
+    .reveal .wx-controls button {
       font: inherit; padding: 3px 12px; margin: 0 3px; border-radius: 6px;
-      border: 1px solid #888; background: #222; color: #eee; cursor: pointer;
+      border: 1px solid var(--ac-accent, #0b4f8a); background: #fff; color: var(--ac-accent, #0b4f8a); cursor: pointer;
     }
-    .wx-controls button.on { background: #eee; color: #111; }
-    .wx-readout { font-size: 22px; text-align: left; margin-top: 10px; }
-    .wx-readout b { color: #00FF00; display: inline-block; min-width: 4.5em; text-align: left; }
-    .wx-why { display: flex; align-items: center; gap: 18px; max-width: 860px; margin: 22px 0 0; text-align: left; line-height: 1.3; }
-    .wx-why svg { flex-shrink: 0; }
-    .reveal .wx-why p { font-size: 20px !important; margin: 0 0 6px; }
+    .reveal .wx-controls button.on { background: var(--ac-accent, #0b4f8a); color: #fff; }
+    .reveal .wx-readout { font-size: 22px; margin-top: 10px; }
+    .reveal .wx-readout b { color: var(--ac-accent, #0b4f8a); display: inline-block; min-width: 4.5em; }
     .wx-legend { position: absolute; left: 8px; bottom: 8px; z-index: 3; pointer-events: none;
-                  font-size: 12px; padding: 2px 7px; border-radius: 5px; background: rgba(0,0,0,0.6); color: #ddd; }
+                 font-size: 13px; padding: 2px 7px; border-radius: 5px; background: rgba(0,0,0,0.6); color: #ddd; }
     .wx-swatch { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin: 0 3px 0 10px; }
-    /* Full-screen live map behind the opening slide */
-    .wx-bgmap {
-      position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; border: 0;
-      z-index: 0; visibility: hidden;
-    }
+    /* Full-screen live map behind the map slides */
+    .wx-bgmap { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; border: 0; z-index: 0; visibility: hidden; }
     .reveal { z-index: 1; }
     html.wx-map-on .wx-bgmap.active { visibility: visible; }
-    html.wx-map-on body,
-    html.wx-map-on .reveal,
-    html.wx-map-on .reveal .backgrounds,
-    html.wx-map-on .reveal .slide-background { background: transparent !important; }
-    /* let mouse drags and scrolls reach the globe, except on the text box and controls */
+    html.wx-map-on body, html.wx-map-on .reveal-viewport, html.wx-map-on .reveal,
+    html.wx-map-on .reveal .backgrounds, html.wx-map-on .reveal .slide-background { background: transparent !important; }
     html.wx-map-on .reveal, html.wx-map-on .reveal .slides { pointer-events: none; }
     html.wx-map-on .reveal .controls, html.wx-map-on .reveal .progress, html.wx-map-on .wx-box { pointer-events: auto; }
-    html.wx-map-on .reveal .slides section[data-wx-map] { top: 0 !important; }   /* box at the top, not centred */
+    html.wx-map-on .reveal .slide-number { color: #fff; }
     .reveal .wx-box {
-      width: 32%; padding: 12px 18px; border-radius: 10px;
-      background: rgba(0, 0, 0, 0.72); color: #fff; line-height: 1.3;
-      margin-left: -10%;   /* nudge towards the screen edge so the box covers less of the map */
+      width: 36%; padding: 14px 20px; border-radius: 10px;
+      background: rgba(15, 25, 35, 0.80); color: #fff; line-height: 1.3;
     }
-    .reveal .wx-box h3 { margin: 0 0 8px; color: #fff; font-size: 34px !important; }
-    .reveal .wx-box p, .reveal .wx-box li { font-size: 20px !important; margin: 6px 0; }
+    .reveal .wx-box h3 { margin: 0 0 8px; color: #fff; font-size: 34px; }
+    .reveal .wx-box p, .reveal .wx-box li { font-size: 21px; margin: 6px 0; color: #fff; }
     .reveal .wx-box ul { margin: 0 0 0 1em; }
-    .reveal .wx-box .wx-q { color: #00FF00; }
-    .reveal .wx-box .wx-hint { font-size: 14px !important; opacity: 0.65; margin-top: 10px; }
+    .reveal .wx-box .wx-q { color: #ffd166; }
+    .reveal .wx-box .wx-hint { font-size: 14px; opacity: 0.7; margin-top: 10px; }
     #wx-ink { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 50; pointer-events: none; }
     #wx-ink.drawing { pointer-events: auto; cursor: crosshair; }
     #wx-pen-badge {
@@ -66,438 +66,687 @@
   </style>
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <section>
-	<h1>Advanced Calculus</h1>
-    <h2>Lecture 9</h2>
-    <p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-    <p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-    <!-- ################################################### -->			
-	<section align="left">
-	<h1>Advanced Calculus L9</h1>
-	<br>
-	<ul>						
-		<li style="color:#00FF00">Integral theorems in 3 dimensions</li>
-		<br>
-		<li>The Divergence Theorem</li>										
-	</ul>
-	</section>
-	<!-- ===== Added: motivating question (live wind map) ===== -->
-	<!-- Any slide with data-wx-map gets that page as a full-screen live map behind it;
-	     it is shown only while this slide is on screen. -->
-	<section id="wx-hook" data-state="wx-map-on" data-wx-map="https://earth.nullschool.net/#current/wind/surface/level/orthographic=-3.51,51.22,2425" align="left">
-	<div class="wx-box">
-		<h3>Where does the air go?</h3>
-		<p>The wind is a vector field \(\mathbf{F}(x,y,z)\), and all three operators can be seen in it:</p>
-		<ul>
-			<li><b>Grad:</b> pressure \(p\) is a scalar field. Wind blows along the <b>isobars</b> (level curves of \(p\)),
-			so roughly perpendicular to \(\nabla p\). Near the ground it leans slightly towards low pressure.</li>
-			<li><b>Div:</b> \(\nabla\cdot\mathbf{F}\) measures air spreading out (around highs) or piling in (around lows).</li>
-			<li><b>Curl:</b> \(\nabla\times\mathbf{F}\) measures spin. Lows turn anticlockwise and highs clockwise.</li>
-		</ul>
-		<p class="fragment fade-in wx-q">Air pours <b>into</b> a low from every side. So where does it go?
-		Today's theorem answers that.</p>
-		<p class="wx-hint">Drag or scroll the globe · click this box for slide keys · pen: D, 1, 2, X</p>
-	</div>
-	</section>		
-	
-	<section  align="left">		
-	<p>The two primary integral theorems in three dimensions are <b>Gauss's Divergence Theorem</b> 
-	and <b>Stokes' Theorem</b>. These theorems relate integrals over a region to integrals over its boundary, 
-	generalising the one-dimensional <b>Fundamental Theorem of Vector Calculus</b>.</p>
-	
-	<p>In this lecture we consider the <b style="color:#00FF00">Divergence Theorem</b>, which incidentally we have already seen the 2-D version of!</p>
-	
-	<span class="fragment fade-in">
-	<p>Recall, the divergence form of Green's Theorem:</p>
-	\[
-		\color{red}{\boxed{\color{white}{
-		\oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s = \iint_\mathcal{R}\left(\frac{\partial F_1}{\partial x}+\frac{\partial F_2}{\partial y}\right)\,\mathrm{d}x\mathrm{d}y 
-		= \iint\nabla\cdot F\,\mathrm{d}x\mathrm{d}y}}}
-	\]
-	<p>This equation states that the outward flux across a simple curve can be computed by integrating the divergence of the field 
-	over the region enclosed by the curve</p>
-	</span>
-	
-	<p class="fragment fade-in" style="color:#00FF00">Gauss generalised this result to three dimensions: the curve \(C\) becomes a
-	closed surface \(S\), and the region \(\mathcal{R}\) becomes the solid \(\mathcal{D}\) it encloses ...</p>
-	</section>
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 9: The Divergence Theorem</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    Students find the integral theorems hard. The NEW slides (big picture, what divergence measures,
+    checklist, choosing coordinates, closing a surface, quick checks, common mistakes) can be skipped if time is short.
+    The live map slides need an internet connection.
+  </aside>
+</section>
 
-	<!-- ===== Added: Green's theorem (divergence form) checked on a model wind field ===== -->
-	<section align="left">
-	<h3>Green's theorem in the wind</h3>
-	<div class="wx-sim" data-mode="wind"><div class="wx-legend"></div></div>
-	<div class="wx-controls">
-		<button data-set="wind">wind speed</button>
-		<button data-set="div">divergence</button>
-		<!-- For the Stokes lecture, uncomment:  <button data-set="curl">curl</button> -->
-		&nbsp;&nbsp; radius <input class="wx-radius" type="range" min="3" max="60" value="30" style="vertical-align:middle">
-	</div>
-	<div class="wx-readout" data-show="flux">
-		\(\oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s=\) <b class="wx-line"></b>
-		&nbsp;&nbsp;
-		\(\iint_\mathcal{R}\nabla\cdot\mathbf{F}\,\mathrm{d}x\mathrm{d}y=\) <b class="wx-area"></b>
-	</div>
-	<div class="wx-readout" data-show="circ" style="display:none">
-		\(\displaystyle\oint_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s=\) <b class="wx-line"></b>
-		&nbsp;&nbsp;&nbsp;
-		\(\displaystyle\iint_\mathcal{R}(\nabla\times\mathbf{F})\cdot\mathbf{k}\,\mathrm{d}x\mathrm{d}y=\) <b class="wx-area"></b>
-	</div>
-	<aside class="notes">
-		1. Shading on wind speed: guess first! Put C on the low and ask "is the net flux in or out?" Then switch on divergence.
-		2. Move C to the high, then to an empty patch (flux about 0).
-		3. Drag the radius slider down: the flux shrinks with the area, and flux/area tends to div F at the centre.
-		4. Why it works (say it, draw it if wanted):
-		   (a) A tiny square of side h: flux out of the right face minus in at the left is about (du/dx) h^2;
-		       top minus bottom is about (dv/dy) h^2. So a tiny square's net outflow = (div F) x its area.
-		   (b) Chop R into tiny squares and add up their outflows. Every inside edge is shared by two squares:
-		       air crossing it counts as "out" for one and "in" for the other, so it cancels.
-		       Only the edges on C are left, so: sum of (div F) x area = flux through C.
-		   Same in 3D with tiny cubes.
-	</aside>
-	</section>
-				
-	<section align="left">
-	<h1>Advanced Calculus L9</h1>
-	<br>
-	<ul>						
-		<li>Integral theorems in 3 dimensions</li>
-		<br>
-		<li style="color:#00FF00">The Divergence Theorem</li>										
-	</ul>
-	</section>		
-	
-	<section align="left">
-	<textBox touch-action="none" >
-	<boxTitle>
-		<h3>Theorem 9.1 (Gauss's Divergence Theorem)</h3>
-	</boxTitle>			
-	<p>The flux of a vector field </p>
-	\[
-	\mathbf{F} = M(x,y,z)\mathbf{i}+N(x,y,z)\mathbf{j}+P(x,y,z)\mathbf{k}
-	\]
-	<p>across a closed oriented surface $S$ in the direction of the surface's outward unit normal field $\mathbf{n}$ equals the 
-	integral of $\displaystyle \nabla\cdot\mathbf{F}$ over the region $\mathcal{D}$ enclosed by the surface:</p>
-	\[
-	\iint_S \mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma = \iiint_\mathcal{D} \nabla\cdot\mathbf{F}\,\mathrm{d}V
-	\]
-	<p></p>
-	</textBox>
-	
-	<span class="fragment fade-in">
-	<p><b>Note:</b></p>
-	<ol>
-		<li>If the vector field is divergence free on $\mathcal{D}$ then the RHS vanishes</li>
-		<li>The most common use of the divergence theorem is to calculate nasty surface integrals by turning them into
-		volume integrals</li>
-	</ol>
-	</span>
-	</section>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 9</h2>
+  <ul class="agenda">
+    <li class="current">Integral theorems in 3 dimensions</li>
+    <li>The Divergence Theorem</li>
+  </ul>
+</section>
 
-	<!-- ===== Added: answer to the opening question ===== -->
-	<section align="left">
-	<h3>Back to the weather: where does the air go?</h3>
-	<svg viewBox="0 0 340 230" width="340" style="float:right; margin-left:20px">
-		<defs><marker id="wxa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-			<path d="M0,0 L10,5 L0,10 z" fill="#00FF00"/></marker></defs>
-		<rect x="90" y="60" width="160" height="130" fill="none" stroke="#ccc" stroke-width="2" stroke-dasharray="6 4"/>
-		<line x1="20" y1="190" x2="320" y2="190" stroke="#aaa" stroke-width="3"/>
-		<text x="170" y="215" fill="#aaa" font-size="14" text-anchor="middle">ground: no flux</text>
-		<text x="170" y="125" fill="#ddd" font-size="22" text-anchor="middle">L</text>
-		<line x1="30" y1="165" x2="85" y2="165" stroke="#00FF00" stroke-width="3" marker-end="url(#wxa)"/>
-		<line x1="310" y1="165" x2="255" y2="165" stroke="#00FF00" stroke-width="3" marker-end="url(#wxa)"/>
-		<line x1="140" y1="55" x2="140" y2="10" stroke="#00FF00" stroke-width="3" marker-end="url(#wxa)"/>
-		<line x1="200" y1="55" x2="200" y2="10" stroke="#00FF00" stroke-width="3" marker-end="url(#wxa)"/>
-		<text x="170" y="80" fill="#ccc" font-size="14" text-anchor="middle">region 𝒟</text>
-	</svg>
-	<span style="font-size:26px">
-	<p>Put a box \(\mathcal{D}\) over the low: the ground underneath, a lid above.</p>
-	<p class="fragment fade-in"><b>Incompressible</b> means the air can't be squashed, so \(\mathcal{D}\) always holds the same
-	volume of air: what flows in must flow out. Since \(\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma\) is the volume crossing
-	\(\mathrm{d}\sigma\) per second,
-	\[\iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma = 0 \quad\text{for every closed surface } S.\]</p>
-	<p class="fragment fade-in">By the Divergence Theorem, \(\iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V = 0\) for <em>every</em>
-	region \(\mathcal{D}\). That forces \(\nabla\cdot\mathbf{F}=0\): if it were positive at a point, its integral over a
-	tiny ball around that point would be positive.</p>
-	<p class="fragment fade-in">For our box: no air passes through the ground, so
-	\[\text{flux in through the sides}\;=\;\text{flux out through the lid}\]
-	The air that converges at the surface has to <b>rise</b>.</p>
-	<p class="fragment fade-in" style="color:#00FF00">Rising air cools and its water vapour condenses. That is why lows bring cloud and rain.</p>
-	</span>
-	<aside class="notes">
-		If a student objects that air is compressible (it thins with height): apply the theorem to the mass flux
-		rho*F instead. Conservation of mass gives the continuity equation d(rho)/dt + div(rho F) = 0, and for steady
-		flow div(rho F) = 0. So the net mass flux out of the box is zero and the conclusion is unchanged: the mass
-		coming in at the sides leaves through the top. Same theorem, better physics.
-		Squeezy-bottle picture for incompressibility: a sealed, full bottle of water. You can't push more in
-		without the same amount coming out.
-	</aside>
-	</section>
+<!-- ===================================================== Motivating question (live wind map) -->
+<section id="wx-hook" data-wx-map="https://earth.nullschool.net/#current/wind/surface/level/orthographic=-3.51,51.22,2425">
+  <div class="wx-box">
+    <h3>Where does the air go?</h3>
+    <p>The wind is a vector field $\mathbf{F}(x,y,z)$, and all three operators can be seen in it:</p>
+    <ul>
+      <li><b>Grad:</b> pressure $p$ is a scalar field. Wind blows along the <b>isobars</b> (level curves of $p$),
+      so roughly perpendicular to $\nabla p$. Near the ground it leans slightly towards low pressure.</li>
+      <li><b>Div:</b> $\nabla\cdot\mathbf{F}$ measures air spreading out (around highs) or piling in (around lows).</li>
+      <li><b>Curl:</b> $\nabla\times\mathbf{F}$ measures spin. Lows turn anticlockwise and highs clockwise.</li>
+    </ul>
+    <p class="fragment wx-q">Air pours <b>into</b> a low from every side. So where does it go?
+    Today's theorem answers that.</p>
+    <p class="wx-hint">Drag or scroll the globe · click this box for slide keys · pen: D, 1, 2, X</p>
+  </div>
+</section>
 
-	<!-- ===== Added: checking the prediction with real cloud data ===== -->
-	<section id="wx-clouds" data-state="wx-map-on" data-wx-map="https://earth.nullschool.net/#current/wind/surface/level/overlay=total_cloud_water/orthographic=-3.51,51.22,2425" align="left">
-	<div class="wx-box">
-		<h3>Checking the prediction</h3>
-		<p>The theorem says air <b>rises</b> where surface winds converge, and rising air makes cloud. So:</p>
-		<ul>
-			<li><b>Prediction:</b> cloud over the lows and along the lines where winds meet; clearer skies under the highs, where air sinks.</li>
-			<li class="fragment fade-in"><b>The data:</b> the same winds, now shaded by <b>total cloud water</b>, the water and ice in the air above each point. Brighter means more cloud.</li>
-		</ul>
-		<p class="fragment fade-in wx-q">Does the cloud sit where the theorem says it should?</p>
-		<p class="wx-hint">Drag or scroll the globe · click this box for slide keys · pen: D, 1, 2, X</p>
-	</div>
-	<aside class="notes">
-		Rotate to the nearest low and trace the bands of cloud along the fronts, where the streaks converge.
-		Then find a high: thin or no cloud. If the cloud layer does not load, pick Earth > Overlay > TCW in nullschool's own menu.
-	</aside>
-	</section>
-	
-	<section>
-		<section align="left">
-		<span style="font-size: 24px">
-		<h3>Example 9.1</h3>
-		<p>Find the flux of</p>
-		\[
-			\mathbf{F}  = xy\mathbf{i}+yz\mathbf{j}+xz\mathbf{k}
-		\]
-		<p>outward through the surface of the cube cut from the first octant by the planes $x=1$, 
-		$y=1$ and $z=1$</p>
-	
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>Instead of calculating the flux as a sum of six seperate integrals, one for each face of the cube, we can calculate
-		the flux by integrating the divergence</p>
-		\[
-			\nabla\cdot\mathbf{F} = \frac{\partial}{\partial x}\left(xy\right)+
-			\frac{\partial}{\partial y}\left(yz\right)+
-			\frac{\partial}{\partial z}\left(xz\right) = y+z+x
-		\]
-		<p>over the cube's interior:</p>
-		\[
-			\begin{align*}
-			\mathrm{Flux} &=\iint_{S}\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma = \iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V\\
-			&=\int_0^1\int_0^1\int_0^1 \left(x+y+z\right)\,\mathrm{d}x\mathrm{d}y\mathrm{d}z
-			\end{align*}
-		\]
-		</span>
-		</span>
-		</section>
-	
-		<section align="left">
-		<h3>Example 9.1 (ctd)</h3>
-		\[
-			\begin{align*}
-			\int_0^1\int_0^1\int_0^1 \left(x+y+z\right)\,\mathrm{d}x\mathrm{d}y\mathrm{d}z &= \int_0^1\int_0^1\bigg[\frac{1}{2}x^2+yx+zx\bigg]_0^1\,\mathrm{d}y\mathrm{d}z\\
-			&=\int_0^1\int_0^1\left(\frac{1}{2}+y+z\right)\,\mathrm{d}y\mathrm{d}z \\
-			&= \int_0^1\bigg[\frac{1}{2}y+\frac{1}{2}y^2+zy\bigg]_0^1\,\mathrm{d}z\\
-			&= \int_0^1 \left(1+z\right)\,\mathrm{d}z = \bigg[z+\frac{1}{2}z^2\bigg]_0^1 = \color{red}{\boxed{\color{white}{\frac{3}{2}}}}
-			\end{align*}
-		\]
-		<p class="fragment fade-in" style="color:#00FF00">This is considerably less work than computing six surface integrals!</p>
-		<p class="fragment fade-in" style="font-size:24px"><b>What does it mean?</b> The flux is positive, so the cube is a
-		net <b>source</b>. That fits, because \(\nabla\cdot\mathbf{F}=x+y+z\geq 0\) everywhere inside it, and it is largest at the corner \((1,1,1)\).</p>
+<!-- ===================================================== From Green to Gauss -->
+<section>
+  <span class="notes-ref">Notes §5.2</span>
+  <h3>From Green to Gauss</h3>
+  <p>The two primary integral theorems in three dimensions are <strong>Gauss's Divergence Theorem</strong>
+  and <strong>Stokes' Theorem</strong>. These theorems relate integrals over a region to integrals over its boundary,
+  generalising the one-dimensional <strong>Fundamental Theorem of Vector Calculus</strong>.</p>
+  <p>In this lecture we consider the <strong>Divergence Theorem</strong>, which incidentally we have already seen the 2-D version of!</p>
+  <div class="fragment">
+    <p>Recall, the divergence form of Green's Theorem:</p>
+    \[
+      \answer{\oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s = \iint_\mathcal{R}\left(\frac{\partial F_1}{\partial x}+\frac{\partial F_2}{\partial y}\right)\,\mathrm{d}x\mathrm{d}y
+      = \iint_\mathcal{R}\nabla\cdot \mathbf{F}\,\mathrm{d}x\mathrm{d}y}
+    \]
+    <p>This equation states that the outward flux across a simple curve can be computed by integrating the divergence of the field
+    over the region enclosed by the curve</p>
+  </div>
+  <p class="fragment accent">Gauss generalised this result to three dimensions: the curve $C$ becomes a
+  closed surface $S$, and the region $\mathcal{R}$ becomes the solid $\mathcal{D}$ it encloses ...</p>
+</section>
 
-		</section>
-		
-	</section>
-				
-	<section>			
-		<section  align="left">	
-		<span style="font-size:26px">		
-		<h3>Example 9.2</h3>
-		<p>Use the Divergence Theorem to find the outward normal flux of </p>
-		\[
-			\mathbf{F} = x^2\mathbf{i}-2xy\mathbf{j}+3xz\mathbf{k}
-		\]
-		<p>across the boundary of the region $\mathcal{D}$ cut from the first octant by the sphere</p>
-		\[
-			x^2+y^2+z^2\leq 4
-		\]
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>We can calculate the flux by integrating the divergence</p>
-		\[
-			\nabla\cdot\mathbf{F} = \frac{\partial}{\partial x}\left(x^2\right)+
-			\frac{\partial}{\partial y}\left(-2xy\right)+
-			\frac{\partial}{\partial z}\left(3xz\right) = 2x-2x+3x = 3x
-		\]
-		<p>over the interior region, <em>i.e.</em></p>
-		\[
-		 \iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma = \iiint_\mathcal{D} \nabla\cdot\mathbf{F}\,\mathrm{d}V 
-		 = \iiint_\mathcal{D} 3x\,\mathrm{d}x\mathrm{d}y\mathrm{d}z
-		\]
-		</span>
-		
-		<p class="fragment fade-in" style="color:#00FF00"> Since the region $\mathcal{D}$ is a spherical quadrant this 
-		suggests changing to spherical coordinates ...</p>
-		</span>
-		</section>	
-	
-		<section  align="left">
-		<span style="font-size:25px">	
-		<h3>Example 9.2 (ctd)</h3>
-		<p>In spherical coordinates the region is defined as</p>
-		\[
-			r^2\leq 4,\quad \theta\in[0, \pi/2], \quad \phi\in[0, \pi/2]
-		\]
-		<span class="fragment fade-in">
-		<p>Recall that </p>
-		\[
-		\Phi(r,\theta,\phi) = \begin{pmatrix}x(r,\theta, \phi)\\y(r,\theta, \phi)\\z(r,\theta, \phi)\end{pmatrix}
-		= \begin{pmatrix}r\sin(\phi)\cos(\theta)\\r\sin(\phi)\sin(\theta)\\r\cos(\phi)\end{pmatrix}
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>So that the integral becomes</p>
-		\[
-		\begin{align*}
-			\iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma &= \iiint_\mathcal{D} \nabla\cdot\mathbf{F}\,\mathrm{d}V \\
-			&= \iiint_\mathcal{D} 3x\,\mathrm{d}x\mathrm{d}y\mathrm{d}z\\
-			&= \int_0^{\pi/2}\int_0^{\pi/2}\int_0^2 3r\sin(\phi)\cos(\theta)|J(r,\theta,\phi)|\,\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi\\		 
-			\end{align*}
-		\]
-	 
-		<p class="fragment fade-in" style="color:#00FF00"> We need to compute the Jacobian determinant of our transformation</p>
-		</span>
-		</section>
-	 
-		<section  align="left"> 
-		<span style="font-size: 23px">
-		<h3>Example 9.2 (ctd)</h3>
-		<p>Recall</p>
-		\[
-		\begin{align*}
-		J &= \begin{pmatrix}
-			\frac{\partial \phi_1}{\partial r}&\frac{\partial \phi_1}{\partial \theta}&\frac{\partial \phi_1}{\partial \phi}\\
-			\frac{\partial \phi_2}{\partial r}&\frac{\partial \phi_2}{\partial \theta}&\frac{\partial \phi_2}{\partial \phi}\\
-			\frac{\partial \phi_3}{\partial r}&\frac{\partial \phi_3}{\partial \theta}&\frac{\partial \phi_3}{\partial \phi}
-			\end{pmatrix} \\
-			&=\begin{pmatrix}
-			\frac{\partial}{\partial r}\left(r\sin(\phi)\cos(\theta)\right)&\frac{\partial}{\partial \theta}\left(r\sin(\phi)\cos(\theta)\right)&\frac{\partial}{\partial \phi}\left(r\sin(\phi)\cos(\theta)\right)\\
-			\frac{\partial}{\partial r}\left(r\sin(\phi)\sin(\theta)\right)&\frac{\partial}{\partial \theta}\left(r\sin(\phi)\sin(\theta)\right)&\frac{\partial}{\partial \phi}\left(r\sin(\phi)\sin(\theta)\right)\\
-			\frac{\partial}{\partial r}\left(r\cos(\phi)\right)&\frac{\partial}{\partial \theta}\left(r\cos(\phi)\right)&\frac{\partial}{\partial \phi}\left(r\cos(\phi)\right)
-			\end{pmatrix}  \\
-			&=\begin{pmatrix}
-			\sin\phi\cos\theta&-r\sin\phi\sin\theta&r\cos\phi\cos\theta\\
-			\sin\phi\sin\theta&r\sin\phi\cos\theta&r\cos\phi\sin\theta\\\cos\phi&0&-r\sin\phi
-			\end{pmatrix}
-		\end{align*}
-		\]
-		<br>
-		<span class="fragment fade-in">
-		<p>The determinant of which is given by</p>
-		\[
-			\color{red}{\boxed{\color{white}{
-			|J| = r^2\sin\phi}}}
-		\]
-		<p style="color:#00FF00">(Exercise to show this ...)</p>
-		</span>
-		</span>
-		</section>
-		
-		<section  align="left"> 
-		
-		<h3>Example 9.2 (ctd)</h3>
-		<span style="font-size:25px">
-		<p>Thus</p>
-		\[
-		\int_0^{\pi/2}\int_0^{\pi/2}\int_0^2 3r\sin(\phi)\cos(\theta)|J(r,\theta,\phi)|\,\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi =
-		\int_0^{\pi/2}\int_0^{\pi/2}\int_0^2 3r^3\sin^2(\phi)\cos(\theta)\,\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi 
-		\]
-		<span class="fragment fade-in">
-		<p>Computing the above integral gives</p>
-		\[
-		\begin{align*}
-		\int_0^{\pi/2}\int_0^{\pi/2}\int_0^2 3r^3\sin^2(\phi)\cos(\theta)\,\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi &= 
-		\int_0^{\pi/2}\int_0^{\pi/2}\bigg[\frac{3}{4}r^4\sin^2\phi\cos\theta\bigg]_0^2\,\mathrm{d}\theta\mathrm{d}\phi\\
-		&= \int_0^{\pi/2}\int_0^{\pi/2}12\sin^2\phi\cos\theta\,\mathrm{d}\theta\mathrm{d}\phi\\
-		&= \int_0^{\pi/2}\bigg[12\sin^2\phi\sin\theta\bigg]_0^{\pi/2}\,\mathrm{d}\phi\\
-		&=\int_0^{\pi/2}12\sin^2\phi\,\mathrm{d}\phi \\		
-		&=12\bigg[\frac{\phi}{2}-\frac{\sin(2\phi)}{4}\bigg]_0^{\pi/2} = 12\left(\frac{\pi}{4}\right) = 
-		\color{red}{\boxed{\color{white}{3\pi}}}
-		\end{align*}
-		\]
-		</span>
-		</span>
-		</section>
-	</section>			
-				
-	<section>
-	<h2 style="color:#00FF00">Lecture 9 Review</h2>
-	<br>
-					
-	<ul>						
-		<li>In this lecture we covered</li>
-		<ul>
-			<li>Integral theorems in 3 dimensions</li>
-			<li>The Divergence Theorem</li>										
-		</ul><br>
-		<li>After this lecture you should be able to</li>
-		<ul>
-			<li>State the Divergence Theorem and apply it to transform a surface integral over a 
-			closed surface into a volume integral over the enclosed region.</li>
-			<li>Interpret divergence as flux per unit volume, and explain the theorem as adding up the sources
-			inside a region.</li>
-		</ul><br>					
-	</ul>			
-					
-	</section>					
-	<!-- ################################################### -->
-	<!-- ################################################### -->
+<!-- ===================================================== NEW: big picture -->
+<section>
+  <h3>The big picture: one idea, three times</h3>
+  <p>Integrate a <strong>derivative</strong> over a region, and you get what the field does on the region's <strong>boundary</strong>.</p>
+  <table class="compare">
+    <tr><th></th><th>Region</th><th>Boundary</th><th>Theorem</th></tr>
+    <tr><td>1D (FTC)</td><td>interval $[a,b]$</td><td>two points $a$, $b$</td>
+        <td>$\displaystyle\int_a^b f'(x)\,\mathrm{d}x = f(b)-f(a)$</td></tr>
+    <tr><td>2D (Green, Lecture 7)</td><td>plane region $\mathcal{R}$</td><td>closed curve $C$</td>
+        <td>$\displaystyle\iint_\mathcal{R}\nabla\cdot\mathbf{F}\,\mathrm{d}A = \oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s$</td></tr>
+    <tr class="fragment"><td>3D (Gauss, today)</td><td>solid $\mathcal{D}$</td><td>closed surface $S$</td>
+        <td>$\displaystyle\iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V = \iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma$</td></tr>
+  </table>
+  <div class="fragment box key">
+    <span class="box-title">In words</span>
+    <p>Total "source strength" inside $=$ net flow out through the skin. The left side needs a <strong>volume</strong> integral (Lecture 4); the right side is a <strong>flux</strong> integral (Lecture 8).</p>
+  </div>
+  <aside class="notes">
+    Point at the pattern rather than the formulas: each time, the boundary of the region is one dimension lower,
+    and the derivative is "undone" by the integral. Stokes (Lecture 10) fits the same pattern with curl.
+  </aside>
+</section>
+
+<!-- ===================================================== Green's theorem in the wind (simulation) -->
+<section>
+  <h3>Green's theorem in the wind</h3>
+  <div style="display:grid; grid-template-columns: 730px 1fr; gap: 1.2em; align-items: start;">
+    <div>
+      <div class="wx-sim" data-mode="wind"><div class="wx-legend"></div></div>
+      <div class="wx-controls">
+        <button data-set="wind">wind speed</button>
+        <button data-set="div">divergence</button>
+        <!-- For the Stokes lecture, uncomment:  <button data-set="curl">curl</button> -->
+        &nbsp;&nbsp; radius <input class="wx-radius" type="range" min="3" max="60" value="30" style="vertical-align:middle">
+      </div>
+      <div class="wx-readout" data-show="flux">
+        $\oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s=$ <b class="wx-line"></b>
+        &nbsp;&nbsp;
+        $\iint_\mathcal{R}\nabla\cdot\mathbf{F}\,\mathrm{d}x\mathrm{d}y=$ <b class="wx-area"></b>
+      </div>
+      <div class="wx-readout" data-show="circ" style="display:none">
+        $\oint_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s=$ <b class="wx-line"></b>
+        &nbsp;&nbsp;
+        $\iint_\mathcal{R}(\nabla\times\mathbf{F})\cdot\mathbf{k}\,\mathrm{d}x\mathrm{d}y=$ <b class="wx-area"></b>
+      </div>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <div class="box check small">
+      <span class="box-title">Try this</span>
+      <ol>
+        <li>Put $C$ on the low. Is the net flux <strong>in</strong> or <strong>out</strong>? Guess, then switch on divergence.</li>
+        <li>Move $C$ to the high, then to an empty patch.</li>
+        <li>Shrink the radius: flux $\div$ area tends to $\nabla\cdot\mathbf{F}$ at the centre.</li>
+      </ol>
+      <p>The two numbers always agree: that is Green's theorem.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    1. Shading on wind speed: guess first! Put C on the low and ask "is the net flux in or out?" Then switch on divergence.
+    2. Move C to the high, then to an empty patch (flux about 0).
+    3. Drag the radius slider down: the flux shrinks with the area, and flux/area tends to div F at the centre.
+    4. Why it works (say it, draw it if wanted):
+       (a) A tiny square of side h: flux out of the right face minus in at the left is about (du/dx) h^2;
+           top minus bottom is about (dv/dy) h^2. So a tiny square's net outflow = (div F) x its area.
+       (b) Chop R into tiny squares and add up their outflows. Every inside edge is shared by two squares:
+           air crossing it counts as "out" for one and "in" for the other, so it cancels.
+           Only the edges on C are left, so: sum of (div F) x area = flux through C.
+       Same in 3D with tiny cubes.
+  </aside>
+</section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
+<!-- ===================================================== NEW: what divergence measures -->
+<section>
+  <span class="notes-ref">Notes §2.2, §5.2</span>
+  <h3>What divergence measures</h3>
+  <figure>
+    <img src="figures/svg/L9-divergence.svg" style="max-height:230px"
+         alt="Three small balls. Left: arrows point outward all round, a source with positive divergence. Middle: arrows point inward, a sink with negative divergence. Right: arrows pass straight through, as much in as out, zero divergence.">
+  </figure>
+  <div class="fragment box key">
+    <span class="box-title">Divergence is outflow per unit volume</span>
+    <p>For a tiny ball $B_\varepsilon$ around a point $P$:
+    $\displaystyle\quad \nabla\cdot\mathbf{F}(P) \approx \frac{\text{flux out of } B_\varepsilon}{\text{volume of } B_\varepsilon}$,
+    with equality in the limit $\varepsilon\to0$.</p>
+  </div>
+  <p class="fragment">So the Divergence Theorem just <strong>adds up</strong> the outflow of every tiny piece of $\mathcal{D}$. Flow between neighbouring pieces cancels, and only the flow through the outer skin $S$ is left.</p>
+  <aside class="notes">
+    This is the same cancellation argument as for the simulation (tiny cubes instead of tiny squares).
+    It also gives the second outcome on the review slide: "interpret divergence as flux per unit volume".
+  </aside>
+</section>
 
-	<!-- ===== Added: model wind field, draggable circle, presenter pen ===== -->
-	<canvas id="wx-ink"></canvas>
-	<div id="wx-pen-badge"></div>
-	<script>
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 9</h2>
+  <ul class="agenda">
+    <li class="done">Integral theorems in 3 dimensions</li>
+    <li class="current">The Divergence Theorem</li>
+  </ul>
+</section>
+
+<!-- ===================================================== NEW: Carl Friedrich Gauss -->
+<section class="denser">
+  <h3>Who was Carl Friedrich Gauss? (1777–1855)</h3>
+  <div class="cols wide-left">
+    <div>
+      <ul class="timeline">
+        <li><b>1777</b> Born on 30 April in Brunswick. At school he is said to have summed 1 to 100 almost instantly: 50 pairs, each adding to 101.</li>
+        <li><b>1795–98</b> As a student at Göttingen he shows that the regular 17-sided polygon can be constructed with ruler and compasses.</li>
+        <li><b>1799</b> Doctorate from the University of Helmstedt, with a proof of the fundamental theorem of algebra.</li>
+        <li><b>1801</b> Publishes <em>Disquisitiones Arithmeticae</em>, and predicts the orbit of the lost asteroid Ceres: it is found again almost exactly where he said.</li>
+        <li><b>1807</b> Becomes director of the Göttingen observatory.</li>
+        <li><b>1813</b> Proves special cases of <strong>today's theorem</strong> while working on the gravitational attraction of an ellipsoid.</li>
+        <li><b>1832–40</b> With Wilhelm Weber he studies the Earth's magnetism and builds an early telegraph. His papers develop potential theory.</li>
+        <li><b>1855</b> Dies in his sleep on 23 February in Göttingen.</li>
+      </ul>
+      <p class="small muted">Whose theorem? Lagrange (1762) and Gauss (1813) proved special cases, and Green had more in his 1828 <em>Essay</em> (Lecture 7). The first general proof was by Mikhail Ostrogradsky (1826), so it is also called <strong>Ostrogradsky's theorem</strong>.</p>
+    </div>
+    <div>
+      <figure>
+        <img src="figures/Gauss1840Jensen.jpg" style="max-height:300px"
+             alt="Oil portrait of Carl Friedrich Gauss in 1840: an older man with white hair, wearing a dark velvet cap and a dark coat.">
+        <figcaption>Gauss in 1840, painted by Christian Albrecht Jensen (public domain, via Wikimedia Commons)</figcaption>
+      </figure>
+      <div class="box key links">
+        <span class="box-title">Find out more</span>
+        <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/" target="_blank" rel="noopener">MacTutor biography of Gauss</a></p>
+        <p><a href="https://en.wikipedia.org/wiki/Divergence_theorem#History" target="_blank" rel="noopener">History of the divergence theorem</a></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Optional slide (about 2 minutes). Facts checked against MacTutor (Gauss) and Wikipedia (divergence theorem,
+    History) in December 2026. The 1-to-100 story is the traditional anecdote; MacTutor tells it.
+    Physics students will know the theorem as the maths behind Gauss's law in electrostatics.
+  </aside>
+</section>
+
+<!-- ===================================================== Theorem 9.1 -->
+<section>
+  <span class="notes-ref">Notes §5.2</span>
+  <div class="box theorem">
+    <span class="box-title">Theorem 9.1 (Gauss's Divergence Theorem)</span>
+    <p>The flux of a vector field</p>
+    \[
+      \mathbf{F} = M(x,y,z)\mathbf{i}+N(x,y,z)\mathbf{j}+P(x,y,z)\mathbf{k}
+    \]
+    <p>across a closed oriented surface $S$ in the direction of the surface's outward unit normal field $\mathbf{n}$ equals the
+    integral of $\nabla\cdot\mathbf{F}$ over the region $\mathcal{D}$ enclosed by the surface:</p>
+    \[
+      \iint_S \mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma = \iiint_\mathcal{D} \nabla\cdot\mathbf{F}\,\mathrm{d}V
+    \]
+  </div>
+  <div class="fragment">
+    <p><strong>Note:</strong></p>
+    <ol>
+      <li>If the vector field is divergence free on $\mathcal{D}$ then the RHS vanishes</li>
+      <li>The most common use of the divergence theorem is to calculate nasty surface integrals by turning them into
+      volume integrals</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: checklist -->
+<section>
+  <h3>Before you use it: three checks</h3>
+  <div class="cols wide-left">
+    <div class="box key">
+      <span class="box-title">Checklist</span>
+      <ol>
+        <li class="fragment"><strong>Is $S$ closed?</strong> It must enclose a solid $\mathcal{D}$ completely: a sphere or a cube's surface, not a hemisphere on its own. If not, close it first (see later).</li>
+        <li class="fragment"><strong>Is $\mathbf{n}$ outward?</strong> The theorem gives the <em>outward</em> flux. If the question wants inward, change the sign.</li>
+        <li class="fragment"><strong>Is $\mathbf{F}$ smooth throughout $\mathcal{D}$?</strong> Look for points inside $\mathcal{D}$ where $\mathbf{F}$ is undefined, such as division by $\sqrt{x^2+y^2+z^2}$ when the origin is inside.</li>
+      </ol>
+    </div>
+    <figure>
+      <img src="figures/svg/L9-cube.svg" style="max-height:330px"
+           alt="The unit cube in the first octant with outward unit normals drawn on the faces x = 1 (n = i), y = 1 (n = j) and z = 1 (n = k).">
+      <figcaption>A closed surface with outward normals</figcaption>
+    </figure>
+  </div>
+  <div class="fragment">
+    <p>Then compute $\nabla\cdot\mathbf{F} = \dfrac{\partial M}{\partial x}+\dfrac{\partial N}{\partial y}+\dfrac{\partial P}{\partial z}$, a <strong>scalar</strong>, and integrate it over $\mathcal{D}$.</p>
+  </div>
+  <aside class="notes">
+    Check 3 is the one behind Sheet 8 Q3; don't work that example here.
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>Which of these surfaces can you use the Divergence Theorem on <strong>directly</strong>?</p>
+    <ol class="choices">
+      <li>The hemisphere $x^2+y^2+z^2=1$, $z\ge0$</li>
+      <li>The surface of the unit cube</li>
+      <li>The side of the cylinder $x^2+y^2=1$, $0\le z\le1$</li>
+      <li>The sphere $x^2+y^2+z^2=4$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: B and D.</strong> They are closed. A has no base and C has no ends, so neither encloses a solid.</p>
+    <p class="muted">For A and C: add the missing pieces to make a closed surface, use the theorem, then subtract the pieces you added. We do exactly this at the end of the lecture.</p>
+  </div>
+  <aside class="notes">
+    Poll A–D (more than one answer allowed). Common wrong answer: A, because "it's a curved surface like a sphere".
+  </aside>
+</section>
+
+<!-- ===================================================== Back to the weather -->
+<section class="dense">
+  <h3>Back to the weather: where does the air go?</h3>
+  <div class="cols wide-left">
+    <div>
+      <p>Put a box $\mathcal{D}$ over the low: the ground underneath, a lid above.</p>
+      <p class="fragment"><strong>Incompressible</strong> means the air can't be squashed, so $\mathcal{D}$ always holds the same
+      volume of air: what flows in must flow out. Since $\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma$ is the volume crossing
+      $\mathrm{d}\sigma$ per second,
+      \[\iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma = 0 \quad\text{for every closed surface } S.\]</p>
+      <p class="fragment">By the Divergence Theorem, $\iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V = 0$ for <em>every</em>
+      region $\mathcal{D}$. That forces $\nabla\cdot\mathbf{F}=0$: if it were positive at a point, its integral over a
+      tiny ball around that point would be positive.</p>
+    </div>
+    <figure>
+      <img src="figures/svg/L9-low-box.svg" style="max-height:250px"
+           alt="A box D sits on the ground over a low, L. Wind flows in through the sides near the ground; since no air passes through the ground, it must leave upward through the lid.">
+    </figure>
+  </div>
+  <div class="fragment box key">
+    <span class="box-title">For our box</span>
+    <p>No air passes through the ground, so flux in through the sides $=$ flux out through the lid.
+    The air that converges at the surface has to <strong>rise</strong>. Rising air cools and its water vapour condenses: that is why lows bring cloud and rain.</p>
+  </div>
+  <aside class="notes">
+    If a student objects that air is compressible (it thins with height): apply the theorem to the mass flux
+    rho*F instead. Conservation of mass gives the continuity equation d(rho)/dt + div(rho F) = 0, and for steady
+    flow div(rho F) = 0. So the net mass flux out of the box is zero and the conclusion is unchanged: the mass
+    coming in at the sides leaves through the top. Same theorem, better physics.
+    Squeezy-bottle picture for incompressibility: a sealed, full bottle of water. You can't push more in
+    without the same amount coming out.
+  </aside>
+</section>
+
+<!-- ===================================================== Checking the prediction (live cloud map) -->
+<section id="wx-clouds" data-wx-map="https://earth.nullschool.net/#current/wind/surface/level/overlay=total_cloud_water/orthographic=-3.51,51.22,2425">
+  <div class="wx-box">
+    <h3>Checking the prediction</h3>
+    <p>The theorem says air <b>rises</b> where surface winds converge, and rising air makes cloud. So:</p>
+    <ul>
+      <li><b>Prediction:</b> cloud over the lows and along the lines where winds meet; clearer skies under the highs, where air sinks.</li>
+      <li class="fragment"><b>The data:</b> the same winds, now shaded by <b>total cloud water</b>, the water and ice in the air above each point. Brighter means more cloud.</li>
+    </ul>
+    <p class="fragment wx-q">Does the cloud sit where the theorem says it should?</p>
+    <p class="wx-hint">Drag or scroll the globe · click this box for slide keys · pen: D, 1, 2, X</p>
+  </div>
+  <aside class="notes">
+    Rotate to the nearest low and trace the bands of cloud along the fronts, where the streaks converge.
+    Then find a high: thin or no cloud. If the cloud layer does not load, pick Earth > Overlay > TCW in nullschool's own menu.
+  </aside>
+</section>
+
+<!-- ===================================================== Example 9.1 (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §5.2</span>
+    <div class="cols wide-left">
+      <div class="box example">
+        <span class="box-title">Example 9.1</span>
+        <p>Find the flux of $\mathbf{F} = xy\mathbf{i}+yz\mathbf{j}+xz\mathbf{k}$
+        outward through the surface of the cube cut from the first octant by the planes $x=1$, $y=1$ and $z=1$</p>
+      </div>
+      <figure>
+        <img src="figures/svg/L9-cube.svg" style="max-height:220px"
+             alt="The unit cube in the first octant with outward normals on its faces x = 1, y = 1 and z = 1.">
+      </figure>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>Instead of calculating the flux as a sum of six separate integrals, one for each face of the cube, we can calculate
+      the flux by integrating the divergence</p>
+      \[
+        \nabla\cdot\mathbf{F} = \frac{\partial}{\partial x}\left(xy\right)+
+        \frac{\partial}{\partial y}\left(yz\right)+
+        \frac{\partial}{\partial z}\left(xz\right) = y+z+x
+      \]
+      <p>over the cube's interior:</p>
+      \[
+        \mathrm{Flux} =\iint_{S}\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma = \iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V
+        =\int_0^1\int_0^1\int_0^1 \left(x+y+z\right)\,\mathrm{d}x\mathrm{d}y\mathrm{d}z
+      \]
+    </div>
+    <aside class="notes">Run the three checks first, out loud: closed (yes), outward (yes), F smooth (polynomial, yes).</aside>
+  </section>
+
+  <section>
+    <h3>Example 9.1 (ctd)</h3>
+    \[
+      \begin{align*}
+      \int_0^1\int_0^1\int_0^1 \left(x+y+z\right)\,\mathrm{d}x\mathrm{d}y\mathrm{d}z &= \int_0^1\int_0^1\bigg[\frac{1}{2}x^2+yx+zx\bigg]_0^1\,\mathrm{d}y\mathrm{d}z\\
+      &=\int_0^1\int_0^1\left(\frac{1}{2}+y+z\right)\,\mathrm{d}y\mathrm{d}z \\
+      &= \int_0^1\bigg[\frac{1}{2}y+\frac{1}{2}y^2+zy\bigg]_0^1\,\mathrm{d}z\\
+      &= \int_0^1 \left(1+z\right)\,\mathrm{d}z = \bigg[z+\frac{1}{2}z^2\bigg]_0^1 = \answer{\frac{3}{2}}
+      \end{align*}
+    \]
+    <p class="fragment accent">This is considerably less work than computing six surface integrals!</p>
+    <div class="fragment box key">
+      <span class="box-title">What does it mean?</span>
+      <p>The flux is positive, so the cube is a net <strong>source</strong>. That fits, because $\nabla\cdot\mathbf{F}=x+y+z\geq 0$ everywhere inside it, and it is largest at the corner $(1,1,1)$.</p>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 9.1: checking the long way</h3>
+    <p>Six faces, each with $\mathbf{n}$ pointing out of the cube. Substitute the face into $\mathbf{F}\cdot\mathbf{n}$ first:</p>
+    <table class="compare">
+      <tr><th>Face</th><th>$\mathbf{n}$</th><th>$\mathbf{F}\cdot\mathbf{n}$ on the face</th><th>Flux</th></tr>
+      <tr><td>$x=1$</td><td>$\mathbf{i}$</td><td>$xy = y$</td><td>$\int_0^1\!\int_0^1 y\,\mathrm{d}y\,\mathrm{d}z = \tfrac12$</td></tr>
+      <tr><td>$y=1$</td><td>$\mathbf{j}$</td><td>$yz = z$</td><td>$\tfrac12$</td></tr>
+      <tr><td>$z=1$</td><td>$\mathbf{k}$</td><td>$xz = x$</td><td>$\tfrac12$</td></tr>
+      <tr><td>$x=0,\ y=0,\ z=0$</td><td>$-\mathbf{i},\ -\mathbf{j},\ -\mathbf{k}$</td><td>$0$ (each has a factor that is $0$)</td><td>$0$</td></tr>
+      <tr><td colspan="3"><strong>Total</strong></td><td>$\tfrac32$ ✓</td></tr>
+    </table>
+    <div class="fragment box theorem">
+      <span class="box-title">Tip: use symmetry</span>
+      <p>By symmetry $\iiint x\,\mathrm{d}V = \iiint y\,\mathrm{d}V = \iiint z\,\mathrm{d}V = \tfrac12$ over the unit cube, so $\iiint(x+y+z)\,\mathrm{d}V = \tfrac32$ in one line.</p>
+    </div>
+    <aside class="notes">
+      Worth doing once in a lecture: students trust the theorem more when they see the six-face sum agree.
+    </aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: choosing coordinates -->
+<section>
+  <span class="notes-ref">Notes §1.1, §4.1</span>
+  <h3>Choosing coordinates for $\iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V$</h3>
+  <p>Pick the coordinates in which the <strong>boundary</strong> of $\mathcal{D}$ has constant limits.</p>
+  <table class="compare">
+    <tr><th>$\mathcal{D}$ looks like</th><th>Coordinates</th><th>$\mathrm{d}V$</th></tr>
+    <tr><td>a box</td><td>Cartesian $x,y,z$</td><td>$\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$</td></tr>
+    <tr><td>a cylinder</td><td>$x=r\cos\theta,\ y=r\sin\theta,\ z$</td><td>$r\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}z$</td></tr>
+    <tr><td>a ball, or part of one</td><td>$x=r\sin\phi\cos\theta,\ y=r\sin\phi\sin\theta,\ z=r\cos\phi$</td><td>$r^2\sin\phi\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\phi$</td></tr>
+  </table>
+  <div class="fragment box key">
+    <span class="box-title">Remember</span>
+    <p>$\phi$ is measured down from the $z$-axis, so a whole ball has $0\le\phi\le\pi$, and the top half has $0\le\phi\le\pi/2$. The factor $r$ or $r^2\sin\phi$ is $|\det J|$ from Lecture 4: never leave it out.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Example 9.2 (vertical stack) -->
+<section>
+  <section class="dense">
+    <span class="notes-ref">Notes §5.2</span>
+    <div class="cols wide-left">
+      <div class="box example">
+        <span class="box-title">Example 9.2</span>
+        <p>Use the Divergence Theorem to find the outward normal flux of
+        $\mathbf{F} = x^2\mathbf{i}-2xy\mathbf{j}+3xz\mathbf{k}$
+        across the boundary of the region $\mathcal{D}$ cut from the first octant by the sphere
+        $x^2+y^2+z^2\leq 4$</p>
+      </div>
+      <figure>
+        <img src="figures/svg/L9-octant.svg" style="max-height:220px"
+             alt="One eighth of a solid ball of radius 2 in the first octant: a curved spherical face and three flat faces in the coordinate planes.">
+      </figure>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>We can calculate the flux by integrating the divergence</p>
+      \[
+        \nabla\cdot\mathbf{F} = \frac{\partial}{\partial x}\left(x^2\right)+
+        \frac{\partial}{\partial y}\left(-2xy\right)+
+        \frac{\partial}{\partial z}\left(3xz\right) = 2x-2x+3x = 3x
+      \]
+      <p>over the interior region, <em>i.e.</em></p>
+      \[
+       \iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma = \iiint_\mathcal{D} \nabla\cdot\mathbf{F}\,\mathrm{d}V
+       = \iiint_\mathcal{D} 3x\,\mathrm{d}x\mathrm{d}y\mathrm{d}z
+      \]
+    </div>
+    <p class="fragment accent">Since the region $\mathcal{D}$ is one octant of a ball this
+    suggests changing to spherical coordinates ...</p>
+  </section>
+
+  <section>
+    <h3>Example 9.2 (ctd)</h3>
+    <p>In spherical coordinates the region is defined as</p>
+    \[
+      0\le r\le 2,\quad \theta\in[0, \pi/2], \quad \phi\in[0, \pi/2]
+    \]
+    <div class="fragment">
+      <p>Recall that</p>
+      \[
+      \Phi(r,\theta,\phi) = \begin{pmatrix}x(r,\theta, \phi)\\y(r,\theta, \phi)\\z(r,\theta, \phi)\end{pmatrix}
+      = \begin{pmatrix}r\sin(\phi)\cos(\theta)\\r\sin(\phi)\sin(\theta)\\r\cos(\phi)\end{pmatrix}
+      \]
+    </div>
+    <div class="fragment">
+      <p>So that the integral becomes</p>
+      \[
+      \begin{align*}
+        \iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma &= \iiint_\mathcal{D} 3x\,\mathrm{d}x\mathrm{d}y\mathrm{d}z
+        = \int_0^{\pi/2}\int_0^{\pi/2}\int_0^2 3r\sin(\phi)\cos(\theta)\,|J(r,\theta,\phi)|\,\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi
+      \end{align*}
+      \]
+      <p class="accent">We need to compute the Jacobian determinant of our transformation</p>
+    </div>
+  </section>
+
+  <section class="denser">
+    <h3>Example 9.2 (ctd)</h3>
+    <p>Recall</p>
+    \[
+    \begin{align*}
+    J &= \begin{pmatrix}
+      \frac{\partial x}{\partial r}&\frac{\partial x}{\partial \theta}&\frac{\partial x}{\partial \phi}\\
+      \frac{\partial y}{\partial r}&\frac{\partial y}{\partial \theta}&\frac{\partial y}{\partial \phi}\\
+      \frac{\partial z}{\partial r}&\frac{\partial z}{\partial \theta}&\frac{\partial z}{\partial \phi}
+      \end{pmatrix}
+      =\begin{pmatrix}
+      \sin\phi\cos\theta&-r\sin\phi\sin\theta&r\cos\phi\cos\theta\\
+      \sin\phi\sin\theta&r\sin\phi\cos\theta&r\cos\phi\sin\theta\\\cos\phi&0&-r\sin\phi
+      \end{pmatrix}
+    \end{align*}
+    \]
+    <div class="fragment">
+      <p>The absolute value of its determinant is</p>
+      \[
+        \answer{|J| = |\det J| = r^2\sin\phi}
+      \]
+      <p class="accent">(Exercise to show this ...)</p>
+    </div>
+    <div class="fragment box theorem">
+      <span class="box-title">Tip: don't panic about the sign</span>
+      <p>With the columns in the order $(r,\theta,\phi)$ you will find $\det J = -r^2\sin\phi$. Swapping two columns only changes the sign, and $\mathrm{d}V$ uses the <strong>absolute value</strong>: $\mathrm{d}V = r^2\sin\phi\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\phi$. Since $0\le\phi\le\pi$, $\sin\phi\ge0$.</p>
+    </div>
+    <aside class="notes">
+      Changed from the original: entries written as ∂x/∂r etc. (the original used φ1, φ2, φ3, which clashes with the angle φ),
+      and |J| explained as |det J|; with this column order det J = −r² sin φ.
+    </aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 9.2 (ctd)</h3>
+    <p>Thus</p>
+    \[
+    \int_0^{\pi/2}\int_0^{\pi/2}\int_0^2 3r\sin(\phi)\cos(\theta)|J(r,\theta,\phi)|\,\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi =
+    \int_0^{\pi/2}\int_0^{\pi/2}\int_0^2 3r^3\sin^2(\phi)\cos(\theta)\,\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi
+    \]
+    <div class="fragment">
+      <p>Computing the above integral gives</p>
+      \[
+      \begin{align*}
+      \int_0^{\pi/2}\int_0^{\pi/2}\int_0^2 3r^3\sin^2(\phi)\cos(\theta)\,\mathrm{d}r\mathrm{d}\theta\mathrm{d}\phi &=
+      \int_0^{\pi/2}\int_0^{\pi/2}\bigg[\frac{3}{4}r^4\sin^2\phi\cos\theta\bigg]_0^2\,\mathrm{d}\theta\mathrm{d}\phi\\
+      &= \int_0^{\pi/2}\int_0^{\pi/2}12\sin^2\phi\cos\theta\,\mathrm{d}\theta\mathrm{d}\phi\\
+      &= \int_0^{\pi/2}\bigg[12\sin^2\phi\sin\theta\bigg]_0^{\pi/2}\,\mathrm{d}\phi\\
+      &=\int_0^{\pi/2}12\sin^2\phi\,\mathrm{d}\phi
+      =12\bigg[\frac{\phi}{2}-\frac{\sin(2\phi)}{4}\bigg]_0^{\pi/2} = 12\left(\frac{\pi}{4}\right) = \answer{3\pi}
+      \end{align*}
+      \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 9.2: what to take away</h3>
+    <div class="box theorem">
+      <span class="box-title">Shortcut: the integral separates</span>
+      <p>The limits are constants and the integrand is a product of a function of $r$, of $\theta$ and of $\phi$, so</p>
+      \[
+        \begin{align*}
+        \int_0^{\pi/2}\!\!\int_0^{\pi/2}\!\!\int_0^2 3r^3\sin^2\phi\cos\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\phi
+        &= \Big(\int_0^2 3r^3\,\mathrm{d}r\Big)\Big(\int_0^{\pi/2}\cos\theta\,\mathrm{d}\theta\Big)\Big(\int_0^{\pi/2}\sin^2\phi\,\mathrm{d}\phi\Big)\\
+        &= 12\cdot1\cdot\frac{\pi}{4} = 3\pi.
+        \end{align*}
+      \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Sanity check: the sign</span>
+      <p>$\nabla\cdot\mathbf{F}=3x\ge0$ throughout $\mathcal{D}$, so the outward flux must be positive ✓. On the three flat faces $\mathbf{F}\cdot\mathbf{n}$ is $-x^2$, $2xy$ or $-3xz$, which vanish there, so all $3\pi$ leaves through the curved face.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: closing the surface -->
+<section class="dense">
+  <h3>Worked example: when $S$ is not closed, close it</h3>
+  <div class="cols wide-left">
+    <div>
+      <p>Find the outward flux of $\mathbf{F}=\mathbf{k}$ through the <strong>dome</strong> $x^2+y^2+z^2=1$, $z\ge0$ (the Lecture 8 quick check).</p>
+      <ol>
+        <li class="fragment"><strong>Close it</strong> with the disc $x^2+y^2\le1$, $z=0$. Outward from the half-ball, the disc's normal is $\mathbf{n}=-\mathbf{k}$.</li>
+        <li class="fragment"><strong>Use the theorem</strong> on the closed surface: $\nabla\cdot\mathbf{k}=0$, so
+          $\text{flux}_{\text{dome}}+\text{flux}_{\text{disc}} = \iiint_\mathcal{D}0\,\mathrm{d}V = 0.$</li>
+        <li class="fragment"><strong>Subtract the easy piece:</strong> on the disc $\mathbf{F}\cdot\mathbf{n}=-1$, so $\text{flux}_{\text{disc}}=-\pi$ (minus its area).</li>
+      </ol>
+      <p class="fragment">Hence $\text{flux}_{\text{dome}} = 0-(-\pi) = \answer{\pi}$, as we found the hard way in Lecture 8.</p>
+    </div>
+    <figure>
+      <img src="figures/svg/L9-closed-surface.svg" style="max-height:300px"
+           alt="A hemisphere on a flat disc. Outward normals on the dome point away from the centre; on the disc the outward normal points down. Vertical arrows show F = k entering through the disc and leaving through the dome.">
+    </figure>
+  </div>
+  <div class="fragment box key">
+    <span class="box-title">Recipe</span>
+    <p>Flux through open $S$ $=$ $\iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V$ $-$ flux through the pieces you added. Choose added pieces that are flat, so $\mathbf{n}$ is constant.</p>
+  </div>
+  <aside class="notes">
+    This is the technique students need when a question gives an open surface. Sheet 7 Q4 already gives the
+    closed surface (hemisphere + disc), so this example does not give it away.
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: quick check 2 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>What is the outward flux of $\mathbf{F} = x\mathbf{i}+y\mathbf{j}+z\mathbf{k}$ through the sphere $x^2+y^2+z^2=4$?</p>
+    <ol class="choices">
+      <li>$16\pi$</li>
+      <li>$32\pi/3$</li>
+      <li>$32\pi$</li>
+      <li>$0$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: C.</strong> $\nabla\cdot\mathbf{F} = 1+1+1 = 3$, a constant, so the flux is $3\times$ volume $= 3\cdot\frac43\pi\,2^3 = 32\pi$.</p>
+    <p class="muted">Check directly: on the sphere $\mathbf{n} = \mathbf{r}/2$, so $\mathbf{F}\cdot\mathbf{n} = |\mathbf{r}| = 2$, and the flux is $2\times$ area $= 2\cdot16\pi = 32\pi$ ✓.</p>
+  </div>
+  <aside class="notes">
+    Poll A–D. B is the volume (forgot the factor 3); A is the area (forgot F·n = 2); D comes from thinking
+    "radial field, everything cancels".
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Using the theorem on a surface that is not closed. Close it, then subtract.</li>
+        <li>Getting $\nabla\cdot\mathbf{F}$ wrong: it is $\partial M/\partial x+\partial N/\partial y+\partial P/\partial z$, a <strong>scalar</strong>, not a vector.</li>
+        <li>Forgetting $r$ (cylindrical) or $r^2\sin\phi$ (spherical) in $\mathrm{d}V$.</li>
+        <li>Wrong angle limits: $0\le\phi\le\pi$ for a whole ball, not $2\pi$.</li>
+        <li>Wanting the inward flux and forgetting the minus sign.</li>
+        <li>$\mathbf{F}$ undefined somewhere inside $\mathcal{D}$: the theorem does not apply as it stands.</li>
+      </ul>
+    </div>
+    <div class="box theorem">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>The sign of $\nabla\cdot\mathbf{F}$ in $\mathcal{D}$ predicts the sign of the flux.</li>
+        <li>Constant divergence $c$: flux $= c\times$ volume.</li>
+        <li>Symmetry: an odd integrand over a symmetric region gives $0$.</li>
+        <li>For a simple surface, check one face directly.</li>
+        <li>$\nabla\cdot\mathbf{F}=0$ in $\mathcal{D}$: the flux in equals the flux out.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    The last mistake ("F undefined inside D") is what Sheet 8 Q3 is about; point to it without solving it.
+  </aside>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 9 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Integral theorems in 3 dimensions</li>
+        <li>The Divergence Theorem</li>
+      </ul>
+    </li>
+    <li>After this lecture you should be able to
+      <ul>
+        <li>State the Divergence Theorem and apply it to transform a surface integral over a
+        closed surface into a volume integral over the enclosed region.</li>
+        <li>Interpret divergence as flux per unit volume, and explain the theorem as adding up the sources
+        inside a region.</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 7 Q4 · Problem Sheet 8 Q3 · Read: Notes §5.2</p>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
+
+<!-- Model wind field, draggable circle, presenter pen (from AC1L9.html) -->
+<canvas id="wx-ink"></canvas>
+<div id="wx-pen-badge"></div>
+<script>
 	(function () {
 	  /* Model wind field: a low (L), a high (H) and a westerly jet.
 	     x in [-1.6, 1.6], y in [-0.8, 0.8], y pointing up.
@@ -609,8 +858,8 @@
 	      tctx.clearRect(0, 0, W, Hh);
 	      var c = toPx(state.cx, state.cy), rpx = state.R / (X1 - X0) * W;
 	      tctx.beginPath(); tctx.arc(c[0], c[1], rpx, 0, 2 * Math.PI);
-	      tctx.lineWidth = 3; tctx.strokeStyle = '#00FF00'; tctx.setLineDash([8, 5]); tctx.stroke();
-	      tctx.setLineDash([]); tctx.font = 'italic 20px serif'; tctx.fillStyle = '#00FF00';
+	      tctx.lineWidth = 3; tctx.strokeStyle = '#ffd166'; tctx.setLineDash([8, 5]); tctx.stroke();
+	      tctx.setLineDash([]); tctx.font = 'italic 20px serif'; tctx.fillStyle = '#ffd166';
 	      tctx.fillText('C', c[0] + rpx * 0.75 + 6, c[1] - rpx * 0.75 - 6);
 	      // numbers
 	      var which = state.mode === 'curl' ? 'circ' : 'flux', res = integrals(state.cx, state.cy, state.R, which);
@@ -704,7 +953,7 @@
 	    else if (k === '2') { colour = 'rgb(80,150,255)'; badgeUpdate(); }
 	    else if (k === 'x') clearInk();
 	  });
-	  Reveal.addEventListener('slidechanged', function () { clearInk(); penOn = false; badgeUpdate(); });
+	  Reveal.on('slidechanged', function () { clearInk(); penOn = false; badgeUpdate(); });
 
 	  /* Show the full-screen map only on the opening slide */
 	  var mapSlides = document.querySelectorAll('section[data-wx-map]'), maps = [];
@@ -721,21 +970,13 @@
 	    }
 	    document.documentElement.classList.toggle('wx-map-on', on);
 	  }
-	  Reveal.addEventListener('ready', syncMap);
-	  Reveal.addEventListener('slidechanged', syncMap);
+	  Reveal.on('ready', syncMap);
+	  Reveal.on('slidechanged', syncMap);
 	  setTimeout(syncMap, 0);
 	  // Dragging the globe moves keyboard focus into the map; clicking the box brings it back
 	  var boxes = document.querySelectorAll('section[data-wx-map] .wx-box');
 	  for (var q = 0; q < boxes.length; q++) boxes[q].addEventListener('mousedown', function () { window.focus(); });
 	})();
 	</script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
-        </div>
-        </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
 </body>
 </html>

@@ -1,435 +1,634 @@
 <!DOCTYPE html>
-<html>
+<!--
+  PROTOTYPE restyle of AC1L8.html (Lecture 8: surface area, surface integrals, flux), December 2026.
+  The original AC1L8.html is unchanged.
+
+  Unlike the Lecture 7 prototype, this version adds substantial teaching material (marked NEW
+  in the comments) and corrects these errors in the original:
+    1. Ex 8.1: the boxed surface element is now dσ = |r_θ × r_φ| dφ dθ (it was written as the
+       determinant itself, which is a vector).
+    2. The surface-integral definition was numbered "Definition 8.1" a second time; now 8.2.
+    3. Ex 8.2: i-component of r_u × r_v is -u/√(u²+v²) (sign was +). Final answer unchanged.
+    4. Ex 8.2: the parameter region is the unit DISC, not the unit circle.
+    5. Ex 8.3: |r_u × r| corrected to |r_u × r_v|; "\mathrm{}d σ" typo fixed.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 8: Surface integrals and flux</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <section>
-	<h1>Advanced Calculus</h1>
-    <h2>Lecture 8</h2>
-    <p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-    <p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	<!-- ################################################### -->
-    <!-- ################################################### -->			
-	<section align="left">
-	<h1>Advanced Calculus L8</h1>
-	<br>
-	<ul>								
-		<li style="color:#00FF00">Calculating the surface area</li>			
-		<br>		
-		<li>Surface integrals</li>
-		<br>
-		<li>Flux through a surface</li>
-	</ul>
-	</section>			
-	
-	<section  align="left">	
-	<h3> Surface Area</h3>
-	
-	<textBox touch-action="none" >
-	<boxTitle>
-		<h3>Definition 8.1</h3>
-	</boxTitle>			
-	<p>The <b>area of the smooth surface $S$</b> parametrised by</p>
-	\[
-		\quad\mathbf{r}(u,v) = f(u,v)\mathbf{i}+g(u,v)\mathbf{j}+h(u,v)\mathbf{k}, \quad u\in[a, b], v\in[c,d]\quad
-	\]
-	<p>is</p>
-	\[
-		A = \iint_S\,\mathrm{d}\sigma = \int_a^b\int_c^d |\mathbf{r}_u\times\mathbf{r}_v|\,\mathrm{d}u\mathrm{d}v
-	\]
-	<p></p>
-	</textBox>
-	<span class="fragment fade-in">
-	<p>Here</p>
-	\[
-	 \color{red}{\boxed{\color{white}{
-	 \mathrm{d}\sigma = |\mathbf{r}_u\times\mathbf{r}_v|\,\mathrm{d}u\mathrm{d}v
-	 }}}
-	\]
-	<p>is called the <b style="color:#00FF00">surface element</b></p>
-	
-	<p>See the online notes for a derivation of this result</p>
-	</span>
-	</section>	
-	
-	<section>
-		<section  align="left">				
-		<h3>Example 8.1</h3>
-		<p>Find the surface area of a sphere of radius $2$</p>
-	
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>We use spherical coordinates to parametrise the sphere as follows</p>
-		\[
-			\mathbf{r}(\theta, \phi) = \left(2\cos\theta\sin\phi\right)\mathbf{i}+\left(2\sin\theta\sin\phi\right)\mathbf{j}+\left(2\cos\phi\right)\mathbf{k}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>To compute the surface element we need the derivatives wrt $\theta$ and $\phi$:</p>
-		\[
-			\begin{align*}
-			\mathbf{r}_\theta &= \left(-2\sin\theta\sin\phi\right)\mathbf{i}+\left(2\cos\theta\sin\phi\right)\mathbf{j}+\left(0\right)\mathbf{k}\\
-			\mathbf{r}_\phi &=\left(2\cos\theta\cos\phi\right)\mathbf{i}+\left(2\sin\theta\cos\phi\right)\mathbf{j}+\left(-2\sin\phi\right)\mathbf{k}
-			\end{align*}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Thus</p>
-		\[
-			\color{red}{\boxed{\color{white}{
-			\mathrm{d}\sigma = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
-			-2\sin\theta\sin\phi&2\cos\theta\sin\phi&0\\
-			2\cos\theta\cos\phi&2\sin\theta\cos\phi&-2\sin\phi\end{vmatrix}\mathrm{d}\phi\mathrm{d}\theta
-			}}}
-		\]
-		</span>
-		</section>
-	
-		<section  align="left">		
-		<span style="font-size: 23px">
-		<h3>Example 8.1 (ctd)</h3>
-		<p>Computing the cross product:</p>
-		\[
-		\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
-			-2\sin\theta\sin\phi&2\cos\theta\sin\phi&0\\
-			2\cos\theta\cos\phi&2\sin\theta\cos\phi&-2\sin\phi\end{vmatrix} = -4(\cos\theta\sin^2\phi, \sin\theta\sin^2\phi, \sin\phi\cos\phi)\\
-		\]
-		<span class="fragment fade-in">
-		<p>So that</p>
-		\[
-		\begin{align*}
-		|\mathbf{r}_\theta\times\mathbf{r}_\phi|^2 &= 16\left(\cos^2\theta\sin^4\phi+\sin^2\theta\sin^4\phi+\sin^2\phi\cos^2\phi\right)\\
-		&= 16\left(\sin^4\phi+\sin^2\phi\cos^2\phi\right)\\
-		&= 16\sin^2\phi \implies |\mathbf{r}_\theta\times\mathbf{r}_\phi| = 4\sin\phi
-		\end{align*}		
-		\]
-		
-		<p>And</p>
-		\[
-		\mathrm{d}\sigma = 4\sin\phi\,\mathrm{d}\phi\mathrm{d}\theta
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>The surface area is given by</p>
-		\[
-		 \begin{align*}
-		 \iint_S \,\mathrm{d}\sigma &= \int_0^{2\pi}\int_0^\pi 4\sin\phi\,\mathrm{d}\phi\mathrm{d}\theta\\
-		 &=\int_0^{2\pi}\bigg[-4\cos\phi\bigg]_0^\pi\,\mathrm{d}\theta = \int_0^{2\pi}8\,\mathrm{d}\theta = 
-		 \color{red}{\boxed{\color{white}{16\pi}}} \quad\text{(as expected ...)}
-		 \end{align*}
-		\]
-		</span>
-		</section>
-	
-	</section>
-				
-	<section align="left">
-	<h1>Advanced Calculus L8</h1>
-	<br>
-	<ul>						
-		<li>Calculating the surface area</li>
-		<br>
-		<li style="color:#00FF00">Surface integrals</li>								
-		<br>
-		<li>Flux through a surface</li>
-	</ul>
-	</section>		
-	
-	<section  align="left">		
-	<h3>Surface integrals</h3>
-	<p>Analogous to line integrals, which integrate a function over a curve, we can define a <b style="color:#00FF00">surface integral</b> 
-	to integrate a function over a two-dimensional surface.</p>
-	<textBox touch-action="none" >
-	<boxTitle>
-		<h3>Definition 8.1</h3>
-	</boxTitle>			
-	<p>If $S$ is a smooth surface defined by the parametrisation</p>
-	\[
-		\mathbf{r}(u,v) = f(u,v)\mathbf{i}+g(u,v)\mathbf{j}+h(u,v)\mathbf{k}, \quad u\in[a, b], v\in[c,d]
-	\]
-	<p>and $G(x,y,z)$ is a continuous function defined on $S$, then the <b>integral of $G$ over $S$</b> is</p>
-	\[
-		\iint_SG(x,y,z)\,\mathrm{}d \sigma= \int_a^b\int_c^d G(f(u,v),g(u,v),h(u,v))|\mathbf{r}_u\times\mathbf{r}_v|\,\mathrm{d}u\mathrm{d}v
-	\]
-	<p></p>
-	</textBox>
-	</section>	
-	
-	<section>
-		<section  align="left">		
-		<span style="font-size:24px">
-		<h3>Example 8.2</h3>
-		<p>Integrate $G(x,y,z)=x^2$ over the cone $z=\sqrt{x^2+y^2}$, $0\leq z\leq 1$.</p>
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>To start let us compute the surface element of the cone</p>
-		
-		<p>We can take as a parametrisation </p>
-		\[
-			\mathbf{r}(u,v) = (u, v, \sqrt{u^2+v^2})
-		\]
-		<p>so that</p>
-		\[
-			\mathbf{r}_u\times\mathbf{r}_v = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
-			1&0&u/\sqrt{u^2+v^2}\\0&1&v/\sqrt{u^2+v^2}\end{vmatrix} = \frac{u}{\sqrt{u^2+v^2}}\mathbf{i}-\frac{v}{\sqrt{u^2+v^2}}\mathbf{j}+\mathbf{k}
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>Thus</p>
-		\[
-		|\mathbf{r}_u\times\mathbf{r}_v| = \sqrt{\frac{u^2}{u^2+v^2}+\frac{v^2}{u^2+v^2}+1} = \sqrt{2} \implies 
-		\color{red}{\boxed{\color{white}{\mathrm{d}\sigma = \sqrt{2}\mathrm{d}u\mathrm{d}v}}}
-		\]
-		</span>
-		</span>
-		</section>	
-	
-		<section  align="left">		
-		<h3>Example 8.2 (ctd)</h3> 
-		<span style="font-size: 24px">
-		<p>We thus have the following integral to solve</p>
-		\[
-		 \iint_S x^2\,\mathrm{d}\sigma = \iint_\mathcal{R} u^2\sqrt{2}\,\mathrm{d}u\mathrm{d}v,
-		\]
-		<p>where $\mathcal{R}$ is the unit circle in the $uv$-plane</p>
-		
-		<span class="fragment fade-in">
-		We can further simplify the problem by moving to polar coordinates</p>
-		\[
-		\begin{align*}
-			\iint_\mathcal{R} u^2\sqrt{2}\,\mathrm{d}u\mathrm{d}v&= \sqrt{2}\int_0^{2\pi}\int_0^1 r^3\cos^2\theta\,\mathrm{d}r\mathrm{d}\theta\\
-			&=\sqrt{2}\int_0^{2\pi}\left[\frac{r^4}{4}\cos^2\theta\right]_0^1\,\mathrm{d}\theta = 
-			\sqrt{2}\int_0^{2\pi}\frac{1}{4}\cos^2\theta\,\mathrm{d}\theta
-		\end{align*}
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>Using the identity $\displaystyle \cos^2\theta = (1+\cos{2\theta})/2$ gives</p> 
-		\[
-		\sqrt{2}\int_0^{2\pi}\frac{1}{4}\cos^2\theta\,\mathrm{d}\theta = \frac{\sqrt{2}}{8}\bigg[\theta+\frac{1}{2}\sin{2\theta}\bigg]_0^{2\pi} 
-		= \color{red}{\boxed{\color{white}{\frac{\pi\sqrt{2}}{4}}}}
-		\]
-		</span>
-		</span>
-		</section>
-		
-	</section>
-		
-	
-	<section align="left">
-	<h1>Advanced Calculus L8</h1>
-	<br>
-	<ul>						
-		<li>Calculating the surface area</li>
-		<br>
-		<li>Surface integrals</li>								
-		<br>
-		<li style="color:#00FF00">Flux through a surface</li>
-	</ul>
-	</section>		
+<!-- ===================================================== Title -->
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 8: Surface area, surface integrals and flux</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    Students find this lecture hard. The added slides (big picture, why |r_u × r_v|, toolkit,
+    quick checks, common mistakes) are designed to be skippable if time is short.
+  </aside>
+</section>
 
-	<section  align="left">		
-	<h3>Orientation of a surface</h3>
-	<p>We call a smooth surface $S$ <b style="color:#00FF00">orientable</b> or <b style="color:#00FF00">two-sided</b> if it is possible to define a field $\mathbf{n}$ 
-	of unit normal vectors on $S$ that varies continuously with position</p>
-	
-		<img style="margin:0px;padding:0px"				
-		height="150"					
-		src="figures/Orientability.png">
-		<img style="margin:0px;padding:0px;position:absolute;top:185px;left:700px"				
-		height="150"					
-		src="figures/NormalHemiSphere.png">
-	
-	<span class="fragment fade-in">
-	<p>If a curve $C$ lies on an orientable surface $S$ then we say that the curve $C$ is <b style="color:#00FF00">positively oriented</b> if a right handed screw
-	driver would turn in the direction of the normal field when turned in the direction of the path traversal</p>	
-	<img style="margin:0px;padding:0px;position:absolute;top:500px;left:100px"				
-		height="175"					
-		src="figures/OrientedSurface.png">
-	</span>	
-	<br><br><br><br>
-	<p></p>
-	</section>	
-	
-	<section  align="left">		
-	<h3>Flux through a surface</h3>
-	<p>The flux of a vector field is an intuitive measure of how much of that vector field flows through a given surface over a period of time.</p>
-	
-	<span class="fragment fade-in">
-	<p style="color:#00FF00">In mathematical terms, flux is calculated as the surface integral of the component of the vector field that is normal (perpendicular) 
-	to the surface at every point.</p>
-	
-	<textBox touch-action="none" >
-	<boxTitle>
-		<h3>Definition 8.3</h3>
-	</boxTitle>			
-	<p>The <b>Flux</b> of a three-dimensional vector field $\mathbf{F}$ across an oriented surface $S$ in the direction of $\mathbf{n}$
-	is given by the formula</p>
-	\[
-		\mathrm{Flux} = \iint_{S}\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma
-	\]
-	<p></p>
-	</textBox>
-	</span>
-	</section>	
-	
-	<section>
-		<section  align="left">		
-		<h3>Example 8.3</h3> 
-		<p>Find the flux of $\mathbf{F}=(yz, x, -z^2)$ through the parabolic cylinder $y=x^2$, $x\in[0, 1]$, $z\in[0, 4]$.</p>
-	
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>On the surface we have the parametrisation</p>
-		\[
-		 \mathbf{r}(u,v) = (u, u^2, v),\quad u\in[0, 1], v\in[0, 4]
-		\]		
-		</span>
-		<span class="fragment fade-in">
-		<p>The cross product of the tangent vectors is</p>
-		\[
-		\mathbf{r}_u\times\mathbf{r}_v = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
-		1&2u&0\\0&0&1\end{vmatrix} = (2u, -1, 0)
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>The unit outward normal is </p>
-		\[
-		 \mathbf{n} = \frac{\mathbf{r}_u\times\mathbf{r}_v}{|\mathbf{r}_u\times\mathbf{r}_v|}
-		 = \frac{2u\mathbf{i}-\mathbf{j}}{\sqrt{4u^2+1}}
-		\]
-		</span>
-		</section>	
-						
-		<section  align="left">		
-		<h3>Example 8.3 (ctd)</h3> 
-		<p>On the surface $y=x^2$ the vector field is</p>
-		\[
-			\begin{align*}
-			\mathbf{F} &= (yz, x, -z^2)\\ &= (u^2v, u, -v^2)
-			\end{align*}
-		\]
-		<span class="fragment fade-in">
-		<p>Thus</p>
-		\[
-		\begin{align*}
-		\mathbf{F}\cdot\mathbf{n}&= \frac{1}{\sqrt{4u^2+1}}\left((u^2v)(2u)+(u)(-1)+(-v^2)(0)\right)\\\\
-		&= \frac{2u^3v-u}{\sqrt{4u^2+1}}
-		\end{align*}
-		\]
-		</span>
-		</section>
-		
-				<section  align="left">		
-		<h3>Example 8.3 (ctd)</h3> 
-		<p>The flux of $\mathbf{F}$ through the surface is</p>
-		\[
-		\begin{align*}
-		\iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma &= \int_0^4\int_0^1\frac{2u^3v-u}{\sqrt{4u^2+1}}|\mathbf{r}_u\times\mathbf{r}|\,\mathrm{d}u\mathrm{d}v\\
-		&=\int_0^4\int_0^1\frac{2u^3v-u}{\sqrt{4u^2+1}}\sqrt{4u^2+1}\,\mathrm{d}u\mathrm{d}v\\
-		&=\int_0^4\int_0^1\left(2u^3v-u\right)\,\mathrm{d}u\mathrm{d}v = \int_0^4\left[\frac{1}{2}u^4v-\frac{1}{2}u^2\right]_0^1\,\mathrm{d}v\\
-		&=\int_0^4 \frac{1}{2}\left(v-1\right)\,\mathrm{d}v =\bigg[\frac{1}{4}\left(v-1\right)^2\bigg]_0^4\\
-		&= \frac{1}{4}(9)-\frac{1}{4}(1) = \color{red}{\boxed{\color{white}{2}}}
-		\end{align*}
-		\]
-		
-		</section>
-	</section>
-				
-	<section>
-	<h2 style="color:#00FF00">Lecture 8 Review</h2>
-	<br>
-					
-	<ul>						
-		<li>In this lecture we covered</li>
-		<ul>
-			<li>Calculating the surface area</li>
-			<li>Surface integrals</li>							
-			<li>Flux through a surface</li>
-		</ul><br>
-		<li>After this lecture you should be able to</li>
-		<ul>
-			<li>Parameterise common surfaces in three dimensions to facilitate integration</li>
-			<li>Evaluate surface integrals to calculate the surface area of a given surface</li>							
-			<li>Calculate the flux of a vector field through a surface using a vector surface integral</li>
-		</ul><br>					
-	</ul>			
-					
-	</section>					
-	<!-- ################################################### -->
-	<!-- ################################################### -->
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 8</h2>
+  <ul class="agenda">
+    <li class="current">Calculating the surface area</li>
+    <li>Surface integrals</li>
+    <li>Flux through a surface</li>
+  </ul>
+</section>
+
+<!-- ===================================================== NEW: big picture -->
+<section>
+  <h3>The big picture: from curves to surfaces</h3>
+  <p>Everything today has a one-dimensional twin from Lecture 5. If you can do line integrals, you already know the pattern.</p>
+  <table class="compare">
+    <tr><th></th><th>Curves (Lecture 5)</th><th>Surfaces (today)</th></tr>
+    <tr><td>Parametrisation</td><td>$\mathbf{r}(t)$, one parameter $t\in[a,b]$</td><td>$\mathbf{r}(u,v)$, two parameters $(u,v)\in\mathcal{R}$</td></tr>
+    <tr><td>Tangent vectors</td><td>$\mathbf{r}'(t)$</td><td>$\mathbf{r}_u$ and $\mathbf{r}_v$</td></tr>
+    <tr><td>Element</td><td>$\mathrm{d}s = |\mathbf{r}'(t)|\,\mathrm{d}t$</td><td>$\mathrm{d}\sigma = |\mathbf{r}_u\times\mathbf{r}_v|\,\mathrm{d}u\,\mathrm{d}v$</td></tr>
+    <tr><td>Size</td><td>length $\displaystyle\int_C \mathrm{d}s$</td><td>area $\displaystyle\iint_S \mathrm{d}\sigma$</td></tr>
+    <tr><td>Scalar integral</td><td>$\displaystyle\int_C f\,\mathrm{d}s$</td><td>$\displaystyle\iint_S G\,\mathrm{d}\sigma$</td></tr>
+    <tr><td>Vector integral</td><td>work: $\displaystyle\int_C \mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s$ (along the curve)</td><td>flux: $\displaystyle\iint_S \mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma$ (through the surface)</td></tr>
+  </table>
+  <aside class="notes">
+    Spend a minute here: the whole lecture is "Lecture 5 with one more parameter".
+    The only genuinely new ingredient is the cross product in dσ.
+  </aside>
+</section>
+
+<!-- ===================================================== Definition 8.1 -->
+<section>
+  <span class="notes-ref">Notes §4.3.1</span>
+  <h3>Surface area</h3>
+  <div class="box definition">
+    <span class="box-title">Definition 8.1</span>
+    <p>The <strong>area of the smooth surface $S$</strong> parametrised by</p>
+    \[
+      \mathbf{r}(u,v) = f(u,v)\mathbf{i}+g(u,v)\mathbf{j}+h(u,v)\mathbf{k}, \quad u\in[a, b], v\in[c,d]
+    \]
+    <p>is</p>
+    \[
+      A = \iint_S\,\mathrm{d}\sigma = \int_a^b\int_c^d |\mathbf{r}_u\times\mathbf{r}_v|\,\mathrm{d}u\mathrm{d}v
+    \]
+  </div>
+  <div class="fragment">
+    <p>Here</p>
+    \[
+     \answer{\mathrm{d}\sigma = |\mathbf{r}_u\times\mathbf{r}_v|\,\mathrm{d}u\mathrm{d}v}
+    \]
+    <p>is called the <strong>surface element</strong>. See the online notes for a derivation of this result.</p>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: why |r_u x r_v| -->
+<section class="dense">
+  <span class="notes-ref">Notes §4.3.1</span>
+  <h3>Why $|\mathbf{r}_u\times\mathbf{r}_v|$? The picture behind $\mathrm{d}\sigma$</h3>
+  <figure>
+    <img src="figures/svg/L8-surface-element.svg" style="max-height:300px"
+         alt="Left: the (u,v)-plane with a small rectangle of sides du and dv. Right: its image on the surface r(u,v) is a small curved patch, approximately the parallelogram spanned by r_u du and r_v dv, with normal vector r_u cross r_v. Its area is approximately |r_u x r_v| du dv.">
+  </figure>
+  <ol>
+    <li class="fragment">Chop the parameter region into tiny rectangles of size $\mathrm{d}u\times\mathrm{d}v$.</li>
+    <li class="fragment">$\mathbf{r}$ maps each rectangle to a tiny patch of $S$, which is almost the parallelogram with sides $\mathbf{r}_u\,\mathrm{d}u$ and $\mathbf{r}_v\,\mathrm{d}v$.</li>
+    <li class="fragment">The area of a parallelogram is the length of the cross product of its sides: $|\mathbf{r}_u\,\mathrm{d}u\times\mathbf{r}_v\,\mathrm{d}v| = |\mathbf{r}_u\times\mathbf{r}_v|\,\mathrm{d}u\,\mathrm{d}v$.</li>
+    <li class="fragment">Add up all the patches: that is $\displaystyle\iint_S \mathrm{d}\sigma$. <strong>Bonus:</strong> $\mathbf{r}_u\times\mathbf{r}_v$ is perpendicular to the surface, which we will need for flux.</li>
+  </ol>
+  <aside class="notes">
+    Link back: this is exactly how the Jacobian works for a change of variables in the plane (Lecture 2/4),
+    and how ds = |r'(t)| dt works for curves.
+  </aside>
+</section>
+
+<!-- ===================================================== Example 8.1 (vertical stack) -->
+<section>
+  <section class="denser">
+    <span class="notes-ref">Notes §4.3.1</span>
+    <div class="box example">
+      <span class="box-title">Example 8.1</span>
+      <p>Find the surface area of a sphere of radius $2$</p>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>We use spherical coordinates to parametrise the sphere as follows</p>
+      \[
+        \mathbf{r}(\theta, \phi) = \left(2\cos\theta\sin\phi\right)\mathbf{i}+\left(2\sin\theta\sin\phi\right)\mathbf{j}+\left(2\cos\phi\right)\mathbf{k}
+      \]
+    </div>
+    <div class="fragment">
+      <p>To compute the surface element we need the derivatives wrt $\theta$ and $\phi$:</p>
+      \[
+        \begin{align*}
+        \mathbf{r}_\theta &= \left(-2\sin\theta\sin\phi\right)\mathbf{i}+\left(2\cos\theta\sin\phi\right)\mathbf{j}+\left(0\right)\mathbf{k}\\
+        \mathbf{r}_\phi &=\left(2\cos\theta\cos\phi\right)\mathbf{i}+\left(2\sin\theta\cos\phi\right)\mathbf{j}+\left(-2\sin\phi\right)\mathbf{k}
+        \end{align*}
+      \]
+    </div>
+    <div class="fragment">
+      <p>Thus $\mathrm{d}\sigma = |\mathbf{r}_\theta\times\mathbf{r}_\phi|\,\mathrm{d}\phi\,\mathrm{d}\theta$, where</p>
+      \[
+        \mathbf{r}_\theta\times\mathbf{r}_\phi = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
+        -2\sin\theta\sin\phi&2\cos\theta\sin\phi&0\\
+        2\cos\theta\cos\phi&2\sin\theta\cos\phi&-2\sin\phi\end{vmatrix}
+      \]
+    </div>
+    <aside class="notes">
+      Corrected from the original: the boxed line wrote dσ equal to the determinant itself (a vector);
+      it should be its magnitude.
+    </aside>
+  </section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
+  <section class="denser">
+    <h3>Example 8.1 (ctd)</h3>
+    <p>Computing the cross product:</p>
+    \[
+    \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
+      -2\sin\theta\sin\phi&2\cos\theta\sin\phi&0\\
+      2\cos\theta\cos\phi&2\sin\theta\cos\phi&-2\sin\phi\end{vmatrix} = -4(\cos\theta\sin^2\phi, \sin\theta\sin^2\phi, \sin\phi\cos\phi)
+    \]
+    <div class="fragment">
+      <p>So that</p>
+      \[
+      \begin{align*}
+      |\mathbf{r}_\theta\times\mathbf{r}_\phi|^2 &= 16\left(\cos^2\theta\sin^4\phi+\sin^2\theta\sin^4\phi+\sin^2\phi\cos^2\phi\right)\\
+      &= 16\left(\sin^4\phi+\sin^2\phi\cos^2\phi\right)\\
+      &= 16\sin^2\phi \implies |\mathbf{r}_\theta\times\mathbf{r}_\phi| = 4\sin\phi
+      \end{align*}
+      \]
+      <p>And $\mathrm{d}\sigma = 4\sin\phi\,\mathrm{d}\phi\mathrm{d}\theta$.</p>
+    </div>
+    <div class="fragment">
+      <p>The surface area is given by</p>
+      \[
+       \begin{align*}
+       \iint_S \,\mathrm{d}\sigma &= \int_0^{2\pi}\int_0^\pi 4\sin\phi\,\mathrm{d}\phi\mathrm{d}\theta
+       =\int_0^{2\pi}\bigg[-4\cos\phi\bigg]_0^\pi\,\mathrm{d}\theta = \int_0^{2\pi}8\,\mathrm{d}\theta =
+       \answer{16\pi} \quad\text{(as expected ...)}
+       \end{align*}
+      \]
+    </div>
+  </section>
+
+  <!-- NEW: takeaways -->
+  <section>
+    <h3>Example 8.1: what to take away</h3>
+    <div class="box key">
+      <span class="box-title">Tip: always sanity-check an area</span>
+      <p>The sphere of radius $a$ has area $4\pi a^2$; with $a=2$ that is $16\pi$ ✓. In general, $\sin^2+\cos^2$ simplifications are a sign you are on the right track.</p>
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Tip: which way does $\mathbf{r}_\theta\times\mathbf{r}_\phi$ point?</span>
+      <p>Since $\mathbf{r} = 2(\cos\theta\sin\phi, \sin\theta\sin\phi, \cos\phi)$,</p>
+      \[ \mathbf{r}_\theta\times\mathbf{r}_\phi = -4\sin\phi\,(\cos\theta\sin\phi, \sin\theta\sin\phi, \cos\phi) = -2\sin\phi\,\mathbf{r}, \]
+      <p>which points <strong>inwards</strong>. For area only the length matters. For flux the direction matters: use $\mathbf{r}_\phi\times\mathbf{r}_\theta$ for the outward normal.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>The cylinder $x^2+y^2=4$, $0\le z\le 3$, is parametrised by $\mathbf{r}(\theta,z) = (2\cos\theta,\,2\sin\theta,\,z)$. What is $\mathrm{d}\sigma$?</p>
+    <ol class="choices">
+      <li>$\mathrm{d}\theta\,\mathrm{d}z$</li>
+      <li>$2\,\mathrm{d}\theta\,\mathrm{d}z$</li>
+      <li>$4\,\mathrm{d}\theta\,\mathrm{d}z$</li>
+      <li>$2z\,\mathrm{d}\theta\,\mathrm{d}z$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: B.</strong> $\mathbf{r}_\theta = (-2\sin\theta, 2\cos\theta, 0)$ and $\mathbf{r}_z = (0,0,1)$, so $\mathbf{r}_\theta\times\mathbf{r}_z = (2\cos\theta, 2\sin\theta, 0)$, with length $2$.</p>
+    <p class="muted">Check: area $= \int_0^3\int_0^{2\pi} 2\,\mathrm{d}\theta\,\mathrm{d}z = 12\pi$, which matches $2\pi r h = 2\pi\cdot 2\cdot 3$ ✓.</p>
+  </div>
+  <aside class="notes">
+    Poll A–D. Common wrong answer: C (squaring the radius, as for the sphere).
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: toolkit + recipe -->
+<section class="dense">
+  <span class="notes-ref">Notes §4.3</span>
+  <h3>Your toolkit: three surfaces worth knowing</h3>
+  <table class="compare">
+    <tr><th>Surface</th><th>Parametrisation $\mathbf{r}$</th><th>Parameters</th><th>$\mathrm{d}\sigma$</th></tr>
+    <tr><td>Sphere $x^2+y^2+z^2=a^2$</td><td>$(a\cos\theta\sin\phi,\ a\sin\theta\sin\phi,\ a\cos\phi)$</td><td>$\theta\in[0,2\pi]$, $\phi\in[0,\pi]$</td><td>$a^2\sin\phi\,\mathrm{d}\phi\,\mathrm{d}\theta$</td></tr>
+    <tr><td>Cylinder $x^2+y^2=a^2$</td><td>$(a\cos\theta,\ a\sin\theta,\ z)$</td><td>$\theta\in[0,2\pi]$, $z$ as given</td><td>$a\,\mathrm{d}\theta\,\mathrm{d}z$</td></tr>
+    <tr><td>Graph $z=f(x,y)$</td><td>$(x,\ y,\ f(x,y))$</td><td>$(x,y)$ in the shadow $\mathcal{R}$</td><td>$\sqrt{1+f_x^2+f_y^2}\,\mathrm{d}x\,\mathrm{d}y$</td></tr>
+  </table>
+  <div class="fragment box theorem">
+    <span class="box-title">Recipe for any surface integral</span>
+    <ol>
+      <li><strong>Parametrise</strong> $S$ as $\mathbf{r}(u,v)$ and <strong>sketch</strong> the parameter region $\mathcal{R}$.</li>
+      <li>Compute $\mathbf{r}_u$, $\mathbf{r}_v$ and $\mathbf{r}_u\times\mathbf{r}_v$.</li>
+      <li>Area or $\iint G\,\mathrm{d}\sigma$: use $G(\mathbf{r}(u,v))\,|\mathbf{r}_u\times\mathbf{r}_v|$. Flux: use $\mathbf{F}(\mathbf{r}(u,v))\cdot(\mathbf{r}_u\times\mathbf{r}_v)$ and check its direction.</li>
+      <li>Integrate over $\mathcal{R}$: it is now an ordinary double integral.</li>
+    </ol>
+  </div>
+  <aside class="notes">
+    The cone is deliberately left out of the table: Problem Sheet 6 Q1 and Q3 ask students to parametrise it.
+  </aside>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 8</h2>
+  <ul class="agenda">
+    <li class="done">Calculating the surface area</li>
+    <li class="current">Surface integrals</li>
+    <li>Flux through a surface</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Definition 8.2 -->
+<section>
+  <span class="notes-ref">Notes §4.3.1</span>
+  <h3>Surface integrals</h3>
+  <p>Analogous to line integrals, which integrate a function over a curve, we can define a <strong>surface integral</strong>
+  to integrate a function over a two-dimensional surface.</p>
+  <div class="box definition">
+    <span class="box-title">Definition 8.2</span>
+    <p>If $S$ is a smooth surface defined by the parametrisation</p>
+    \[
+      \mathbf{r}(u,v) = f(u,v)\mathbf{i}+g(u,v)\mathbf{j}+h(u,v)\mathbf{k}, \quad u\in[a, b], v\in[c,d]
+    \]
+    <p>and $G(x,y,z)$ is a continuous function defined on $S$, then the <strong>integral of $G$ over $S$</strong> is</p>
+    \[
+      \iint_SG(x,y,z)\,\mathrm{d}\sigma= \int_a^b\int_c^d G(f(u,v),g(u,v),h(u,v))|\mathbf{r}_u\times\mathbf{r}_v|\,\mathrm{d}u\mathrm{d}v
+    \]
+  </div>
+  <div class="fragment box key">
+    <span class="box-title">How to think about it</span>
+    <p>Think of $S$ as a thin metal shell and $G$ as its density (mass per unit area). Then $\iint_S G\,\mathrm{d}\sigma$ is the <strong>total mass</strong>. With $G=1$ you get the area back.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Example 8.2 (vertical stack) -->
+<section>
+  <section class="denser">
+    <span class="notes-ref">Notes §4.3.1</span>
+    <div class="cols wide-left">
+      <div>
+        <div class="box example">
+          <span class="box-title">Example 8.2</span>
+          <p>Integrate $G(x,y,z)=x^2$ over the cone $z=\sqrt{x^2+y^2}$, $0\leq z\leq 1$.</p>
         </div>
+        <span class="solution-label">Solution</span>
+        <div class="fragment">
+          <p>To start let us compute the surface element of the cone. We can take as a parametrisation</p>
+          \[
+            \mathbf{r}(u,v) = (u, v, \sqrt{u^2+v^2})
+          \]
+          <p>so that</p>
+          \[
+            \mathbf{r}_u\times\mathbf{r}_v = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
+            1&0&u/\sqrt{u^2+v^2}\\0&1&v/\sqrt{u^2+v^2}\end{vmatrix} = -\frac{u}{\sqrt{u^2+v^2}}\mathbf{i}-\frac{v}{\sqrt{u^2+v^2}}\mathbf{j}+\mathbf{k}
+          \]
         </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+        <div class="fragment">
+          <p>Thus</p>
+          \[
+          |\mathbf{r}_u\times\mathbf{r}_v| = \sqrt{\frac{u^2}{u^2+v^2}+\frac{v^2}{u^2+v^2}+1} = \sqrt{2} \implies
+          \answer{\mathrm{d}\sigma = \sqrt{2}\,\mathrm{d}u\mathrm{d}v}
+          \]
+        </div>
+      </div>
+      <figure>
+        <img src="figures/svg/L8-cone.svg" style="max-height:330px"
+             alt="The cone with apex at the origin and rim the circle of radius 1 at height 1. Below it, in the plane z = 0, the shaded unit disc R is the parameter domain: the whole disc, not just its boundary circle.">
+      </figure>
+    </div>
+    <aside class="notes">
+      Corrected from the original: the i-component had a + sign; it is −u/√(u²+v²). The length, and the answer, are unchanged.
+    </aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 8.2 (ctd)</h3>
+    <p>We thus have the following integral to solve</p>
+    \[
+     \iint_S x^2\,\mathrm{d}\sigma = \iint_\mathcal{R} u^2\sqrt{2}\,\mathrm{d}u\mathrm{d}v,
+    \]
+    <p>where $\mathcal{R}$ is the unit disc $u^2+v^2\le 1$ in the $uv$-plane</p>
+    <div class="fragment">
+      <p>We can further simplify the problem by moving to polar coordinates</p>
+      \[
+      \begin{align*}
+        \iint_\mathcal{R} u^2\sqrt{2}\,\mathrm{d}u\mathrm{d}v&= \sqrt{2}\int_0^{2\pi}\int_0^1 r^3\cos^2\theta\,\mathrm{d}r\mathrm{d}\theta
+        =\sqrt{2}\int_0^{2\pi}\left[\frac{r^4}{4}\cos^2\theta\right]_0^1\,\mathrm{d}\theta =
+        \sqrt{2}\int_0^{2\pi}\frac{1}{4}\cos^2\theta\,\mathrm{d}\theta
+      \end{align*}
+      \]
+    </div>
+    <div class="fragment">
+      <p>Using the identity $\displaystyle \cos^2\theta = (1+\cos{2\theta})/2$ gives</p>
+      \[
+      \sqrt{2}\int_0^{2\pi}\frac{1}{4}\cos^2\theta\,\mathrm{d}\theta = \frac{\sqrt{2}}{8}\bigg[\theta+\frac{1}{2}\sin{2\theta}\bigg]_0^{2\pi}
+      = \answer{\frac{\pi\sqrt{2}}{4}}
+      \]
+    </div>
+  </section>
+
+  <!-- NEW: takeaways -->
+  <section class="dense">
+    <h3>Example 8.2: what to take away</h3>
+    <div class="box key">
+      <span class="box-title">Common slip: disc, not circle</span>
+      <p>We integrate over the <strong>whole</strong> parameter region: the unit disc $u^2+v^2\le1$ (the shadow of the cone), not the circle $u^2+v^2=1$. Sketch $\mathcal{R}$ before writing limits.</p>
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Another way: parametrise in polar form from the start</span>
+      <p>Take $\mathbf{r}(r,\theta) = (r\cos\theta,\ r\sin\theta,\ r)$ for $0\le r\le1$, $0\le\theta\le2\pi$. Then $|\mathbf{r}_r\times\mathbf{r}_\theta| = \sqrt{2}\,r$, and</p>
+      \[ \iint_S x^2\,\mathrm{d}\sigma = \int_0^{2\pi}\!\!\int_0^1 r^2\cos^2\theta\,\sqrt{2}\,r\,\mathrm{d}r\,\mathrm{d}\theta, \]
+      <p>the same integral in one step. <strong>Choose the parametrisation that matches the shape</strong> of the surface.</p>
+    </div>
+    <p class="fragment small muted">Note: the cone is not smooth at its tip $(0,0,0)$, where $\mathbf{r}_u\times\mathbf{r}_v$ is undefined. A single point does not change the integral.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 8</h2>
+  <ul class="agenda">
+    <li class="done">Calculating the surface area</li>
+    <li class="done">Surface integrals</li>
+    <li class="current">Flux through a surface</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Orientation -->
+<section>
+  <span class="notes-ref">Notes §4.3.2</span>
+  <h3>Orientation of a surface</h3>
+  <p>We call a smooth surface $S$ <strong>orientable</strong> or <strong>two-sided</strong> if it is possible to define a field $\mathbf{n}$
+  of unit normal vectors on $S$ that varies continuously with position</p>
+  <div class="cols even">
+    <figure>
+      <img src="figures/transparent/Orientability.png"
+           alt="Left: a cylinder with an inside and an outside; an ant on the outside cannot reach the inside without crossing an edge. Right: a Möbius strip with a single side; an ant walking along the centre line returns upside down.">
+      <figcaption>Two-sided (cylinder) and one-sided (Möbius strip)</figcaption>
+    </figure>
+    <figure>
+      <img src="figures/svg/L8-hemisphere-normals.svg" style="max-height:230px"
+           alt="A hemisphere drawn from the side, with unit normal vectors pointing radially outward at several points: a continuous field of normals, so the surface is orientable.">
+      <figcaption>A hemisphere with a continuous field of outward normals</figcaption>
+    </figure>
+  </div>
+  <p class="fragment"><strong>Why it matters:</strong> flux counts flow <em>through</em> a surface in the direction of $\mathbf{n}$. On a one-sided surface there is no consistent "through", so flux is not defined.</p>
+</section>
+
+<!-- ===================================================== Positive orientation -->
+<section>
+  <span class="notes-ref">Notes §4.3.2</span>
+  <h3>Positively oriented curves on a surface</h3>
+  <div class="cols">
+    <div>
+      <p>If a curve $C$ lies on an orientable surface $S$ then we say that the curve $C$ is <strong>positively oriented</strong> if a right handed screw
+      driver would turn in the direction of the normal field when turned in the direction of the path traversal</p>
+      <div class="fragment box key">
+        <span class="box-title">Easier to remember: the right-hand rule</span>
+        <p>Curl the fingers of your right hand along $C$; your thumb points along $\mathbf{n}$. Equivalently, seen from the tip of $\mathbf{n}$, $C$ goes <strong>anticlockwise</strong>, just like Green's theorem.</p>
+      </div>
+      <p class="fragment small muted">You will need this in Lecture 10 for Stokes' theorem.</p>
+    </div>
+    <figure>
+      <img src="figures/svg/L8-positive-orientation.svg"
+           alt="A surface S with upward unit normals n, and a closed curve C on S traversed anticlockwise when viewed from the tip of n. A small icon shows the right-hand rule: fingers curl along C, thumb points along n.">
+    </figure>
+  </div>
+</section>
+
+<!-- ===================================================== Flux definition -->
+<section>
+  <span class="notes-ref">Notes §4.3.3</span>
+  <h3>Flux through a surface</h3>
+  <p>The flux of a vector field is an intuitive measure of how much of that vector field flows through a given surface over a period of time.</p>
+  <div class="fragment">
+    <p><strong>In mathematical terms, flux is calculated as the surface integral of the component of the vector field that is normal (perpendicular)
+    to the surface at every point.</strong></p>
+    <div class="box definition">
+      <span class="box-title">Definition 8.3</span>
+      <p>The <strong>Flux</strong> of a three-dimensional vector field $\mathbf{F}$ across an oriented surface $S$ in the direction of $\mathbf{n}$
+      is given by the formula</p>
+      \[
+        \mathrm{Flux} = \iint_{S}\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma
+      \]
+    </div>
+  </div>
+  <aside class="notes">
+    Physical picture: if F is a fluid velocity, F·n dσ is the volume of fluid crossing the patch per unit time.
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: flux shortcut -->
+<section>
+  <span class="notes-ref">Notes §4.3.3</span>
+  <h3>Computing flux in practice</h3>
+  <div class="box key">
+    <span class="box-title">Picture it</span>
+    <p>If $\mathbf{F}$ is the velocity of a fluid, $\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma$ is the volume crossing a small patch per unit time: positive if the flow goes the same way as $\mathbf{n}$, negative if against it.</p>
+  </div>
+  <div class="fragment box theorem">
+    <span class="box-title">Shortcut: no square roots needed</span>
+    <p>Since $\mathbf{n} = \dfrac{\mathbf{r}_u\times\mathbf{r}_v}{|\mathbf{r}_u\times\mathbf{r}_v|}$ and $\mathrm{d}\sigma = |\mathbf{r}_u\times\mathbf{r}_v|\,\mathrm{d}u\,\mathrm{d}v$, the lengths cancel:</p>
+    \[ \mathbf{n}\,\mathrm{d}\sigma = (\mathbf{r}_u\times\mathbf{r}_v)\,\mathrm{d}u\,\mathrm{d}v
+       \qquad\Longrightarrow\qquad
+       \mathrm{Flux} = \iint_{\mathcal{R}} \mathbf{F}(\mathbf{r}(u,v))\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,\mathrm{d}u\,\mathrm{d}v \]
+    <p>If $\mathbf{r}_u\times\mathbf{r}_v$ points the wrong way, change the sign (or swap $u$ and $v$).</p>
+  </div>
+  <aside class="notes">
+    The shortcut is the single most useful practical tip in this lecture; Example 8.3 shows the square root cancelling.
+  </aside>
+</section>
+
+<!-- ===================================================== Example 8.3 (vertical stack) -->
+<section>
+  <section class="dense">
+    <span class="notes-ref">Notes §4.3.3</span>
+    <div class="cols wide-left">
+      <div>
+        <div class="box example">
+          <span class="box-title">Example 8.3</span>
+          <p>Find the flux of $\mathbf{F}=(yz, x, -z^2)$ through the parabolic cylinder $y=x^2$, $x\in[0, 1]$, $z\in[0, 4]$.</p>
+        </div>
+        <span class="solution-label">Solution</span>
+        <div class="fragment">
+          <p>On the surface we have the parametrisation</p>
+          \[
+           \mathbf{r}(u,v) = (u, u^2, v),\quad u\in[0, 1], v\in[0, 4]
+          \]
+        </div>
+        <div class="fragment">
+          <p>The cross product of the tangent vectors is</p>
+          \[
+          \mathbf{r}_u\times\mathbf{r}_v = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
+          1&2u&0\\0&0&1\end{vmatrix} = (2u, -1, 0)
+          \]
+        </div>
+        <div class="fragment">
+          <p>The unit outward normal is </p>
+          \[
+           \mathbf{n} = \frac{\mathbf{r}_u\times\mathbf{r}_v}{|\mathbf{r}_u\times\mathbf{r}_v|}
+           = \frac{2u\mathbf{i}-\mathbf{j}}{\sqrt{4u^2+1}}
+          \]
+        </div>
+      </div>
+      <figure>
+        <img src="figures/svg/L8-parabolic-cylinder.svg" style="max-height:360px"
+             alt="The surface y = x squared for x from 0 to 1 and z from 0 to 4, drawn in 3D. Normal vectors (2u, -1, 0) point away from the region y > x squared.">
+      </figure>
+    </div>
+    <aside class="notes">
+      "Outward" for an open surface needs saying: here it means away from the region y &gt; x² (the side containing the positive y-axis).
+      Note: Problem Sheet 6 Q6* is this same example.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Example 8.3 (ctd)</h3>
+    <p>On the surface $y=x^2$ the vector field is</p>
+    \[
+      \begin{align*}
+      \mathbf{F} &= (yz, x, -z^2)\\ &= (u^2v, u, -v^2)
+      \end{align*}
+    \]
+    <div class="fragment">
+      <p>Thus</p>
+      \[
+      \begin{align*}
+      \mathbf{F}\cdot\mathbf{n}&= \frac{1}{\sqrt{4u^2+1}}\left((u^2v)(2u)+(u)(-1)+(-v^2)(0)\right)\\
+      &= \frac{2u^3v-u}{\sqrt{4u^2+1}}
+      \end{align*}
+      \]
+    </div>
+    <p class="fragment small muted">Tip: substitute the parametrisation into $\mathbf{F}$ <em>before</em> taking the dot product, so everything is in terms of $u$ and $v$.</p>
+  </section>
+
+  <section class="dense">
+    <h3>Example 8.3 (ctd)</h3>
+    <p>The flux of $\mathbf{F}$ through the surface is</p>
+    \[
+    \begin{align*}
+    \iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma &= \int_0^4\int_0^1\frac{2u^3v-u}{\sqrt{4u^2+1}}|\mathbf{r}_u\times\mathbf{r}_v|\,\mathrm{d}u\mathrm{d}v
+    =\int_0^4\int_0^1\frac{2u^3v-u}{\sqrt{4u^2+1}}\sqrt{4u^2+1}\,\mathrm{d}u\mathrm{d}v\\
+    &=\int_0^4\int_0^1\left(2u^3v-u\right)\,\mathrm{d}u\mathrm{d}v = \int_0^4\left[\frac{1}{2}u^4v-\frac{1}{2}u^2\right]_0^1\,\mathrm{d}v\\
+    &=\int_0^4 \frac{1}{2}\left(v-1\right)\,\mathrm{d}v =\bigg[\frac{1}{4}\left(v-1\right)^2\bigg]_0^4
+    = \frac{1}{4}(9)-\frac{1}{4}(1) = \answer{2}
+    \end{align*}
+    \]
+    <div class="fragment box key">
+      <span class="box-title">Notice: the square root cancelled</span>
+      <p>That always happens. With the shortcut, $\mathbf{F}\cdot(\mathbf{r}_u\times\mathbf{r}_v) = (u^2v, u, -v^2)\cdot(2u,-1,0) = 2u^3v - u$ straight away: no $\mathbf{n}$, no square roots.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 2 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>Let $\mathbf{F} = \mathbf{k}$, a steady upward flow. Compare the upward flux through the unit disc $x^2+y^2\le1$, $z=0$, with the outward flux through the upper unit hemisphere $x^2+y^2+z^2=1$, $z\ge0$.</p>
+    <ol class="choices">
+      <li>The disc's flux is bigger</li>
+      <li>The hemisphere's flux is bigger</li>
+      <li>They are equal</li>
+      <li>It cannot be decided</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: C, both equal $\pi$.</strong> Disc: $\mathbf{n}=\mathbf{k}$, so the flux is its area, $\pi$. Hemisphere: $\mathbf{n} = (x,y,z)$, so $\mathbf{F}\cdot\mathbf{n} = z = \cos\phi$ and the flux is $\int_0^{2\pi}\int_0^{\pi/2}\cos\phi\sin\phi\,\mathrm{d}\phi\,\mathrm{d}\theta = \pi$.</p>
+    <p class="muted">Every stream line that crosses the disc also crosses the dome. Lecture 9 explains why: $\nabla\cdot\mathbf{k} = 0$.</p>
+  </div>
+  <aside class="notes">
+    Ask for intuition first (no calculation), then show the working. Many students choose B ("bigger surface").
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Forgetting the factor $|\mathbf{r}_u\times\mathbf{r}_v|$ in $\mathrm{d}\sigma$.</li>
+        <li>Using $|\mathbf{r}_u|\,|\mathbf{r}_v|$ instead of $|\mathbf{r}_u\times\mathbf{r}_v|$ (only equal when $\mathbf{r}_u\perp\mathbf{r}_v$).</li>
+        <li>Integrating over the boundary curve instead of the whole parameter region.</li>
+        <li>Leaving $G$ or $\mathbf{F}$ in terms of $x,y,z$ instead of substituting $\mathbf{r}(u,v)$.</li>
+        <li>A normal pointing the wrong way: the flux changes sign.</li>
+      </ul>
+    </div>
+    <div class="box theorem">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>An area must be positive; compare with known formulas ($4\pi a^2$, $2\pi r h$).</li>
+        <li>Check the direction of $\mathbf{r}_u\times\mathbf{r}_v$ at one easy point.</li>
+        <li>Symmetry: an odd integrand over a symmetric surface gives $0$.</li>
+        <li>A constant $G$ gives $G\times$area.</li>
+        <li>Flux sign: does the field mostly go with $\mathbf{n}$ or against it?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 8 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Calculating the surface area</li>
+        <li>Surface integrals</li>
+        <li>Flux through a surface</li>
+      </ul>
+    </li>
+    <li>After this lecture you should be able to
+      <ul>
+        <li>Parameterise common surfaces in three dimensions to facilitate integration</li>
+        <li>Evaluate surface integrals to calculate the surface area of a given surface</li>
+        <li>Calculate the flux of a vector field through a surface using a vector surface integral</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 6 · Read: Notes §4.3</p>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-

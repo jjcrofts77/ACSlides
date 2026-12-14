@@ -1,465 +1,637 @@
 <!DOCTYPE html>
-<html>
+<!--
+  PROTOTYPE restyle of AC1L4.html (Lecture 4: Taylor's theorem, tangent planes, change of variables), December 2026.
+  The original AC1L4.html is unchanged.
+
+  As in the Lecture 5, 6 and 8-10 prototypes, this version adds teaching material (marked NEW in the comments),
+  and a history slide for Brook Taylor (the module leader's rule: one per main named theorem).
+
+  Corrections to the original content (please check):
+    1. Taylor formula: the "+" before the f_yy term was missing (also in the notes, p. 26).
+    2. Gradient slide: "the gradient of f at (0,0,0)" is the gradient of F(x,y,z) = f(x,y) - z.
+    3. Ex 4.3: sin x sin y is approximately (not equal to) the quadratic; "upto" -> "up to".
+    4. Ex 4.4 and 4.5: the Jacobian factor is written |det J| throughout (the slides mixed |J|, |det(J)| and
+       determinant bars); Ex 4.5 now shows det J = r, so |det J| = r.
+    5. Typos: "lets" -> "let's", "and and", "To apply the equation over slide" -> "To use the formula".
+    6. Review slide: "In this lecture we covered" now also lists change of variables, which was half the lecture.
+       The "you should be able to" items are unchanged.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 4: Taylor's theorem, tangent planes and change of variables</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <section>
-	<h1>Advanced Calculus</h1>
-    <h2>Lecture 4</h2>
-    <p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-    <p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	<!-- ################################################### -->
-    <!-- ################################################### -->			
-	<section align="left">
-	<h1>Advanced Calculus L4</h1>
-	<br>
-	<ul>						
-		<li style="color:#00FF00">Taylor's theorem</li>
-		<br>
-		<li>Double integrals (revision)</li>								
-		<ul>
-			<li>Change of variables</li>
-			<li>Different coordinate systems</li>
-		</ul>
-	</ul>
-	</section>		
-	
-	<section>
-	<section  align="left">	
-	<h3>Taylor series for functions of two variables</h3>
-	<p>Suppose $f(x,y)$ has continuous partial derivatives of order $k+1$ at $(x_0, y_0)$, then we can write the 
-	following series expansion</p>
-	\[
-	\color{red}{\boxed{\color{white}{
-	\begin{align*}		
-		f(x,y) &= f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)\\
-		&+\frac{1}{2}\left[f_{xx}(x_0,y_0)(x-x_0)^2+2f_{xy}(x_0,y_0)(x-x_0)(y-y_0)f_{yy}(x_0,y_0)(y-y_0)^2\right]\\ &+ \mathrm{remainder}		
-	\end{align*}
-	}}}
-	\]
-	
-	<p>This is just the <b>Taylor series</b> of the function $f$ at the point $(x_0,y_0)$</p>
-	</section>
-	
-	<section  align="left">		
-	<h3>Example 4.1</h3>
-	<p>Find the Taylor series about $(0,0)$ of the function</p>
-	\[
-		f(x,y) = ye^x
-	\]
-	<h3>Solution</h3>
-	<span class="fragment fade-in">
-	<p>To start lets compute some derivatives:</p>
-	\[	
-		\color{red}{\boxed{\color{white}{
-		\frac{\partial^n f(x,y)}{\partial x^n} = ye^x, \,n\in\mathbb{Z}^+ \quad\text{and}\quad \frac{\partial f(x,y)}{\partial y} = e^x, \,n=1	
-		}}}
-	\]
-	<p>but is otherwise zero (<em>i.e.</em> $\displaystyle \frac{\partial^n f(x,y)}{\partial y^n} = 0, ~n>1$)</p>
-	</span>
-	
-	<span class="fragment fade-in">
-	<p>The only non-zero mixed derivatives are of the form </p>
-	\[
-		\color{red}{\boxed{\color{white}{
-		\frac{\partial^n}{\partial y\partial x^{n-1}}f(x,y) = e^x, \,n\in\mathbb{Z}^+
-		}}}
-	\]
-	</span>
-	</section>
-	
-	<section  align="left">		
-	<h3>Example 4.1 (ctd)</h3>
-	<p>The Taylor series takes the form</p>
-	\[
-	\begin{align*}
-	 f(x,y) &= f(0,0) + xf_x(0,0)+yf_y(0,0)+\frac{1}{2!}\big(x^2f_{xx}(0,0)+2xyf_{xy}(0,0)+y^2f_{yy}(0,0)\big)+\cdots\\
-	 &= 0 + x\cdot0+y\cdot 1+\frac{1}{2}\big(x^2\cdot 0+2xy\cdot 1 + y^2\cdot 0\big) + \frac{1}{3!}\big(x^3\cdot 0
-	 +3x^2y\cdot 1+3xy^2\cdot 0+y^3\cdot 0\big)+\cdots\\
-	 &=\color{red}{\boxed{\color{white}{y+xy+\frac{1}{2}x^2y +\frac{1}{6}x^3y+ \mathrm{H.O.T.}
-	 }}}
-	 \end{align*}
-	\]
-	</section>
-	<section  align="left">		
-	<h3>Example 4.2</h3>
-	<p>Find the Taylor series about $(0,0)$ of the function</p>
-	\[
-		f(x,y) = e^x\ln(1+y)
-	\]
-	<h3>Solution</h3>
-	<span class="fragment fade-in">
-	<p>Derivatives wrt $x$ and $y$ (up to second order):</p>
-	\[
-	\color{red}{\boxed{\color{white}{
-	 f_x = e^x\ln(1+y),~ f_{xx} = e^x\ln(1+y)\quad\text{and}\quad f_y=\frac{e^x}{1+y},~f_{yy}=\frac{-e^x}{(1+y)^2}
-	 }}}
-	\]
-	</span>
-	<span class="fragment fade-in">
-	<p>The mixed second order derivative is $f_{xy}=e^x/(1+y)$ so that </p>
-	\[
-	\begin{align*}
-	f(x,y)&= f(0,0)+xf_x(0,0)+yf_y(0,0)+\frac{1}{2!}\Big(x^2f_{xx}(0,0)+2xyf_{xy}(0,0)+y^2f_{yy}(0,0)\Big)+\cdots\\
-	&= 0 +x\cdot 0+y\cdot 1 +\frac{1}{2}\Big(x^2\cdot 0+2xy\cdot 1 +y^2\cdot(-1)\Big)+\cdots\\
-	&=\color{#00FF00}{\boxed{\color{white}{y+\frac{1}{2}\Big(2xy-y^2\Big)+\mathrm{H.O.T.}}}}
-	\end{align*}
-	\]
-	</span>
-	</section>
-	</section>				
-			
-	<section>		
-	<section  align="left">	
-	<p style="color:#00FF00">We can use Taylor's Theorem to approximate a surface at a given point</p>
-	
-	<p>The more terms we keep the higher order the approximation</p>
-	
-	<p>Let's consider the function </p>
-	\[
-	 f(x,y) = x\cos{y} - ye^x
-	\]
-	<p>A linear approximation of this function is given by</p>
-	\[
-	 z = f(x,y)\approx x-y 
-	\]
-	<span class="fragment fade-in">
-	<p>Geometrically we have:</p>
-	
-	<img style="margin:0px;padding:0px;position:absolute;top:450px;left:150px"				
-		height="225"					
-		src="figures/SurfEg.png">
-	</span>	
-		
-	<img class ="fragment fade-in" style="margin:0px;padding:0px;position:absolute;top:450px;left:450px"				
-		height="225"					
-		src="figures/SurfPlusTangentEg.png">	
-	
-	</section>	
-	
-	<section  align="left">	
-	<p>In the plot of $f$ and its linear approximation, the approximation looks like a tangent plane at (0,0,0)</p>
-	
-	<span class="fragment fade-in">
-	<p>The gradient of $f$ at the point $(0, 0, 0)$ is </p>
-	\[
-	\begin{align*}
-	 \nabla F &= \begin{pmatrix}\cos{y}-ye^x&-x\sin{y}-e^x&-1\end{pmatrix}\Big|_{(0,0,0)}\\
-	 &=\begin{pmatrix}1&-1&-1\end{pmatrix}
-	 \end{align*}
-	\]
-	<p>with $F(x,y,z) = f(x,y)-z=0$</p>
-	</span>
-	
-	<span class="fragment fade-in">
-	<p>We can rewrite the linear approximation as $x-y-z=0$. From this, we immediately see that $\nabla F$ 
-	is normal to the plane since</p>
-	\[
-	 x-y-z = 0 \implies \begin{pmatrix}1\\-1\\-1\end{pmatrix}\cdot\begin{pmatrix}x\\y\\z\end{pmatrix} = 0
-	\]
-	<p>which is of the form $\mathbf{n}\cdot\mathbf{r} = a$</p>
-	</span>
-	<p class="fragment fade-in" style="color:#00FF00">We can use $\nabla F$ to determine tangent planes and normal lines</p>
-	</section>
-	
-	<section  align="left">	
-	<h3>Example 4.3 (quadratic approximation)</h3>
-	<p>Find a second order approximation of the function</p> 
-	\[
-		h(x,y) = \sin{x}\sin{y}
-	\] 
-	<p>valid near the origin</p>
-	
-	<h3>Solution</h3>
-	<span class="fragment fade-in">
-	<p>If we retain terms upto and including the quadratic terms our Taylor series is</p>
-	\[
-	 h(x,y) \approx h(0,0) + \left(xh_x(0,0)+yh_y(0,0)\right) + \frac{1}{2}\left(x^2h_{xx}+2xyh_{xy}+y^2h_{yy}\right)
-	\]
-	</span>
-	<span class="fragment fade-in">
-	<p>with</p>
-	\[
-	\color{red}{\boxed{\color{white}{
-	\begin{align*}
-	h(0,0) &= \sin{x}\sin{y}\left|_{(0,0)}\right. = 0   &h_{xx}(0,0) =-\sin{x}\sin{y}\left|_{(0,0)}\right. = 0\\
-	h_x(0,0) &= \cos{x}\sin{y}\left|_{(0,0)}\right. = 0 &h_{xy}(0,0) =~~\cos{x}\cos{y}\left|_{(0,0)}\right. = 1\\
-	h_y(0,0) &= \sin{x}\cos{y}\left|_{(0,0)}\right. = 0 &h_{yy}(0,0) =-\sin{x}\sin{y}\left|_{(0,0)}\right. = 0\\
-	\end{align*}
-	}}}
-	\]
-	</span>
-	</section>
-	
-	<section  align="left">	
-	<p>Putting this altogether gives</p>
-	\[
-	 h(x,y) = \sin{x}\sin{y} = 0 + 0 + \frac{1}{2}\left(x^2\cdot(0) +2xy\cdot(1)+y^2\cdot(0)\right)
-	\]
-	<span class="fragment fade-in">
-	<p>Or</p>
-	\[
-		\color{red}{\boxed{\color{white}{
-		\sin{x}\sin{y}\approx xy
-		}}}
-	\]
-	</span>
-	<span class="fragment fade-in">
-	<p>Geometrically we have:</p>
-	
-	<img style="margin:0px;padding:0px;position:absolute;top:400px;left:100px"				
-		height="275"					
-		src="figures/SinEg4p3.png">
-	</span>	
-		
-	<img class ="fragment fade-in" style="margin:0px;padding:0px;position:absolute;top:400px;left:500px"				
-		height="275"					
-		src="figures/SinEg4p3b.png">		
-	</section>
-	
-	</section>	
-			
-	
-	
-	<section align="left">
-	<h1>Advanced Calculus L4</h1>
-	<br>
-	<ul>						
-		<li>Taylor's theorem</li>
-		<br>
-		<span style="color:#00FF00">
-		<li>Double integrals (revision)</li>								
-		<ul>
-			<li>Change of variables</li>
-			<li>Different coordinate systems</li>
-		</ul>
-	</ul>
-	</span>
-	</section>
-	
-	<section align="left">
-	<h3>Multivariable integration</h3>
-	<p>Recall that if a region $\mathcal{G}$ in the $uv$-plane is mapped one-to-one into a region 
-	$\mathcal{R}$ in the $xy$-plane by equations of the form</p>
-	\[
-	 x = g(u,v)\qquad y = h(u,v)
-	\]
-	<p>Then any function $f(x,y)$ over $\mathcal{R}$ can be thought of as a function $f(g(u,v), h(u,v))$
-	over the region $\mathcal{G}$</p>
-	
-	<span class="fragment fade-in">
-	<p>In this case the integral of $f$ over $\mathcal{R}$ is related to the integral $f(g(u,v), h(u,v))$ 
-	over $\mathcal{G}$ as follows</p>
-	
-	\[
-	\color{red}{\boxed{\color{white}{
-	\iint_\mathcal{R} f(x,y)\,\mathrm{d}x\mathrm{d}y = \iint_\mathcal{G}f(g(u,v), h(u,v))|\mathrm{det}\left(J(u,v)\right)|\,\mathrm{d}u\mathrm{d}v
-	}}}
-	\]
-	<p style="color:#00FF00">Here $J$ is the <em>Jacobian matrix</em> of the transformation</p>
-	</span>
-	
-	</section>
-	
-	<section>
-	<section align="left">
-	<h3>Example 4.4</h3>
-	<p>Evaluate</p>
-	\[
-	 \int_0^4\int_{x=y/2}^{x=(y/2)+1}\frac{2x-y}{2}\,\mathrm{d}x\mathrm{d}y
-	\]
-	<p>by applying the transformation</p>
-	\[
-	 u = \frac{2x-y}{2},\qquad v=\frac{y}{2}
-	\]
-	<h3>Solution</h3>
-	<span class="fragment fade-in">
-	<p>To apply the equation over slide we need to sketch the region of integration</p>
-	<p>Algebra gives:</p>
-	\[
-	 x = u+v,\qquad y = 2v
-	\]
-	<img style="margin:0px;padding:0px;position:absolute;top:500px;left:750px"				
-				height="150"					
-				src="figures/IntegralMapping1.png">
-	</span>		
-		
-	</section>
-	
-	<section align="left">
-	<h3>Example 4.4 (ctd)</h3>
-	<p>The Jacobian determinant of the transformation is</p>
-	\[
-	 \mathrm{det}\left(J(u,v)\right) = \begin{vmatrix}\frac{\partial x}{\partial u}&\frac{\partial x}{\partial v}\\
-	 \frac{\partial y}{\partial u}&\frac{\partial y}{\partial v}\end{vmatrix} = 
-	 \begin{vmatrix}\frac{\partial}{\partial u}\left(u+v\right)&\frac{\partial}{\partial v}\left(u+v\right)\\
-	 \frac{\partial}{\partial u}\left(2v\right)&\frac{\partial}{\partial v}\left(2v\right)\end{vmatrix} = 
-	 \begin{vmatrix}1&1\\0&2\end{vmatrix} = 2
-	\]
-	<span class="fragment fade-in">
-	<p>so that</p>
-	\[
-	\begin{align*}
-	\int_0^4\int_{x=y/2}^{x=(y/2)+1}\frac{2x-y}{2}\,\mathrm{d}x\mathrm{d}y &=
-	\int_0^2\int_0^1 u|J(u,v)|\,\mathrm{d}u\mathrm{d}v\\
-	&=\int_0^2\int_0^1 2u\,\mathrm{d}u\mathrm{d}v\\
-	&=\color{red}{\boxed{\color{white}{\int_0^2\Big[u^2\Big]_0^1\,\mathrm{d}v = \int_0^2\,\mathrm{d}v = 2}}}
-	\end{align*}
-	\]
-	</span>
-	</section>
-	</section>
-	
-	<section>
-	<section align="left">
-	<h3>Example 4.5</h3>
-	<p>Evaluate</p>
-	\[
-		\iint_\mathcal{R}e^{x^2+y^2}\,\mathrm{d}x\mathrm{d}y
-	\]
-	<p>where $\mathcal{R}$ is the semicircular region bounded by the $x$-axis and and the curve</p>
-	\[
-		y=\sqrt{1-x^2}
-	\]
-	<h3>Solution</h3>
-	<p class="fragment fade-in">In Cartesian coordinates the integral is nonelementary and there is no direct way to integrate 
-	$\displaystyle e^{x^2+y^2}$ with respect to either $x$ or $y$</p>
-	
-	<span class="fragment fade-in">
-	<p style="color:#00FF00">Here, polar coordinates save the day</p>
-	<p>Recall</p>
-	\[
-	\color{red}{\boxed{\color{white}{
-	 x = r\cos{\theta},\quad y=r\sin{\theta}\quad\text{and}\quad \mathrm{d}x\mathrm{d}y = r\mathrm{d}r\mathrm{d}\theta
-	 }}}
-	\]
-	</span>
-	</section>
-	
-	<section align="left">
-	<h3>Example 4.5 (ctd)</h3>
-	<p>The term $r\mathrm{d}r\mathrm{d}\theta$ comes from the Jacobian determinant</p>
-	\[
-	 |\mathrm{det}\left(J\right)| = \begin{vmatrix}\frac{\partial}{\partial r}\left(r\cos\theta\right)&\frac{\partial}{\partial \theta}\left(r\cos\theta\right)\\
-	 \frac{\partial}{\partial r}\left(r\sin\theta\right)&\frac{\partial}{\partial \theta}\left(r\sin\theta\right)\end{vmatrix} = 
-	 \begin{vmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{vmatrix} = r(\cos^2\theta+\sin^2\theta) = r
-	\]
-	<p>and the fact that $\mathrm{d}x\mathrm{d}y = |J|\mathrm{d}r\mathrm{d}\theta$</p>
-	
-	<span class="fragment fade-in">
-	<p>Thus</p>
-	\begin{align*}
-	\iint_\mathcal{R}e^{x^2+y^2}\,\mathrm{d}x\mathrm{d}y &=\int_0^\pi\int_0^1 e^{r^2}r\,\mathrm{d}r\mathrm{d}\theta\\
-	&=\int_0^\pi\Big[\frac{1}{2}e^{r^2}\Big]_0^1\mathrm{d}\theta = \int_0^\pi\frac{1}{2}\Big(e-1\Big)\,\mathrm{d}\theta 
-	= \color{red}{\boxed{\color{white}{\frac{\pi}{2}\Big(e-1\Big)}}}
-	\end{align*}
-	</span>
-	</section>
-	
-	<section align="left">
-	<h3>Example 4.5 (ctd)</h3>
-	<p>The geometry of the problem is as follows</p>
-	
-	<img align="center" style="margin:0px;padding:0px;height="400"	
-				src="figures/IntegralMapping2.png">
-	</span>		
-	</section>
-	
-	
-	</section>
-				
-	<section>
-	<h2 style="color:#00FF00">Lecture 4 Review</h2>
-	<br>
-					
-	<ul>						
-		<li>In this lecture we covered</li>
-		<ul>
-			<li>Taylor's theorem</li>
-			<li>Linear approximation of a surface</li>							
-		</ul><br>
-		<li>After this lecture you should</li>
-		<ul>
-			<li>Be able to calculate the equation of a tangent to a surface at a given point</li>
-			<li>Be able to explain the geometric significance of the gradient vector</li>							
-			<li>Be able to relate the tangent plane to the first-order Taylor series expansion</li>
-		</ul><br>					
-	</ul>			
-					
-	</section>					
-	<!-- ################################################### -->
-	<!-- ################################################### -->
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 4: Taylor's theorem, tangent planes and change of variables</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (one variable to two, Brook Taylor, series shortcut, tangent-plane recipe, gradient picture,
+    why |det J|, takeaways, quick checks, common mistakes) can be skipped if time is short.
+  </aside>
+</section>
+
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 4</h2>
+  <ul class="agenda">
+    <li class="current">Taylor's theorem</li>
+    <li>Double integrals (revision): change of variables and different coordinate systems</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Taylor (vertical stack) -->
+<section>
+
+  <!-- NEW: one variable to two -->
+  <section class="denser">
+    <h3>From one variable to two</h3>
+    <p>You already know Taylor's series in one variable: near $x=a$, with $h=x-a$,</p>
+    \[
+      f(a+h) = f(a) + h\,f'(a) + \frac{h^2}{2!}f''(a) + \frac{h^3}{3!}f'''(a) + \cdots
+    \]
+    <div class="fragment">
+      <p>In two variables, with $h = x-x_0$ and $k = y-y_0$, each order collects <strong>all</strong> the derivatives of that order:</p>
+      \[
+      \begin{align*}
+        f(x,y) = f &+ \big(h f_x + k f_y\big)
+          + \frac{1}{2!}\big(h^2 f_{xx} + 2hk\, f_{xy} + k^2 f_{yy}\big)\\
+          &+ \frac{1}{3!}\big(h^3 f_{xxx} + 3h^2k\, f_{xxy} + 3hk^2 f_{xyy} + k^3 f_{yyy}\big) + \cdots
+      \end{align*}
+      \]
+      <p class="small muted">All derivatives are evaluated at $(x_0,y_0)$.</p>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <div class="box key fragment">
+      <span class="box-title">Memory aid</span>
+      <p>The numbers $1,1$ then $1,2,1$ then $1,3,3,1$ are Pascal's triangle: the $n$th-order terms are the expansion of
+      $(h\,\partial_x + k\,\partial_y)^n f$, divided by $n!$. The $2$ in $2hk\,f_{xy}$ is there because $f_{xy}=f_{yx}$ appears twice.</p>
+    </div>
+  </section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
+  <!-- NEW: history slide -->
+  <section class="denser">
+    <h3>Who was Brook Taylor? (1685–1731)</h3>
+    <div class="cols wide-left">
+      <div>
+        <ul class="timeline">
+          <li><b>1685</b> Born on 18 August in Edmonton, Middlesex. He is educated at home.</li>
+          <li><b>1703</b> Enters St John's College, Cambridge. He graduates LL.B. in 1709.</li>
+          <li><b>1712</b> Elected a Fellow of the Royal Society, and appointed to the committee judging whether Newton or Leibniz invented the calculus. In July he first describes his theorem, in a letter to Machin.</li>
+          <li><b>1714–18</b> Secretary of the Royal Society.</li>
+          <li><b>1715</b> Publishes <em>Methodus incrementorum directa et inversa</em>. It contains what we now call the <strong>Taylor series</strong>, starts the calculus of finite differences, and discusses vibrating strings. The same year he publishes <em>Linear Perspective</em>.</li>
+          <li><b>1731</b> Dies on 29 December at Somerset House, London.</li>
+        </ul>
+        <p class="small muted">Whose series? James Gregory, Newton, Leibniz, Johann Bernoulli and de Moivre had all found versions of it.
+        Its importance was only recognised in 1772, when Lagrange called it the basic principle of the differential calculus.
+        The name "Taylor's series" first appears with Lhuilier in 1786. Taylor worked in one variable: this lecture uses the two-variable form.</p>
+      </div>
+      <div>
+        <figure>
+          <img src="figures/TaylorBrookGoupy.jpg" style="max-height:270px"
+               alt="Portrait of Brook Taylor in a long powdered wig and dark coat.">
+          <figcaption>Brook Taylor by Louis Goupy, 1720. National Portrait Gallery, London (public domain)</figcaption>
+        </figure>
+        <div class="box key links">
+          <span class="box-title">Find out more</span>
+          <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Taylor/" target="_blank" rel="noopener">MacTutor biography of Brook Taylor</a></p>
+          <p><a href="https://en.wikipedia.org/wiki/Taylor_series#History" target="_blank" rel="noopener">Wikipedia: history of the Taylor series</a></p>
         </div>
+      </div>
+    </div>
+    <aside class="notes">
+      Optional slide (about 2 minutes). Facts checked against MacTutor in December 2026.
+      A nice aside: Taylor was also an accomplished musician and painter, which fits his book on perspective.
+    </aside>
+  </section>
+
+  <section class="dense">
+    <span class="notes-ref">Notes §3.2</span>
+    <h3>Taylor series for functions of two variables</h3>
+    <p>Suppose $f(x,y)$ has continuous partial derivatives of order $k+1$ at $(x_0, y_0)$. Then we can write the
+    following series expansion</p>
+    <div class="box theorem">
+      <span class="box-title">Taylor's theorem (two variables, to second order)</span>
+      \[
+      \begin{align*}
+        f(x,y) &= f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)\\
+        &\quad+\frac{1}{2}\Big[f_{xx}(x_0,y_0)(x-x_0)^2+2f_{xy}(x_0,y_0)(x-x_0)(y-y_0)+f_{yy}(x_0,y_0)(y-y_0)^2\Big]\\
+        &\quad+ \mathrm{remainder}
+      \end{align*}
+      \]
+    </div>
+    <p>This is just the <strong>Taylor series</strong> of the function $f$ at the point $(x_0,y_0)$</p>
+    <aside class="notes">Correction: the original slide (and notes p. 26) is missing the "+" before the f_yy term.</aside>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 4.1</span>
+      <p>Find the Taylor series about $(0,0)$ of the function $f(x,y) = ye^x$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>To start, let's compute some derivatives. Differentiating in $x$ any number of times leaves $ye^x$; differentiating once in $y$ gives $e^x$:</p>
+      \[
+        \frac{\partial^n f}{\partial x^n} = ye^x \quad (n\geq 1), \qquad \frac{\partial f}{\partial y} = e^x
+      \]
+      <p>and any second derivative in $y$ is zero (<em>i.e.</em> $\partial^n f/\partial y^n = 0$ for $n>1$)</p>
+    </div>
+    <div class="fragment">
+      <p>The only non-zero mixed derivatives are of the form</p>
+      \[
+        \frac{\partial^n f}{\partial y\,\partial x^{n-1}} = e^x, \qquad n\geq 1
+      \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 4.1 (ctd)</h3>
+    <p>The Taylor series takes the form</p>
+    \[
+    \begin{align*}
+     f(x,y) &= f(0,0) + xf_x(0,0)+yf_y(0,0)+\frac{1}{2!}\big(x^2f_{xx}(0,0)+2xyf_{xy}(0,0)+y^2f_{yy}(0,0)\big)+\cdots\\
+     &= 0 + x\cdot0+y\cdot 1+\frac{1}{2}\big(x^2\cdot 0+2xy\cdot 1 + y^2\cdot 0\big)\\
+     &\quad + \frac{1}{3!}\big(x^3\cdot 0 +3x^2y\cdot 1+3xy^2\cdot 0+y^3\cdot 0\big)+\cdots\\
+     &=\answer{y+xy+\frac{1}{2}x^2y +\frac{1}{6}x^3y+ \text{H.O.T.}}
+    \end{align*}
+    \]
+    <p class="fragment small muted">The $3$ in $3x^2y$ is the Pascal's-triangle coefficient from the first slide.</p>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 4.2</span>
+      <p>Find the Taylor series about $(0,0)$ of the function $f(x,y) = e^x\ln(1+y)$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>Derivatives with respect to $x$ and $y$ (up to second order):</p>
+      \[
+       f_x = e^x\ln(1+y),\quad f_{xx} = e^x\ln(1+y)\qquad\text{and}\qquad f_y=\frac{e^x}{1+y},\quad f_{yy}=\frac{-e^x}{(1+y)^2}
+      \]
+    </div>
+    <div class="fragment">
+      <p>The mixed second-order derivative is $f_{xy}=e^x/(1+y)$, so that</p>
+      \[
+      \begin{align*}
+      f(x,y)&= f(0,0)+xf_x(0,0)+yf_y(0,0)+\frac{1}{2!}\Big(x^2f_{xx}(0,0)+2xyf_{xy}(0,0)+y^2f_{yy}(0,0)\Big)+\cdots\\
+      &= 0 +x\cdot 0+y\cdot 1 +\frac{1}{2}\Big(x^2\cdot 0+2xy\cdot 1 +y^2\cdot(-1)\Big)+\cdots\\
+      &=\answer{y+\frac{1}{2}\Big(2xy-y^2\Big)+\text{H.O.T.}}
+      \end{align*}
+      \]
+    </div>
+  </section>
+
+  <!-- NEW: shortcut / check -->
+  <section>
+    <h3>A shortcut, and a check: multiply series you already know</h3>
+    <p>When $f$ is a product $g(x)\,h(y)$, multiply the one-variable series and keep terms up to the order you need.</p>
+    <table class="compare fragment">
+      <thead><tr><th>Function</th><th>Multiply</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Ex 4.1: $ye^x$</td><td>$y\big(1+x+\tfrac12x^2+\tfrac16x^3+\cdots\big)$</td><td>$y+xy+\tfrac12x^2y+\tfrac16x^3y+\cdots$ ✓</td></tr>
+        <tr><td>Ex 4.2: $e^x\ln(1+y)$</td><td>$\big(1+x+\cdots\big)\big(y-\tfrac12y^2+\cdots\big)$</td><td>$y+xy-\tfrac12y^2+\cdots$ ✓</td></tr>
+        <tr><td>Ex 4.3: $\sin x\sin y$</td><td>$\big(x-\tfrac16x^3+\cdots\big)\big(y-\tfrac16y^3+\cdots\big)$</td><td>$xy+\cdots$ (next slides)</td></tr>
+      </tbody>
+    </table>
+    <div class="box key fragment">
+      <span class="box-title">Tip</span>
+      <p>In an exam, use the derivative method you are asked for, then use the shortcut to check your answer in a few seconds.
+      It works for products and for compositions such as $e^{x+2y}$ (put $u=x+2y$ into $e^u$).</p>
+    </div>
+  </section>
+
+  <!-- NEW: quick check 1 -->
+  <section>
+    <div class="box check">
+      <span class="box-title">Quick check (1 minute)</span>
+      <p>In the second-order Taylor series of $f(x,y)=e^{x+2y}$ about $(0,0)$, what is the coefficient of $xy$?</p>
+      <ol class="choices">
+        <li>$2$</li>
+        <li>$1$</li>
+        <li>$4$</li>
+        <li>$0$</li>
+      </ol>
+    </div>
+    <div class="fragment">
+      <p><strong class="accent">Answer: A.</strong> $f_{xy}(0,0)=2$, so the term is $\tfrac12\cdot 2f_{xy}\,xy = 2xy$.
+      Check with the shortcut: $\tfrac12(x+2y)^2 = \tfrac12x^2+2xy+2y^2$ ✓.</p>
+      <p class="muted">B forgets the $2$ in $2xy\,f_{xy}$. C forgets the $\tfrac12$. D treats $x$ and $y$ as if they did not mix.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Tangent planes (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §3.1</span>
+    <p class="accent">We can use Taylor's theorem to approximate a surface at a given point</p>
+    <p>The more terms we keep, the higher the order of the approximation. Let's consider the function</p>
+    \[
+     f(x,y) = x\cos{y} - ye^x
+    \]
+    <p>A linear (first-order) approximation of this function near the origin is $z = f(x,y)\approx x-y$</p>
+    <figure class="fragment">
+      <img src="figures/svg/L4-tangent-plane.svg" style="max-height:330px"
+           alt="Left: the surface z = x cos y minus y e to the x near the origin. Right: the same surface with the plane z = x minus y, which touches it at the origin.">
+    </figure>
+  </section>
+
+  <section>
+    <p>In the plot of $f$ and its linear approximation, the approximation looks like a <strong>tangent plane</strong> at $(0,0,0)$</p>
+    <div class="fragment">
+      <p>Write the surface as $F(x,y,z) = f(x,y)-z=0$. The gradient of $F$ at the point $(0, 0, 0)$ is</p>
+      \[
+       \nabla F = \big(\cos{y}-ye^x,\ -x\sin{y}-e^x,\ -1\big)\Big|_{(0,0,0)} = (1,\ -1,\ -1)
+      \]
+    </div>
+    <div class="fragment">
+      <p>We can rewrite the linear approximation as $x-y-z=0$. From this, we immediately see that $\nabla F$
+      is normal to the plane, since</p>
+      \[
+       x-y-z = 0 \iff (1,-1,-1)\cdot(x,y,z) = 0,
+      \]
+      <p>which is of the form $\mathbf{n}\cdot\mathbf{r} = a$</p>
+    </div>
+    <p class="fragment accent">We can use $\nabla F$ to determine tangent planes and normal lines</p>
+  </section>
+
+  <!-- NEW: recipe + worked example -->
+  <section class="dense">
+    <h3>Tangent plane and normal line: the recipe</h3>
+    <div class="cols even">
+      <div class="box key">
+        <span class="box-title">For a surface $z=f(x,y)$ at $(a,b,f(a,b))$</span>
+        <p><strong>Tangent plane</strong> (first-order Taylor):</p>
+        \[ z = f(a,b) + f_x(a,b)(x-a) + f_y(a,b)(y-b) \]
+        <p><strong>Normal vector</strong> $\mathbf n = (f_x,\ f_y,\ -1)$, from $\nabla F$ with $F=f(x,y)-z$.</p>
+        <p><strong>Normal line</strong> $\ \mathbf r(t) = (a,\ b,\ f(a,b)) + t\,\mathbf n$</p>
+      </div>
+      <div class="fragment">
+        <div class="box example">
+          <span class="box-title">Example</span>
+          <p>The tangent plane and normal line to $z=x^2+y^2$ at $(1,2,5)$.</p>
         </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+        <p>$f_x = 2x = 2$ and $f_y = 2y = 4$ at $(1,2)$, so</p>
+        \[ z = 5 + 2(x-1) + 4(y-2) \iff \answer{z = 2x+4y-5} \]
+        <p>Normal $\mathbf n=(2,4,-1)$; normal line $(1,2,5)+t(2,4,-1)$.</p>
+        <p class="small muted">Check: the plane passes through the point, since $2+8-5=5$ ✓.</p>
+      </div>
+    </div>
+    <aside class="notes">No problem sheet asks for a tangent plane (see the module review), so this example and the next quick check are the only practice.</aside>
+  </section>
+
+  <!-- NEW: what the gradient tells you -->
+  <section>
+    <h3>What the gradient tells you</h3>
+    <div class="cols wide-left">
+      <div>
+        <ul>
+          <li class="fragment">$\nabla f$ points in the direction in which $f$ <strong>increases fastest</strong> ("uphill").</li>
+          <li class="fragment">$|\nabla f|$ is that fastest rate of increase.</li>
+          <li class="fragment">$\nabla f$ is <strong>perpendicular to the level curves</strong> $f=c$: along a level curve $f$ does not change, so the uphill direction is at right angles to it.</li>
+          <li class="fragment">In 3D the same idea says $\nabla F$ is perpendicular to the level surface $F(x,y,z)=0$. That is why $\nabla F$ is the normal to the tangent plane.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="figures/svg/L4-gradient.svg" style="max-height:330px"
+             alt="Elliptical level curves of f = x squared plus 2 y squared, with gradient arrows at several points, each perpendicular to its level curve and pointing outwards.">
+        <figcaption>Each arrow crosses its level curve at right angles</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- NEW: quick check 2 -->
+  <section>
+    <div class="box check">
+      <span class="box-title">Quick check (2 minutes)</span>
+      <p>What is the tangent plane to $z=xy$ at the point $(2,3,6)$?</p>
+      <ol class="choices">
+        <li>$z = 3x+2y-6$</li>
+        <li>$z = 2x+3y-6$</li>
+        <li>$z = 6+3x+2y$</li>
+        <li>$z = 3x+2y$</li>
+      </ol>
+    </div>
+    <div class="fragment">
+      <p><strong class="accent">Answer: A.</strong> $f_x = y = 3$ and $f_y = x = 2$, so $z = 6 + 3(x-2) + 2(y-3) = 3x+2y-6$.
+      Check: $6+6-6 = 6$ ✓.</p>
+      <p class="muted">B swaps $f_x$ and $f_y$. C forgets to write $(x-2)$ and $(y-3)$. D does not pass through $(2,3,6)$.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 4.3 (quadratic approximation)</span>
+      <p>Find a second-order approximation of the function $h(x,y) = \sin{x}\sin{y}$, valid near the origin</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>If we keep terms up to and including the quadratic terms, our Taylor series is</p>
+      \[
+       h(x,y) \approx h(0,0) + \big(xh_x(0,0)+yh_y(0,0)\big) + \frac{1}{2}\big(x^2h_{xx}(0,0)+2xyh_{xy}(0,0)+y^2h_{yy}(0,0)\big)
+      \]
+    </div>
+    <div class="fragment">
+      <p>with</p>
+      \[
+      \begin{align*}
+      h(0,0) &= \sin{x}\sin{y}\big|_{(0,0)} = 0   &h_{xx}(0,0) &=-\sin{x}\sin{y}\big|_{(0,0)} = 0\\
+      h_x(0,0) &= \cos{x}\sin{y}\big|_{(0,0)} = 0 &h_{xy}(0,0) &=\phantom{-}\cos{x}\cos{y}\big|_{(0,0)} = 1\\
+      h_y(0,0) &= \sin{x}\cos{y}\big|_{(0,0)} = 0 &h_{yy}(0,0) &=-\sin{x}\sin{y}\big|_{(0,0)} = 0
+      \end{align*}
+      \]
+    </div>
+  </section>
+
+  <section>
+    <p>Putting this all together gives</p>
+    \[
+     h(x,y) = \sin{x}\sin{y} \approx 0 + 0 + \frac{1}{2}\big(x^2\cdot 0 +2xy\cdot 1+y^2\cdot 0\big),
+     \quad\text{or}\quad \answer{\sin{x}\sin{y}\approx xy}
+    \]
+    <figure class="fragment">
+      <img src="figures/svg/L4-sinsin.svg" style="max-height:330px"
+           alt="Left: the surface z = sin x sin y near the origin, an egg-box shape. Right: the same surface with the saddle z = xy, which matches it near the origin.">
+    </figure>
+    <p class="fragment small"><span class="accent">Takeaway:</span> all first derivatives are $0$, so the tangent plane at the origin is just $z=0$.
+    The quadratic terms are what show the <strong>saddle</strong> shape.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 4</h2>
+  <ul class="agenda">
+    <li class="done">Taylor's theorem</li>
+    <li class="current">Double integrals (revision): change of variables and different coordinate systems</li>
+  </ul>
+</section>
+
+<section>
+  <span class="notes-ref">Notes §4.1</span>
+  <h3>Multivariable integration</h3>
+  <p>Recall that if a region $\mathcal{G}$ in the $uv$-plane is mapped one-to-one onto a region
+  $\mathcal{R}$ in the $xy$-plane by equations of the form</p>
+  \[
+   x = g(u,v),\qquad y = h(u,v)
+  \]
+  <p>then any function $f(x,y)$ over $\mathcal{R}$ can be thought of as a function $f(g(u,v), h(u,v))$
+  over the region $\mathcal{G}$</p>
+  <div class="fragment">
+    <p>In this case the integral of $f$ over $\mathcal{R}$ is related to the integral of $f(g(u,v), h(u,v))$
+    over $\mathcal{G}$ as follows</p>
+    <div class="box theorem">
+      <span class="box-title">Change of variables</span>
+      \[
+      \iint_\mathcal{R} f(x,y)\,\mathrm{d}x\,\mathrm{d}y = \iint_\mathcal{G}f(g(u,v), h(u,v))\,|\det J(u,v)|\,\mathrm{d}u\,\mathrm{d}v
+      \]
+    </div>
+    <p class="accent">Here $J$ is the <em>Jacobian matrix</em> of the transformation</p>
+  </div>
+</section>
+
+<!-- NEW: why |det J| -->
+<section class="dense">
+  <h3>Why $|\det J|$? It is an area scale factor</h3>
+  <figure>
+    <img src="figures/svg/L4-polar-area.svg" style="max-height:290px"
+         alt="A small polar patch between radii r and r + dr and angles theta and theta + d theta. Its sides are dr and r d theta, so its area is about r dr d theta.">
+  </figure>
+  <div class="box key fragment">
+    <span class="box-title">Recipe for a change of variables</span>
+    <ol>
+      <li><strong>Sketch</strong> the region $\mathcal R$ in the $xy$-plane.</li>
+      <li>Write $x$ and $y$ in terms of $u$ and $v$. Compute $\det J$ and take its <strong>absolute value</strong>.</li>
+      <li>Map each edge of $\mathcal R$ to find the <strong>new limits</strong> (the region $\mathcal G$).</li>
+      <li>Substitute into $f$, multiply by $|\det J|$ and integrate.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================== Ex 4.4 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 4.4</span>
+      <p>Evaluate
+      $\displaystyle \int_0^4\int_{x=y/2}^{x=(y/2)+1}\frac{2x-y}{2}\,\mathrm{d}x\,\mathrm{d}y$
+      by applying the transformation
+      $\displaystyle u = \frac{2x-y}{2},\quad v=\frac{y}{2}$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>To use the change-of-variables formula we need to sketch the region of integration. Algebra gives</p>
+      \[
+       x = u+v,\qquad y = 2v
+      \]
+      <figure>
+        <img src="figures/svg/L4-map44.svg" style="max-height:250px"
+             alt="Left: the rectangle 0 to 1 in u and 0 to 2 in v. Right: its image, the parallelogram bounded by y = 0, y = 4, y = 2x and y = 2x minus 2.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 4.4 (ctd)</h3>
+    <p>The Jacobian determinant of the transformation is</p>
+    \[
+     \det J(u,v) = \begin{vmatrix}\dfrac{\partial x}{\partial u}&\dfrac{\partial x}{\partial v}\\[2mm]
+     \dfrac{\partial y}{\partial u}&\dfrac{\partial y}{\partial v}\end{vmatrix} =
+     \begin{vmatrix}1&1\\0&2\end{vmatrix} = 2
+    \]
+    <div class="fragment">
+      <p>so that</p>
+      \[
+      \begin{align*}
+      \int_0^4\int_{x=y/2}^{x=(y/2)+1}\frac{2x-y}{2}\,\mathrm{d}x\,\mathrm{d}y &=
+      \int_0^2\int_0^1 u\,|\det J|\,\mathrm{d}u\,\mathrm{d}v
+      =\int_0^2\int_0^1 2u\,\mathrm{d}u\,\mathrm{d}v\\
+      &=\int_0^2\Big[u^2\Big]_0^1\,\mathrm{d}v = \int_0^2\mathrm{d}v = \answer{2}
+      \end{align*}
+      \]
+    </div>
+  </section>
+
+  <!-- NEW: takeaways -->
+  <section>
+    <h3>Example 4.4: two useful checks</h3>
+    <div>
+      <div class="box key fragment">
+        <span class="box-title">Shortcut: you often have $u,v$ in terms of $x,y$</span>
+        <p>Then compute the "upside-down" Jacobian and take its reciprocal:</p>
+        \[
+          \frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix}1&-\tfrac12\\0&\tfrac12\end{vmatrix} = \frac12
+          \quad\Rightarrow\quad \det J = \frac{1}{1/2} = 2 \ ✓
+        \]
+        <p class="small">This saves solving for $x$ and $y$, but you still need the region in $u$ and $v$.</p>
+      </div>
+      <div class="box check fragment">
+        <span class="box-title">Sanity check: areas</span>
+        <p>$|\det J|$ is the area scale factor, so area$(\mathcal R) = 2\times$ area$(\mathcal G) = 2\times 2 = 4$.
+        The parallelogram has base $1$ and height $4$: area $4$ ✓.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 4.5 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 4.5</span>
+      <p>Evaluate $\displaystyle\iint_\mathcal{R}e^{x^2+y^2}\,\mathrm{d}x\,\mathrm{d}y$,
+      where $\mathcal{R}$ is the semicircular region bounded by the $x$-axis and the curve $y=\sqrt{1-x^2}$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <p class="fragment">In Cartesian coordinates the integral is non-elementary: there is no direct way to integrate
+    $e^{x^2+y^2}$ with respect to either $x$ or $y$</p>
+    <div class="fragment">
+      <p class="accent">Here, polar coordinates save the day. Recall</p>
+      \[
+       x = r\cos{\theta},\quad y=r\sin{\theta}\quad\text{and}\quad \mathrm{d}x\,\mathrm{d}y = r\,\mathrm{d}r\,\mathrm{d}\theta
+      \]
+      <figure>
+        <img src="figures/svg/L4-polar.svg" style="max-height:175px"
+             alt="Left: the rectangle 0 to 1 in r and 0 to pi in theta. Right: its image, the upper half of the unit disc.">
+      </figure>
+    </div>
+    <aside class="notes">Ex 4.5 is the same as Sheet 4 Q5.</aside>
+  </section>
+
+  <section>
+    <h3>Example 4.5 (ctd)</h3>
+    <p>The term $r\,\mathrm{d}r\,\mathrm{d}\theta$ comes from the Jacobian determinant</p>
+    \[
+     \det J = \begin{vmatrix}\dfrac{\partial}{\partial r}(r\cos\theta)&\dfrac{\partial}{\partial \theta}(r\cos\theta)\\[2mm]
+     \dfrac{\partial}{\partial r}(r\sin\theta)&\dfrac{\partial}{\partial \theta}(r\sin\theta)\end{vmatrix} =
+     \begin{vmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{vmatrix} = r(\cos^2\theta+\sin^2\theta) = r
+    \]
+    <p>so $|\det J| = r$ (as $r\geq 0$) and $\mathrm{d}x\,\mathrm{d}y = |\det J|\,\mathrm{d}r\,\mathrm{d}\theta = r\,\mathrm{d}r\,\mathrm{d}\theta$</p>
+    <div class="fragment">
+      <p>Thus</p>
+      \[
+      \begin{align*}
+      \iint_\mathcal{R}e^{x^2+y^2}\,\mathrm{d}x\,\mathrm{d}y &=\int_0^\pi\int_0^1 e^{r^2}r\,\mathrm{d}r\,\mathrm{d}\theta
+      =\int_0^\pi\Big[\frac{1}{2}e^{r^2}\Big]_0^1\mathrm{d}\theta = \int_0^\pi\frac{1}{2}(e-1)\,\mathrm{d}\theta
+      = \answer{\frac{\pi}{2}(e-1)}
+      \end{align*}
+      \]
+    </div>
+    <p class="fragment small"><span class="accent">Sanity check:</span> on $\mathcal R$, $1\leq e^{x^2+y^2}\leq e$ and the area is $\pi/2$,
+    so the answer lies between $\pi/2\approx1.57$ and $e\pi/2\approx4.27$. It is $\approx 2.70$ ✓.
+    The extra $r$ is exactly what makes $e^{r^2}$ integrable.</p>
+  </section>
+</section>
+
+<!-- NEW: quick check 3 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>Let $D$ be the unit disc $x^2+y^2\leq 1$. What is $\displaystyle\iint_D (1-x^2-y^2)\,\mathrm{d}A$?</p>
+    <ol class="choices">
+      <li>$\pi/2$</li>
+      <li>$4\pi/3$</li>
+      <li>$\pi/4$</li>
+      <li>$\pi$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong class="accent">Answer: A.</strong> $\displaystyle\int_0^{2\pi}\!\!\int_0^1 (1-r^2)\,r\,\mathrm{d}r\,\mathrm{d}\theta = 2\pi\Big(\frac12-\frac14\Big) = \frac{\pi}{2}$.
+    This is the volume under the paraboloid $z=1-x^2-y^2$.</p>
+    <p class="muted">B forgets the $r$. C takes $\theta$ from $0$ to $\pi$ only. D integrates $1$ instead of $1-r^2$ (that is the area of $D$).</p>
+  </div>
+</section>
+
+<!-- NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Dropping the $2$ in $2hk\,f_{xy}$, or the $\tfrac1{2!}$ and $\tfrac1{3!}$.</li>
+        <li>Leaving derivatives in terms of $x$ and $y$ instead of evaluating them at the point.</li>
+        <li>Tangent plane: writing $f_x\,x$ instead of $f_x(x-a)$.</li>
+        <li>Forgetting $|\det J|$, especially the $r$ in polar coordinates.</li>
+        <li>Using $\partial(u,v)/\partial(x,y)$ where you need its reciprocal.</li>
+        <li>Changing the integrand but keeping the old limits.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Multiply known one-variable series to check a Taylor expansion.</li>
+        <li>The tangent plane must pass through the point.</li>
+        <li>The normal $(f_x, f_y, -1)$ should be perpendicular to the plane.</li>
+        <li>Integrate $1$: you should get the area of the region.</li>
+        <li>Bound the integral: (min of $f$) × area ≤ integral ≤ (max of $f$) × area.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 4 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Taylor's theorem</li>
+        <li>Linear approximation of a surface</li>
+        <li>Double integrals: change of variables and polar coordinates</li>
+      </ul>
+    </li>
+    <li>After this lecture you should be able to
+      <ul>
+        <li>Calculate the equation of a tangent to a surface at a given point</li>
+        <li>Explain the geometric significance of the gradient vector</li>
+        <li>Relate the tangent plane to the first-order Taylor series expansion</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 4 Q1–Q6 · Problem Sheet 2 Q4–Q7 · Read: Notes §3.1–3.2, §4.1</p>
+  <aside class="notes">
+    The "you should be able to" items are as in the original. The third "covered" item is new: the original list
+    left out the second half of the lecture.
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-
-
-

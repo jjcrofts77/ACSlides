@@ -1,510 +1,583 @@
 <!DOCTYPE html>
-<html>
+<!--
+  PROTOTYPE restyle of AC1L3.html (Lecture 3: scalar and vector fields; grad, div and curl), December 2026.
+  The original AC1L3.html is unchanged.
+
+  As in the Lecture 4-6 and 8-10 prototypes, this version adds teaching material (marked NEW in the comments).
+  No history slide: the lecture has no main named theorem.
+
+  Corrections to the original content (please check):
+    1. d(x,y,x) -> d(x,y,z); "acoss" -> "across"; "perpindicular"; "as the point" -> "at the point".
+    2. Definitions renumbered 3.1-3.5 (the original used "Definition 3.1" four times).
+    3. Steepest-ascent slide: "f increases ... in the direction of the gradient ±∇φ" mixed f and φ; now ∇f.
+    4. Ex 3.3: the gradient was written as a row-vector pmatrix around x i + y j; now (x, y) = (1, 1), with the unit direction.
+    5. Ex 3.4: the figure ParaboloidLevelCurves.png is missing from figures/, so the original slide shows a broken image.
+       Replaced by a new figure.
+    6. 2D curl: it is a scalar, so it is written (∇×F)·k, the k-component of the curl of (M, N, 0). The original wrote
+       ∇×F for a scalar, which leaves Sheet 3 Q4 ambiguous.
+    7. Divergence in 3D used Q for the third component and curl used P; both now use P.
+    8. Ex 3.7(ii): the partial derivatives were mislabelled (∂/∂z of 2y, ∂/∂x of 2z).
+    9. Ex 3.8: the statement asks for ∇g but means ∇φ; "∂r/∂x" should be ∂φ/∂x; ||r|| written |r| as in later lectures.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 3: Scalar and vector fields; grad, div and curl</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-	<section>
-	<h1>Advanced Calculus</h1>
-	<h2>Lecture 3</h2>
-	<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-	<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>				
-			
-	<section align="left">
-	<h1>Advanced Calculus L3</h1>
-	<br>
-	<ul>
-		<span style="color: #00FF00"> 
-		<li>Scalar and vector fields</li></span>
-		<br>
-		<li> Grad, div and curl operators</li>
-		<br>
-		<li>Examples</li>
-	</ul>
-	</section>
-	
-	<section>
-		<section align="left">
-		<p>A <b>scalar field</b> is a function associating a single number to each point in a region of space</p>
-		
-		<p>For example, the function</p>
-		\[
-		 d(\mathbf{r}) = d(x,y,x) = \sqrt{x^2+y^2+z^2}
-		\]
-		<p><em>i.e.</em> the distance of each point in space from the origin</p>
-		<br>
-		<span class="fragment fade-in">
-		<p>Other examples include the temperature $T(x,y,z)$ acoss the Earth's surface, the height $H(x,y)$ above sea-level <em>etc.</em></p>
-		
-		<img style="margin:0px;padding:0px;position:absolute;top:150px;left:850px"				
-		height="200"					
-		src="figures/annavgtemp.png">
-		</span>		
-		</section>			
-		
-		<section align="left">
-		<p>A <b>vector field</b> is a function associating a vector to each point in a region of space</p>
-		
-		<h3>Example 3.1</h3>
-		<p>Examples of vector fields include</p>
-		<ul>			
-			<li>Flow past an obstacle</li><br>
-			<img style="margin:0px;padding:0px;position:absolute;top:150px;left:650px"				
-			height="150"					
-			src="figures/Flow.png">
-			<span class="fragment fade-in">
-			<li>Gravitational force due to the Earth</li>
-			<img style="margin:0px;padding:0px;position:absolute;top:350px;left:550px"				
-			height="150"					
-			src="figures/Gravity.png">
-			</span>
-		</ul>	
-		</section>	
-		
-		<section align="left">
-		<h3>Example 3.2</h3>
-		<p>Sketch the planar vector fields:</p>
-		\[
-			\begin{align*}
-			(i)~ \mathbf{v}(x,y) &=x^2\mathbf{i}+y^2\mathbf{j}\\
-			&\\
-			(ii)~ \mathbf{v}(x,y) &=\frac{-y\mathbf{i}+x\mathbf{j}}{x^2+y^2}
-			\end{align*}
-		\]
-		<h3>Solution</h3>
-		<img style="margin:0px;padding:0px;position:absolute;top:375px;left:125px"				
-			height="350"				
-			class="fragment fade-in"
-			src="figures/Eg3p2a.png">
-		<img style="margin:0px;padding:0px;position:absolute;top:375px;left:550px"				
-			height="350"					
-			class="fragment fade-in"
-			src="figures/Eg3p2b.png">	
-		
-		</section>
-	</section>
-			
-	<section align="left">
-	<h1>Advanced Calculus L3</h1>
-	<br>
-	<ul>
-		
-		<li>Scalar and vector fields</li>
-		<br>
-		<span style="color: #00FF00"> 
-		<li> Grad, div and curl operators</li></span>
-		<br>
-		<li>Examples</li>
-	</ul>
-	</section>	
-	
-	<section>
-		<section align="left">
-		<p>Let $\phi$ be a scalar function of position (<em>i.e.</em> a scalar field),</p>
-		\[
-			\phi(\mathbf{r}) = \phi(x,y,z),\qquad (x,y,z)\in S\subset\mathbf{R}^3
-		\]
-		<p></p>
-		<textBox touch-action="none">
-		<boxTitle>
-		<h3>Definition 3.1</h3>
-		</boxTitle>
-		<p>The gradient of the scalar field $\phi$, denoted $\nabla\phi$, is the vector function composed of the partial
-		derivatives of $\phi$, <em>i.e.</em></p>
-		\[
-			\begin{align*}
-			\nabla\phi &= \begin{pmatrix}\phi_x&\phi_y&\phi_z\end{pmatrix}\\
-					   &= \frac{\partial\phi}{\partial x}\mathbf{i} +\frac{\partial\phi}{\partial y}\mathbf{j} +\frac{\partial\phi}{\partial z}\mathbf{k}
-			\end{align*}
-		\]
-		<p></p>
-		</textBox>	
-		
-		<p class="fragment fade-in">An alternative notation is $\mathrm{grad}(\phi)$</p>
-		
-		<p class="fragment fade-in">Importantly, the gradient can be used to determine the tangent plane of a surface</p>
-		
-		</section>
-		 
-		<section align="left">
-		<p style="color:#00FF00">It can be shown that a function $f$ increases/decreases most rapidly in the direction of the gradient, $\pm\nabla\phi$</p>
-		
-		<h3>Example 3.3</h3>
-		<p>Find the directions in which $f(x,y)=(x^2/2)+(y^2/2)$ (a) increases most rapidly and (b) decreases most rapidly 
-		at the point $(1,1)$</p>
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>(a) The function increases most rapidly in the direction of $\nabla f$:</p>
-		\[
-		 \nabla f = \begin{pmatrix}x\mathbf{i}+y\mathbf{j}\end{pmatrix}_{(1,1)} = \begin{pmatrix}1&1\end{pmatrix}
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>(b) The function decreases most rapidly in the direction of $-\nabla f$:</p>
-		\[
-		 -\nabla f_{(1,1)} = \begin{pmatrix}-1&-1\end{pmatrix}
-		\]
-		</span>
-		</section>
-		
-		<section align="left">
-		<p>We can use the gradient to find the tangent to a <em>level curve</em></p>
-		
-		<textBox touch-action="none">
-		<boxTitle>
-		<h3>Definition 3.2 (level curves)</h3>
-		</boxTitle>		
-		<p>The set of points in the plane where a function $f(x,y)$ has a constant value</p>
-		\[
-			f(x,y) = c
-		\]
-		<p>is called a <b>level curve</b> of $f$</p>
-		</textBox>	
-		
-		<p class="fragment fade-in">The set of all points $(x, y, f(x,y))$ in space, for the domain $(x, y)$ of $f$, is called the graph of $f$, and
-		is also the surface $z = f(x,y)$</p>
-		
-		<p class="fragment fade-in" style="color:#00FF00">The above idea can be extended to obtain level surfaces (<em>i.e.</em> $f(x,y,z)=c$)<p>
-		
-		<p class="fragment fade-in"><b>Importantly, it can be shown that $\left(\nabla f\right)\left.\right|_{(x,y)}$ is normal to the level curve at the point $(x,y)$</b></p>
-		
-		</section>
-		
-		<section align="left">
-		<h3>Example 3.4</h3>
-		<p>The figure shows the graph of the surface $z = x^2+y^2$ along with level curves for $z=0, 0.5, 1, \ldots, 4$</p>
-		
-		<img style="margin:20px;padding:20px"				
-		height="400"					
-		src="figures/ParaboloidLevelCurves.png">
-		</section>
-		
-		<section align="left">
-		<h3>Example 3.5</h3>
-		<p>Graph $f(x,y)=100-x^2-y^2$ and plot the level curves $f(x,y)=0$ and $f(x,y)=75$</p>
-		
-		<h3>Solution</h3>
-		<p class="fragment fade-in">The domain of $f$ is the entire $xy$-plane and the range is the set of real numbers less than or equal to 100</p>
-		
-		<span class="fragment fade-in">
-		<p>A portion of the paraboloid is shown in the figure</p>
-		<img style="margin:0px;padding:0px;position:absolute;top:325px;left:950px"				
-		height="350"					
-		src="figures/Ex3p3_VC.png">	
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>The level curve $f(x,y)=0$:</p>
-		\[
-		 f(x,y) = 100-x^2-y^2 = 0 \implies x^2 + y^2 = 100
-		\]
-		
-		<p>which is the circle of radius 10 centred at the origin.</p>
-		</span>
-		
-		<p class="fragment fade-in" style="color:#00FF00">Similarly, the level curve $f(x,y)=75$ is a circle of radius 5 with centre (0,0)</p>
-		</section>	
-		
-		<section align="left">
-		<h3>Example 3.6</h3>
-		<p>Find the tangent plane and normal line of the surface at $P_0(1,2,4)$</p>
-		\[
-		 f(x,y,z) = x^2+y^2+z-9=0
-		\]
-	
-		<h3>Solution</h3>
-		<span class=fragment fade-in>
-		<p>The tangent plane through $P_0$ is perpindicular to the gradient of $f$ at $P_0$</p>
-		\[
-			\nabla f\left|_{P_0}\right. = \left(2x\mathbf{i}+2y\mathbf{j}+\mathbf{k}\right)_{(1,2,4)} = (2, 4, 1)
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>The plane is therefore</p>
-		\[
-		 2(x-1) + 4(y-2) + (z-4) = 0\qquad \text{or} \qquad 2x+4y+z = 14
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>The line normal to the surface at $P_0$ is</p>
-		\[
-			\color{red}{\boxed{\color{white}{
-			\mathbf{r}(t) = \begin{pmatrix}1\\2\\4\end{pmatrix} + t\begin{pmatrix}2\\4\\1\end{pmatrix}
-			}}}
-		\]
-		</span>
-		</section>
-	</section>
-	
-	<section>
-		<section align="left">
-		
-		<textBox touch-action="none">
-		<boxTitle>
-		<h3>Definition 3.1</h3>
-		</boxTitle>
-		<p>The <b>divergence</b> or <b>flux density</b> of a vector field $\mathbf{F} = M(x,y)\mathbf{i}+N(x,y)\mathbf{j}$
-		at the point $(x,y)$ is</p>
-		\[
-		\nabla\cdot\mathbf{F} = \frac{\partial M}{\partial x} + \frac{\partial N}{\partial y}
-		\]
-		<p></p>
-		</textBox>	
-		
-		<p class="fragment fade-in">An alternative notation is $\mathrm{div}(\mathbf{F})$</p>		
-		
-		<p class="fragment fade-in">The extension to 3 dimensions is just $\displaystyle \nabla\cdot\mathbf{F} = M_x+N_y+Q_z$ 
-		for a field $\displaystyle \mathbf{F} = (M(x,y,z), N(x,y,z), Q(x,y,z))$</p>
-		
-		<p class="fragment fade-in">Intuitively, suppose the vector field describes a fluid flow, water say. Then the divergence 
-		evaluated at $(x,y)$ tells us if the fluid is expanding ($\nabla\cdot\mathbf{F}>0$) or contracting ($\nabla\cdot\mathbf{F}<0$) at that point. 
-		
-		</section>
-	</section></section>
-	
-	<section>
-		<section align="left">		
-		<textBox touch-action="none">
-		<boxTitle>
-		<h3>Definition 3.1 (2d curl)</h3>
-		</boxTitle>
-		<p>The <b>curl</b> or <b>circulation density</b> of a vector field $\mathbf{F}=M(x,y)\mathbf{i}+N(x,y)\mathbf{j}$ as 
-		the point $(x, y)$ is</p>
-		\[
-			\nabla\times\mathbf{F} = \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y}
-		\]
-		<p></p>
-		</textBox>	
-		
-		<p class="fragment fade-in">An alternative notation is $\mathrm{curl}(\mathbf{F})$</p>		
-		
-		<p class="fragment fade-in">Intuitively, <b>Curl</b> measures the tendency of a vector field to induce 
-		rotation (like a whirlpool or spinning motion). </p>		
-		
-		</section>
-		
-		<section align="left">
-		<p>The curl is a vector quantity in 3D that points in the direction of the axis of rotation, with magnitude 
-		corresponding to the strength of rotation.</p>
-		
-		<textBox touch-action="none">
-		<boxTitle>
-		<h3>Definition 3.1 (3d curl)</h3>
-		</boxTitle>
-		<p>The <b>curl</b> of a 3d vector field $\mathbf{F}=M(x,y,z)\mathbf{i}+N(x,y,z)\mathbf{j} + P(x,y,z)\mathbf{k}$ at 
-		the point $(x, y, z)$ is</p>
-		\[
-			\nabla\times\mathbf{F} = \begin{pmatrix}\partial P/\partial y - \partial N/\partial z & 
-			\partial M/\partial z - \partial P/\partial x & 
-			\partial N/\partial x - \partial M/\partial y 
-			\end{pmatrix}
-		\]
-		<p></p>
-		</textBox>	
-		
-		<span class="fragment fade-in">
-		<p>For remembering the curl we use the device</p>
-		\[
-		\nabla\times\mathbf{F} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
-		\partial/\partial x&\partial/\partial y&\partial/\partial z\\
-		M&N&P\end{vmatrix}
-		\]
-		</span>
-		
-		</section>
-	</section>
-			
-	<section align="left">
-	<h1>Advanced Calculus L3</h1>
-	<br>
-	<ul>		
-		<li>Scalar and vector fields</li>
-		<br>
-		<li> Grad, div and curl operators</li>
-		<br>
-		<span style="color: #00FF00"> 
-		<li>Examples</li></span>
-	</ul>
-	</section>
-				
-	<section>
-		<section align="left">
-		<h3>Example 3.7</h3>
-		<p>Consider the following fields</p>
-		\[
-		 \phi(x,y,z) = x^2+y^2+z^2\quad\text{and} \quad\mathbf{F} = (x, y, z)
-		\]
-		<p>Show that</p>
-		\[
-			(i) \nabla\phi = 2\mathbf{r}, (ii) \quad \nabla^2\phi = 6, \quad (iii) \nabla\cdot\mathbf{F}=3, \quad (iv) \nabla\times\mathbf{F}=0
-		\]
-		<h3>Solution</h3>	
-		<p class="fragment fade-in">$\displaystyle (i) \quad\nabla\phi = (2x, 2y, 2z) = 2\mathbf{r}$</p>
-		
-		<span class="fragment fade-in">
-		$(ii)$
-		\[
-		\begin{align*}
-		\nabla^2\phi &= \nabla\cdot\nabla\phi\\ 
-					 &=\nabla\cdot\left(2\mathbf{r}\right)\\
-					 &=\frac{\partial}{\partial x}\left(2x\right) +
-					 \frac{\partial}{\partial z}\left(2y\right) +
-					 \frac{\partial}{\partial x}\left(2z\right) =6\\
-					&\\
-		\end{align*}
-		\]
-		</span>
-		<p class="fragment fade-in">$(iii)\quad 
-		\nabla\cdot\mathbf{F} = \frac{\partial}{\partial x}\left(x\right) +
-		\frac{\partial}{\partial y}\left(y\right)+\frac{\partial}{\partial z}\left(z\right) = 3
-		$</p>
-		
-		
-		</section>
-		
-		<section align="left">
-		<h3>Example 3.7 (ctd)</h3>
-		\[
-		\begin{align*}
-		\nabla\times\mathbf{F} &=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
-		\partial/\partial x&\partial/\partial y&\partial/\partial z\\x&y&z\end{vmatrix}\\
-		&\\ 
-		&=\mathbf{i}\begin{vmatrix}\partial/\partial y&\partial/\partial z\\y&z\end{vmatrix}
-		-\mathbf{j}\begin{vmatrix}\partial/\partial x&\partial/\partial z\\x&z\end{vmatrix}		
-		+\mathbf{k}\begin{vmatrix}\partial/\partial x&\partial/\partial y\\x&y\end{vmatrix}\\
-		&\\
-		&=(0, 0, 0)
-		\end{align*}
-		\]
-		<span class="fragment fade-in">
-		<p>To see why this makes sense consider the following picture</p>
-		<img style="margin:0px;padding:0px;position:absolute;top:400px;left:750px"				
-		height="250"					
-		src="figures/Ex3p7VecField.png">	
-		<p>This is the 2d vector field given by $(x,y)$</p>
-		<p>Clearly there is no rotation</p>
-		</span>
-		</section>
-		
-		<section align="left">
-		<h3>Example 3.8</h3>
-		<span style="font-size: 25px">
-		<p>Let</p>
-		\[
-		 \phi(\mathbf{r}) = g(||\mathbf{r}||), \quad g:\mathbb{R}\to\mathbb{R}
-		\]
-		<p>Show that</p>
-		\[
-			\nabla g = \frac{g'(||\mathbf{r}||)}{||\mathbf{r}||}\mathbf{r}
-		\]
-		<h3>Solution</h3>
-		<p class="fragment fade-in">Let $\displaystyle r = ||\mathbf{r}|| = \sqrt{x^2+y^2+z^2}$, then</p>
-		<span class="fragment fade-in">
-		\[
-		\begin{align*}
-		\frac{\partial r}{\partial x} &= \frac{\mathrm{d}g}{\mathrm{d}r}\frac{\partial r}{\partial x}
-		 = g'(r)\cdot\frac{1}{2}\left(x^2+y^2+z^2\right)^{-1/2}2x\\
-		 &= \frac{g'(r)}{r}x
-		 \end{align*}
-		\]
-		</span>
-		<p class="fragment fade-in">Also $\displaystyle \frac{\partial g}{\partial y} =\frac{g'(r)}{r}y~$ and 
-		$~\displaystyle \frac{\partial g}{\partial z} =\frac{g'(r)}{r}z\implies 
-		\color{red}{\boxed{\color{white}{\nabla g = \frac{g'(r)}{r}(x, y, z)}}}$
-		</span>
-		</section>
-	</section>
-				
-	<section>
-	<h2 style="color:#00FF00">Lecture 3 Review</h2>
-	<br>
-					
-	<ul>						
-		<li>In this lecture we covered</li>
-		<ul>
-			<li>Scalar and vector fields</li>
-			<li> Grad, div and curl operators</li>
-			<li>Physical interpretation of vector operators</li></span>
-		</ul><br>
-		<li>After this lecture you should</li>
-		<ul>
-			<li>Define scalar and vector fields, and provide examples of each</li>
-			<li>Compute the gradient, divergence, and curl of given scalar and vector fields</li>							
-			<li>Explain the physical interpretation of each vector operator, including the 
-			gradient as a direction of maximum increase, divergence as a measure of sources and sinks, and curl as a measure of local rotation.</li>
-		</ul><br>					
-	</ul>			
-	</section>				
-	
-	<!-- ################################################### -->
-	<!-- ################################################### -->
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 3: Scalar and vector fields; grad, div and curl</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (sketching recipe, why the gradient is steepest, why it is normal to level curves,
+    the div/curl gallery, operator types, takeaways, quick checks, common mistakes) can be skipped if time is short.
+  </aside>
+</section>
+
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 3</h2>
+  <ul class="agenda">
+    <li class="current">Scalar and vector fields</li>
+    <li>Grad, div and curl operators</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Fields (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §2.1</span>
+    <h3>Scalar fields</h3>
+    <div class="cols wide-left">
+      <div>
+        <p>A <strong>scalar field</strong> is a function associating a single number to each point in a region of space</p>
+        <p>For example, the function</p>
+        \[
+          d(\mathbf{r}) = d(x,y,z) = \sqrt{x^2+y^2+z^2},
+        \]
+        <p><em>i.e.</em> the distance of each point in space from the origin</p>
+        <p class="fragment">Other examples include the temperature $T(x,y,z)$ across the Earth's surface, the height $H(x,y)$ above sea level, <em>etc.</em></p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/annavgtemp.png" style="max-height:300px"
+             alt="World map coloured by annual mean temperature, from below minus 40 to above 30 degrees Celsius.">
+        <figcaption>Temperature: one number at each point</figcaption>
+      </figure>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+  </section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
+  <section>
+    <h3>Vector fields</h3>
+    <p>A <strong>vector field</strong> is a function associating a vector to each point in a region of space</p>
+    <div class="box example">
+      <span class="box-title">Example 3.1</span>
+      <p>Examples of vector fields include</p>
+      <div class="cols even">
+        <figure>
+          <img class="blend" src="figures/Flow.png" style="max-height:190px"
+               alt="Streamlines of a fluid flowing from left to right around a circular obstacle.">
+          <figcaption>Flow past an obstacle</figcaption>
+        </figure>
+        <figure class="fragment">
+          <img src="figures/transparent/Gravity.png" style="max-height:190px"
+               alt="Arrows pointing radially in towards the Earth, labelled g = minus g m over r squared r-hat.">
+          <figcaption>Gravitational force due to the Earth</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="fragment small"><span class="accent">One number or an arrow?</span> Scalar fields: temperature, height, pressure, potential.
+    Vector fields: wind velocity, force, the gradient of a scalar field (next section).</p>
+  </section>
+
+  <!-- NEW: sketching recipe -->
+  <section class="dense">
+    <h3>How to sketch a planar vector field</h3>
+    <div class="cols even">
+      <div class="box key">
+        <span class="box-title">Recipe</span>
+        <ol>
+          <li>Pick a grid of points, including some on the axes.</li>
+          <li>At each point compute $\mathbf v(x,y)$ and draw a <strong>short</strong> arrow in that direction, starting at the point.</li>
+          <li>Longer arrows for bigger $|\mathbf v|$ (or keep them all the same length and just note where $|\mathbf v|$ is large).</li>
+          <li>Look for patterns: symmetry, places where $\mathbf v=\mathbf 0$, places where $\mathbf v$ is not defined.</li>
+        </ol>
+      </div>
+      <div class="fragment">
+        <p>A few values for the fields of Example 3.2 (next slide):</p>
+        <table class="compare">
+          <thead><tr><th>$(x,y)$</th><th>(i) $(x^2,\,y^2)$</th><th>(ii) $\dfrac{(-y,\,x)}{x^2+y^2}$</th></tr></thead>
+          <tbody>
+            <tr><td>$(1,0)$</td><td>$(1,0)$</td><td>$(0,1)$</td></tr>
+            <tr><td>$(0,1)$</td><td>$(0,1)$</td><td>$(-1,0)$</td></tr>
+            <tr><td>$(-1,1)$</td><td>$(1,1)$</td><td>$(-\tfrac12,-\tfrac12)$</td></tr>
+            <tr><td>$(2,0)$</td><td>$(4,0)$</td><td>$(0,\tfrac12)$</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted">(i) never points left or down, since $x^2,y^2\geq 0$. (ii) goes anticlockwise round the origin and gets weaker further out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 3.2</span>
+      <p>Sketch the planar vector fields
+      (i) $\mathbf{v}(x,y) =x^2\mathbf{i}+y^2\mathbf{j}$ and
+      (ii) $\mathbf{v}(x,y) =\dfrac{-y\mathbf{i}+x\mathbf{j}}{x^2+y^2}$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <figure class="fragment">
+      <img src="figures/svg/L3-ex32.svg" style="max-height:400px"
+           alt="Left: field (i), arrows pointing up and to the right, longer away from the axes. Right: field (ii), arrows circling the origin anticlockwise, longest near the origin, with the origin marked as not defined.">
+    </figure>
+    <aside class="notes">Field (ii) is the vortex field: it returns in Lecture 6 ("a field with a hole") and in the Green's theorem checklist in Lecture 7.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 3</h2>
+  <ul class="agenda">
+    <li class="done">Scalar and vector fields</li>
+    <li class="current">Grad, div and curl operators</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Gradient (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §2.2</span>
+    <p>Let $\phi$ be a scalar function of position (<em>i.e.</em> a scalar field),</p>
+    \[
+      \phi(\mathbf{r}) = \phi(x,y,z),\qquad (x,y,z)\in S\subset\mathbb{R}^3
+    \]
+    <div class="box definition">
+      <span class="box-title">Definition 3.1 (gradient)</span>
+      <p>The <strong>gradient</strong> of the scalar field $\phi$, denoted $\nabla\phi$, is the vector function composed of the partial
+      derivatives of $\phi$, <em>i.e.</em></p>
+      \[
+        \nabla\phi = (\phi_x,\ \phi_y,\ \phi_z)
+        = \frac{\partial\phi}{\partial x}\mathbf{i} +\frac{\partial\phi}{\partial y}\mathbf{j} +\frac{\partial\phi}{\partial z}\mathbf{k}
+      \]
+    </div>
+    <p class="fragment">An alternative notation is $\mathrm{grad}(\phi)$</p>
+    <p class="fragment accent">Importantly, the gradient can be used to determine the tangent plane of a surface</p>
+  </section>
+
+  <section class="dense">
+    <p class="accent">A function $f$ increases most rapidly in the direction of $\nabla f$, and decreases most rapidly in the direction of $-\nabla f$</p>
+    <div class="cols wide-left">
+      <div>
+        <div class="box example">
+          <span class="box-title">Example 3.3</span>
+          <p>Find the directions in which $f(x,y)=x^2/2+y^2/2$ (a) increases most rapidly and (b) decreases most rapidly
+          at the point $(1,1)$</p>
         </div>
+        <span class="solution-label">Solution</span>
+        <div class="fragment">
+          <p>(a) The function increases most rapidly in the direction of $\nabla f$:</p>
+          \[ \nabla f = (x,\ y)\big|_{(1,1)} = (1,\ 1), \quad\text{unit direction } \mathbf u = \tfrac{1}{\sqrt2}(1,\ 1) \]
         </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+        <div class="fragment">
+          <p>(b) The function decreases most rapidly in the direction of $-\nabla f = (-1,\ -1)$, unit direction $-\tfrac{1}{\sqrt2}(1,\ 1)$</p>
+        </div>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L3-ex33.svg" style="max-height:300px"
+             alt="Circular level curves of f with the gradient at (1,1) pointing directly away from the origin and minus the gradient pointing towards it.">
+      </figure>
+    </div>
+  </section>
+
+  <!-- NEW: why steepest -->
+  <section>
+    <h3>Why is $\nabla f$ the steepest direction?</h3>
+    <p>Take a unit vector $\mathbf u$. The rate of change of $f$ as you move in the direction $\mathbf u$ is the <strong>directional derivative</strong></p>
+    \[
+      D_{\mathbf u}f = \nabla f\cdot\mathbf u = |\nabla f|\,|\mathbf u|\cos\theta = |\nabla f|\cos\theta,
+    \]
+    <p>where $\theta$ is the angle between $\nabla f$ and $\mathbf u$.</p>
+    <ul>
+      <li class="fragment">Largest when $\theta=0$: move along $\nabla f$, and $f$ increases at rate $|\nabla f|$.</li>
+      <li class="fragment">Smallest when $\theta=\pi$: move along $-\nabla f$.</li>
+      <li class="fragment">Zero when $\theta=\pi/2$: move at right angles to $\nabla f$ and $f$ does not change. That is the direction of the level curve (next slide).</li>
+    </ul>
+    <p class="fragment small"><span class="accent">In Example 3.3:</span> the fastest rate of increase at $(1,1)$ is $|\nabla f| = \sqrt2$.</p>
+  </section>
+
+  <section class="dense">
+    <span class="notes-ref">Notes §3.1</span>
+    <p>We can use the gradient to find the tangent to a <em>level curve</em></p>
+    <div class="box definition">
+      <span class="box-title">Definition 3.2 (level curves)</span>
+      <p>The set of points in the plane where a function $f(x,y)$ has a constant value, $f(x,y) = c$, is called a <strong>level curve</strong> of $f$</p>
+    </div>
+    <p class="fragment">The set of all points $(x, y, f(x,y))$ in space, for $(x, y)$ in the domain of $f$, is called the graph of $f$; it
+    is also the surface $z = f(x,y)$</p>
+    <p class="fragment accent">The above idea can be extended to obtain level surfaces (<em>i.e.</em> $f(x,y,z)=c$)</p>
+    <p class="fragment"><strong>Importantly, $\nabla f$ evaluated at $(x,y)$ is normal to the level curve through $(x,y)$</strong></p>
+    <div class="box key fragment">
+      <span class="box-title">Why?</span>
+      <p>Move along the level curve: $\mathbf r(t)$ with $f(\mathbf r(t)) = c$. By the chain rule
+      $\dfrac{\mathrm d}{\mathrm dt}f(\mathbf r(t)) = \nabla f\cdot\mathbf r'(t) = 0$, so $\nabla f$ is perpendicular to the tangent $\mathbf r'(t)$.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 3.4</span>
+      <p>The figure shows the graph of the surface $z = x^2+y^2$ along with level curves for $z=0.5, 1, \ldots, 4$</p>
+    </div>
+    <figure>
+      <img src="figures/svg/L3-paraboloid.svg" style="max-height:400px"
+           alt="Left: the bowl z = x squared plus y squared with horizontal slices at z = 0.5 to 4, and their shadows on the xy-plane. Right: the same level curves seen from above, concentric circles getting closer together further out.">
+    </figure>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 3.5</span>
+      <p>Graph $f(x,y)=100-x^2-y^2$ and plot the level curves $f(x,y)=0$ and $f(x,y)=75$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <p class="fragment">The domain of $f$ is the entire $xy$-plane and the range is the set of real numbers less than or equal to $100$</p>
+    <div class="cols even">
+      <div>
+        <div class="fragment">
+          <p>The level curve $f(x,y)=0$:</p>
+          \[ 100-x^2-y^2 = 0 \implies x^2 + y^2 = 100, \]
+          <p>which is the circle of radius $10$ centred at the origin.</p>
+        </div>
+        <p class="fragment accent">Similarly, the level curve $f(x,y)=75$ is the circle $x^2+y^2=25$: radius $5$, centre $(0,0)$</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L3-ex35.svg" style="max-height:270px"
+             alt="Left: the dome z = 100 minus x squared minus y squared with the level 0 and level 75 circles marked. Right: the two circles, radius 10 and radius 5, in the xy-plane.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 3.6</span>
+      <p>Find the tangent plane and normal line of the surface $f(x,y,z) = x^2+y^2+z-9=0$ at $P_0(1,2,4)$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>The tangent plane through $P_0$ is perpendicular to the gradient of $f$ at $P_0$</p>
+      \[ \nabla f\big|_{P_0} = \left(2x\mathbf{i}+2y\mathbf{j}+\mathbf{k}\right)_{(1,2,4)} = (2,\ 4,\ 1) \]
+    </div>
+    <div class="fragment">
+      <p>The plane is therefore</p>
+      \[ 2(x-1) + 4(y-2) + (z-4) = 0\qquad \text{or} \qquad \answer{2x+4y+z = 14} \]
+    </div>
+    <div class="fragment">
+      <p>The line normal to the surface at $P_0$ is</p>
+      \[ \answer{\mathbf{r}(t) = (1,\ 2,\ 4) + t\,(2,\ 4,\ 1)} \]
+    </div>
+    <p class="fragment small"><span class="accent">Check:</span> $P_0$ is on the plane, since $2+8+4=14$ ✓.
+    Lecture 4 gets the same plane from Taylor's theorem, writing the surface as $z = 9-x^2-y^2$.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Divergence -->
+<section class="dense">
+  <div class="box definition">
+    <span class="box-title">Definition 3.3 (divergence)</span>
+    <p>The <strong>divergence</strong> or <strong>flux density</strong> of a vector field $\mathbf{F} = M(x,y)\mathbf{i}+N(x,y)\mathbf{j}$
+    at the point $(x,y)$ is</p>
+    \[ \nabla\cdot\mathbf{F} = \frac{\partial M}{\partial x} + \frac{\partial N}{\partial y} \]
+  </div>
+  <p class="fragment">An alternative notation is $\mathrm{div}(\mathbf{F})$</p>
+  <p class="fragment">The extension to 3 dimensions is just $\nabla\cdot\mathbf{F} = M_x+N_y+P_z$
+  for a field $\mathbf{F} = (M(x,y,z),\ N(x,y,z),\ P(x,y,z))$</p>
+  <p class="fragment">Intuitively, suppose the vector field describes a fluid flow, water say. Then the divergence
+  evaluated at $(x,y)$ tells us if the fluid is spreading out ($\nabla\cdot\mathbf{F}>0$, a <strong>source</strong>)
+  or bunching up ($\nabla\cdot\mathbf{F}<0$, a <strong>sink</strong>) at that point.</p>
+  <p class="fragment small muted">Picture a tiny box at the point: $\nabla\cdot\mathbf F$ is (net flow out of the box) ÷ (its size). Lecture 9 turns this into Gauss's theorem.</p>
+</section>
+
+<!-- ===================================================== Curl (vertical stack) -->
+<section>
+  <section>
+    <div class="box definition">
+      <span class="box-title">Definition 3.4 (2D curl)</span>
+      <p>The <strong>curl</strong> or <strong>circulation density</strong> of a vector field $\mathbf{F}=M(x,y)\mathbf{i}+N(x,y)\mathbf{j}$ at
+      the point $(x, y)$ is the scalar</p>
+      \[ (\nabla\times\mathbf{F})\cdot\mathbf k = \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} \]
+    </div>
+    <p class="fragment">An alternative notation is $\mathrm{curl}(\mathbf{F})$</p>
+    <p class="fragment">Intuitively, <strong>curl</strong> measures the tendency of a vector field to induce
+    rotation (like a whirlpool or spinning motion). Put a tiny paddle wheel in the flow: the curl measures how fast it spins, and positive means anticlockwise.</p>
+    <p class="fragment small"><span class="accent">Notation:</span> in 2D the curl is a number. It is the $\mathbf k$-component of the 3D curl
+    (next slide) of $(M,\ N,\ 0)$, which is why we write $(\nabla\times\mathbf F)\cdot\mathbf k$. If a question asks for "the curl" of a planar field,
+    $\big(\tfrac{\partial N}{\partial x}-\tfrac{\partial M}{\partial y}\big)\mathbf k$ is a safe answer.</p>
+  </section>
+
+  <section>
+    <p>The curl is a vector quantity in 3D that points along the axis of rotation, with magnitude
+    corresponding to the strength of rotation.</p>
+    <div class="box definition">
+      <span class="box-title">Definition 3.5 (3D curl)</span>
+      <p>The <strong>curl</strong> of a 3D vector field $\mathbf{F}=M(x,y,z)\mathbf{i}+N(x,y,z)\mathbf{j} + P(x,y,z)\mathbf{k}$ at
+      the point $(x, y, z)$ is</p>
+      \[
+        \nabla\times\mathbf{F} = \Big(\frac{\partial P}{\partial y} - \frac{\partial N}{\partial z},\ \
+        \frac{\partial M}{\partial z} - \frac{\partial P}{\partial x},\ \
+        \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y}\Big)
+      \]
+    </div>
+    <div class="fragment">
+      <p>For remembering the curl we use the device</p>
+      \[
+        \nabla\times\mathbf{F} = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
+        \partial/\partial x&\partial/\partial y&\partial/\partial z\\
+        M&N&P\end{vmatrix}
+      \]
+      <p class="small muted">Expand along the top row with signs $+\,-\,+$; the middle ($\mathbf j$) term is the one people get wrong.</p>
+    </div>
+  </section>
+
+  <!-- NEW: gallery -->
+  <section>
+    <h3>What divergence and curl look like</h3>
+    <figure>
+      <img src="figures/svg/L3-divcurl.svg" style="max-height:340px"
+           alt="Four planar fields. Source (x, y): arrows point outwards, div 2, curl 0. Sink (minus x, minus y): arrows point inwards, div minus 2, curl 0. Rotation (minus y, x): arrows circle anticlockwise, div 0, curl 2k. Shear (y, 0): horizontal arrows pointing right above the axis and left below, div 0, curl minus k.">
+    </figure>
+    <div class="box key fragment">
+      <span class="box-title">The surprise: shear</span>
+      <p>$\mathbf F=(y,0)$ has straight-line arrows, yet its curl is $-\mathbf k$. A paddle wheel in it is pushed harder at the top than at the bottom,
+      so it spins clockwise. Curl is about <strong>local</strong> spinning, not whether the arrows go round in circles.</p>
+    </div>
+  </section>
+
+  <!-- NEW: operator types + quick check -->
+  <section class="dense">
+    <h3>What goes in, what comes out</h3>
+    <table class="compare">
+      <thead><tr><th>Operator</th><th>Acts on</th><th>Gives</th><th>Measures</th></tr></thead>
+      <tbody>
+        <tr><td>$\nabla\phi$ (grad)</td><td>scalar field</td><td>vector field</td><td>direction and rate of steepest increase</td></tr>
+        <tr><td>$\nabla\cdot\mathbf F$ (div)</td><td>vector field</td><td>scalar field</td><td>sources and sinks</td></tr>
+        <tr><td>$\nabla\times\mathbf F$ (curl)</td><td>vector field</td><td>vector field</td><td>local rotation</td></tr>
+      </tbody>
+    </table>
+    <div class="box check fragment">
+      <span class="box-title">Quick check (1 minute)</span>
+      <p>Which of these expressions is meaningless? ($\phi$ is a scalar field and $\mathbf F$ a vector field.)</p>
+      <ol class="choices">
+        <li>$\nabla\cdot(\nabla\phi)$</li>
+        <li>$\nabla\times(\nabla\phi)$</li>
+        <li>$\nabla(\nabla\cdot\mathbf F)$</li>
+        <li>$\nabla\cdot(\nabla\cdot\mathbf F)$</li>
+      </ol>
+    </div>
+    <p class="fragment"><strong class="accent">Answer: D.</strong> $\nabla\cdot\mathbf F$ is a scalar, and div needs a vector.
+    A is the Laplacian $\nabla^2\phi$ (Example 3.7). B is always $\mathbf 0$ (Lecture 6). C is the gradient of a scalar.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 3</h2>
+  <ul class="agenda">
+    <li class="done">Scalar and vector fields</li>
+    <li class="done">Grad, div and curl operators</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Examples (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 3.7</span>
+      <p>Consider the fields $\phi(x,y,z) = x^2+y^2+z^2$ and $\mathbf{F} = (x, y, z)$. Show that</p>
+      \[
+        \text{(i) } \nabla\phi = 2\mathbf{r}, \quad \text{(ii) } \nabla^2\phi = 6, \quad \text{(iii) } \nabla\cdot\mathbf{F}=3, \quad \text{(iv) } \nabla\times\mathbf{F}=\mathbf 0
+      \]
+    </div>
+    <span class="solution-label">Solution</span>
+    <p class="fragment">(i) $\ \nabla\phi = (2x,\ 2y,\ 2z) = 2\mathbf{r}$</p>
+    <div class="fragment">
+      <p>(ii)</p>
+      \[
+        \nabla^2\phi = \nabla\cdot\nabla\phi = \nabla\cdot(2\mathbf{r})
+        =\frac{\partial}{\partial x}(2x) + \frac{\partial}{\partial y}(2y) + \frac{\partial}{\partial z}(2z) = 6
+      \]
+    </div>
+    <p class="fragment">(iii) $\ \nabla\cdot\mathbf{F} = \dfrac{\partial}{\partial x}(x) + \dfrac{\partial}{\partial y}(y)+\dfrac{\partial}{\partial z}(z) = 3$</p>
+  </section>
+
+  <section>
+    <h3>Example 3.7 (ctd)</h3>
+    <div class="cols even">
+      <div>
+        <p>(iv)</p>
+        \[
+        \begin{align*}
+          \nabla\times\mathbf{F} &=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
+          \partial/\partial x&\partial/\partial y&\partial/\partial z\\x&y&z\end{vmatrix}\\[2mm]
+          &=\mathbf{i}\begin{vmatrix}\partial/\partial y&\partial/\partial z\\y&z\end{vmatrix}
+          -\mathbf{j}\begin{vmatrix}\partial/\partial x&\partial/\partial z\\x&z\end{vmatrix}
+          +\mathbf{k}\begin{vmatrix}\partial/\partial x&\partial/\partial y\\x&y\end{vmatrix}\\[2mm]
+          &=(0, 0, 0)
+        \end{align*}
+        \]
+      </div>
+      <div class="fragment">
+        <figure>
+          <img src="figures/svg/L3-radial.svg" style="width:300px;max-height:300px"
+               alt="The planar field (x, y): arrows pointing directly away from the origin, longer further out.">
+        </figure>
+        <p class="small">To see why this makes sense: the 2D field $(x,y)$ points straight out from the origin.
+        A paddle wheel would not spin (curl $\mathbf 0$), but the flow spreads out everywhere (div $> 0$).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 3.8</span>
+      <p>Let $\phi(\mathbf{r}) = g(|\mathbf{r}|)$, where $g:\mathbb{R}\to\mathbb{R}$. Show that
+      $\displaystyle \nabla \phi = \frac{g'(|\mathbf{r}|)}{|\mathbf{r}|}\,\mathbf{r}$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <p class="fragment">Let $r = |\mathbf{r}| = \sqrt{x^2+y^2+z^2}$. Then, by the chain rule,</p>
+    <div class="fragment">
+      \[
+        \frac{\partial \phi}{\partial x} = \frac{\mathrm{d}g}{\mathrm{d}r}\frac{\partial r}{\partial x}
+        = g'(r)\cdot\frac{1}{2}\left(x^2+y^2+z^2\right)^{-1/2}\cdot 2x = \frac{g'(r)}{r}\,x
+      \]
+    </div>
+    <p class="fragment">Also $\displaystyle \frac{\partial \phi}{\partial y} =\frac{g'(r)}{r}\,y\ $ and
+    $\ \displaystyle \frac{\partial \phi}{\partial z} =\frac{g'(r)}{r}\,z$, so
+    $\ \answer{\nabla \phi = \frac{g'(r)}{r}(x,\ y,\ z)}$</p>
+  </section>
+
+  <!-- NEW: Ex 3.8 takeaway -->
+  <section>
+    <h3>Example 3.8: why it is worth having</h3>
+    <div class="box key">
+      <span class="box-title">Takeaway: use it as a formula</span>
+      <ul>
+        <li>$g(r)=r^2$: $\ \nabla(r^2) = \dfrac{2r}{r}\mathbf r = 2\mathbf r$, which agrees with Example 3.7(i) ✓.</li>
+        <li>$g(r)=r$: $\ \nabla r = \mathbf r/r$, a <strong>unit</strong> vector pointing away from the origin. Distance from the origin grows fastest straight outwards.</li>
+        <li>Now try Problem Sheet 3 Q3(a), where $g(r)=r^{-1}$.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEW: quick check -->
+  <section>
+    <div class="box check">
+      <span class="box-title">Quick check (2 minutes)</span>
+      <p>What is the curl of $\mathbf F = (xy,\ yz,\ zx)$?</p>
+      <ol class="choices">
+        <li>$(-y,\ -z,\ -x)$</li>
+        <li>$(y,\ z,\ x)$</li>
+        <li>$(-z,\ -x,\ -y)$</li>
+        <li>$\mathbf 0$</li>
+      </ol>
+    </div>
+    <div class="fragment">
+      <p><strong class="accent">Answer: A.</strong> With $M=xy$, $N=yz$, $P=zx$:
+      $\ \big(P_y-N_z,\ M_z-P_x,\ N_x-M_y\big) = (0-y,\ 0-z,\ 0-x)$.</p>
+      <p class="muted">B has every subtraction the wrong way round. C mixes up which derivative goes in which component.
+      D would need $\mathbf F$ to be a gradient, and it is not. (Its divergence is $x+y+z$.)</p>
+    </div>
+  </section>
+</section>
+
+<!-- NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Giving a scalar for grad, or a vector for div.</li>
+        <li>Writing $\nabla\cdot\phi$ or $\nabla\times\phi$ for a scalar field: neither means anything.</li>
+        <li>The sign of the $\mathbf j$-component of the curl.</li>
+        <li>Differentiating with respect to the wrong variable: in $\nabla\cdot\mathbf F$, $M$ goes with $x$, $N$ with $y$, $P$ with $z$.</li>
+        <li>Giving $\nabla f$ when a <strong>unit</strong> direction is asked for.</li>
+        <li>Forgetting to evaluate at the point.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Type check: grad gives a vector, div a scalar, curl a vector.</li>
+        <li>$\nabla\times(\nabla\phi)=\mathbf 0$ and $\nabla\cdot(\nabla\times\mathbf F)=0$ always (Sheet 3 Q6).</li>
+        <li>Sketch a few arrows: outward-pointing suggests div $>0$; swirling or shear suggests curl $\neq\mathbf 0$.</li>
+        <li>$\nabla f$ should be perpendicular to the level curve through the point.</li>
+        <li>A tangent plane must pass through the point.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 3 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Scalar and vector fields</li>
+        <li>Grad, div and curl operators</li>
+        <li>Physical interpretation of vector operators</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>Define scalar and vector fields, and provide examples of each</li>
+        <li>Compute the gradient, divergence, and curl of given scalar and vector fields</li>
+        <li>Explain the physical interpretation of each vector operator, including the
+        gradient as a direction of maximum increase, divergence as a measure of sources and sinks, and curl as a measure of local rotation.</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 3 Q1, Q3–Q6 (Q7* for a challenge) · Read: Notes §2.1–2.2, §3.1</p>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

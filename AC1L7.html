@@ -1,515 +1,773 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 7 (Green's theorem), December 2026. Replaces the original AC1L7.html.
+  Added: George Green history slide; checklist; "why it is true" (tiling) slide; a recipe and
+  when-to-use table; three quick checks; Green and conservative fields (vortex field);
+  a direct check of Ex 7.2; areas from line integrals; common mistakes.
+  Corrections: "integal", "continously"; counter-clockwise -> anticlockwise; Ex 7.1 now says
+  C is the boundary of the unit square; brackets round the integrand in Theorem 7.1.
+  No problem-sheet question is reused. Ex 7.3 deliberately repeats L6 Ex 6.1.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 7: Green's theorem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <section>
-	<h1>Advanced Calculus</h1>
-    <h2>Lecture 7</h2>
-    <p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-    <p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	<!-- ################################################### -->
-    <!-- ################################################### -->			
-	<section align="left">
-	<h1>Advanced Calculus L7</h1>
-	<br>
-	<ul>						
-		<li style="color:#00FF00">Green's theorem</li>
-		<br>
-		<li>Using Green's theorem to compute the flux and/or circulation of a vector field</li>								
-		<br>
-		<li>Examples</li>
-	</ul>
-	</section>		
-	
-	<section  align="left">		
-	<h3>Green's theorem</h3>
-	<p>Let $C$ denote a closed curve bounding a region $\mathcal{D}$</p>
-	<p>Green's theorem allows us to restate the line integal along $C$ as a multiple integral of a certain function over $\mathcal{D}$</p>
-	
-	<img style="margin:0px;padding:50px"				
-		height="250"					
-		src="figures/GreensTheorem.png">
-	
-	<span class="fragment fade-in">
-	<p style="color:#00FF00">The Green of Green's theorem was George Green (1793-1841), a self-taught
-	scientist from Nottingham!</p>	
-	<img style="margin:0px;padding:0px;position:absolute;top:350px;left:700px"				
-		height="250"					
-		src="figures/WindMill.png">
-	</span>
-	
-	</section>	
-	
-	<section align="left">
-	<textBox touch-action="none" >
-	<boxTitle>
-		<h3>Theorem 7.1 (Green's theorem)</h3>
-	</boxTitle>			
-	<p>Let $\mathcal{D}$ be a planar region and let $C$ be its boundary. Suppose that $C$ is a simple closed curve. Suppose also that $P=P(x,y)$
-	and $Q=Q(x,y)$ are any pair of continously differentiable functions defined on $\mathcal{D}$, then</p>
-	\[
-	\oint_C	P(x,y)\,\mathrm{d}x + Q(x,y)\,\mathrm{d}y = \iint_\mathcal{D}\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\,\mathrm{d}x\mathrm{d}y
-	\]
-	<p>where the curve $C$ is traversed counter-clockwise in the integral on the left.</p>	
-	<p></p>
-	</textBox>
-	
-	<p class="fragment fade-in" style="color:#00FF00">For a proof of the above result see Section 5.1 of the notes</p>
-	</section>
-	
-	<section>
-	<section align="left">
-	<h3>Example 7.1</h3>
-	<p>Evaluate the integral </p>
-	\[
-		\oint_CP\,\mathrm{d}x+Q\,\mathrm{d}y
-	\]
-	<p>where $\mathcal{U}$ is the unit square and</p>
-	\[
-	 P(x,y) = y^2+\sin{x^2}, \qquad Q(x,y) = \cos{y^2}-x
-	\]
-	<h3>Solution</h3>
-	<span class="fragment fade-in">
-	Firstly,
-	\[
-	 \frac{\partial Q}{\partial x} = -1,\qquad \frac{\partial P}{\partial y} = 2y
-	\]
-	<p>so that by Green's theorem:</p>
-	\[
-	\oint_C\left(y^2+\sin{x^2}\right)\,\mathrm{d}x +\left(\cos{y^2}-x\right)\,\mathrm{d}y = \int_0^1\int_0^1 \left(-1-2y\right)\,\mathrm{d}x\mathrm{d}y
-	\]
-	</span>
-	</section>
-	
-	<section align="left">
-	<h3>Example 7.1 (ctd)</h3>
-	\[
-	\oint_C\left(y^2+\sin{x^2}\right)\,\mathrm{d}x +\left(\cos{y^2}-x\right)\,\mathrm{d}y = \int_0^1\int_0^1 \left(-1-2y\right)\,\mathrm{d}x\mathrm{d}y
-	\]
-	
-	<p>Thus</p>
-	\[
-	\begin{align*}
-	\int_0^1\int_0^1 \left(-1-2y\right)\,\mathrm{d}x\mathrm{d}y &= \int_0^1\bigg[(-1-2y)x\bigg]_0^1\,\mathrm{d}y\\
-	&=\int_0^1\left(-1-2y\right)\,\mathrm{d}y\\
-	&= \bigg[-y-y^2\bigg]_0^1 = \color{red}{\boxed{\color{white}{-2}}}
-	\end{align*}
-	\]
-	</section>
-	
-	</section>
-	
-	
-	<section align="left">
-	<h1>Advanced Calculus L7</h1>
-	<br>
-	<ul>						
-		<li>Green's theorem</li>
-		<br>
-		<li style="color:#00FF00">Using Green's theorem to compute the flux and/or circulation of a vector field</li>								
-		<br>
-		<li>Examples</li>
-	</ul>
-	</section>	
+<!-- ===================================================== Title -->
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 7: Green's theorem</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    Handout tip: add <code>?print-pdf</code> to the URL and print to PDF from Chrome
+    for a clean, light-background handout.
+  </aside>
+</section>
 
-	<section  align="left">
-  	<h3>Circulation: going <em>with</em> the flow</h3>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 7</h2>
+  <ul class="agenda">
+    <li class="current">Green's theorem</li>
+    <li>Using Green's theorem to compute the flux and/or circulation of a vector field</li>
+    <li>Examples</li>
+  </ul>
+</section>
 
-  	<div style="display:flex; align-items:center; gap:1.5em;">
-    	<div style="flex:1.2; font-size:0.72em; text-align:left;">
-      	<p>Recall \(d\mathbf{r} = \mathbf{T}\,ds\), where \(\mathbf{T}\) is the unit tangent. So</p>
-      	<p style="text-align:center;">\[ \oint_C \mathbf{F}\cdot d\mathbf{r} \;=\; \oint_C \mathbf{F}\cdot\mathbf{T}\,ds \]</p>
-
-      	<ul>
-        	<li class="fragment">\(\mathbf{F}\cdot\mathbf{T}\) is the part of \(\mathbf{F}\) that points <strong>along</strong> the curve.</li>
-        	<li class="fragment">Think of \(\mathbf{F}\) as a current of water and walk once around \(C\) (anticlockwise).
-          	<br>\(\mathbf{F}\cdot\mathbf{T} &gt; 0\) means the current helps you along.
-          	<br>\(\mathbf{F}\cdot\mathbf{T} &lt; 0\) means it pushes against you.</li>
-       	 	<li class="fragment">Adding this up all the way round gives the <strong>circulation</strong> of \(\mathbf{F}\) around \(C\), which measures how much the field <em>swirls around</em> the loop.</li>
-      	</ul>
-
-      	<p class="fragment" style="font-size:0.9em;">
-        	<strong>Example:</strong> \(\mathbf{F}=\left( -y,\,x\right)\) on the unit circle.
-        	Here \(\mathbf{F}=\mathbf{T}\), so \(\mathbf{F}\cdot\mathbf{T}=1\) and the circulation is \(\oint_C 1\,ds = 2\pi\).
-      	</p>
-    	</div>
-
-    	<div style="flex:1;">
-      	<svg viewBox="0 0 300 300" width="100%" style="max-width:340px;">
-       		<defs>
-          	<marker id="circ-arrT" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            	<path d="M0,0 L8,4 L0,8 z" fill="#2a7fd4"/>
-          	</marker>
-          	<marker id="circ-arrF" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            	<path d="M0,0 L8,4 L0,8 z" fill="#e07b00"/>
-          	</marker>
-        	</defs>
-
-        	<!-- curve C -->
-        	<circle cx="150" cy="150" r="90" fill="none" stroke="#888" stroke-width="3"/>
-        	<text x="150" y="160" font-size="20" fill="#888" text-anchor="middle" font-style="italic">C</text>
-
-        	<!-- unit tangents (anticlockwise) -->
-        	<line x1="240" y1="150" x2="240" y2="108" stroke="#2a7fd4" stroke-width="3" marker-end="url(#circ-arrT)"/>
-        	<line x1="150" y1="60"  x2="108" y2="60"  stroke="#2a7fd4" stroke-width="3" marker-end="url(#circ-arrT)"/>
-        	<line x1="60"  y1="150" x2="60"  y2="192" stroke="#2a7fd4" stroke-width="3" marker-end="url(#circ-arrT)"/>
-        	<line x1="150" y1="240" x2="192" y2="240" stroke="#2a7fd4" stroke-width="3" marker-end="url(#circ-arrT)"/>
-        	<line x1="213.6" y1="86.4" x2="183.9" y2="56.7" stroke="#2a7fd4" stroke-width="3" marker-end="url(#circ-arrT)"/>
-        	<text x="168" y="48" font-size="18" fill="#2a7fd4" font-weight="bold">T</text>
-
-        	<!-- F at one point, with its projection onto T -->
-        	<g class="fragment" data-fragment-index="0">
-          	<line x1="213.6" y1="86.4" x2="163.6" y2="96.4" stroke="#e07b00" stroke-width="3" marker-end="url(#circ-arrF)"/>
-          	<text x="140" y="104" font-size="18" fill="#e07b00" font-weight="bold">F</text>
-          	<line x1="163.6" y1="96.4" x2="193.6" y2="66.4" stroke="#e07b00" stroke-width="1.5" stroke-dasharray="4,3"/>
-          	<circle cx="213.6" cy="86.4" r="3.5" fill="#333"/>
-        	</g>
-      	</svg>
-      	<p style="font-size:0.5em; margin-top:0;">
-        	<span style="color:#2a7fd4;">■</span> unit tangent \(\mathbf{T}\) &nbsp;
-        	<span style="color:#e07b00;">■</span> field \(\mathbf{F}\) (dashed: its part along \(\mathbf{T}\))
-      	</p>
-    	</div>
-  	</div>
-	</section>	
-
-	<section  align="left">
-  	<h3>Flux: flowing <em>across</em> the curve</h3>
-
-  	<div style="display:flex; align-items:center; gap:1.5em;">
-    	<div style="flex:1.2; font-size:0.72em; text-align:left;">
-      	<p>Swap the tangent \(\mathbf{T}\) for the <strong>outward unit normal</strong> \(\mathbf{n}\):</p>
-      	<p style="text-align:center;">\[ \text{Flux of } \mathbf{F} \text{ across } C \;=\; \oint_C \mathbf{F}\cdot\mathbf{n}\,ds \]</p>
-
-      	<ul>
-        	<li class="fragment">\(\mathbf{F}\cdot\mathbf{n}\) is the part of \(\mathbf{F}\) that points <strong>straight out through</strong> the curve.</li>
-        	<li class="fragment">Think of \(C\) as a fence in the water. Each small piece \(ds\) lets through roughly \(\mathbf{F}\cdot\mathbf{n}\,ds\) of water, counted <strong>outwards</strong>.</li>
-        	<li class="fragment">Adding this up gives the <strong>net outflow</strong> through \(C\).
-          	<br>Flux \(&gt; 0\): more leaves than enters. &nbsp; Flux \(&lt; 0\): more enters than leaves.</li>
-      	</ul>
-
-      	<p class="fragment" style="font-size:0.9em;">
-        	<strong>Computing it:</strong> going anticlockwise, \(\mathbf{T}\,ds = \left( dx,\,dy\right)\).
-        	Rotating by \(90^\circ\) clockwise gives \(\mathbf{n}\,ds = \left( dy,\,-dx\right)\). So for \(\mathbf{F}=\left( P,Q\right)\),
-        	\[ \oint_C \mathbf{F}\cdot\mathbf{n}\,ds = \oint_C P\,dy - Q\,dx
-           	\qquad\text{vs.}\qquad
-           	\oint_C \mathbf{F}\cdot d\mathbf{r} = \oint_C P\,dx + Q\,dy \]
-      	</p>
-
-      	<p class="fragment" style="font-size:0.9em;">
-        	<strong>Example:</strong> \(\mathbf{F}=\left( x,\,y\right)\) on the unit circle points straight outwards, so \(\mathbf{F}=\mathbf{n}\) and the flux is \(2\pi\).
-      	</p>
-    	</div>
-
-    	<div style="flex:1;">
-      	<svg viewBox="0 0 300 300" width="100%" style="max-width:340px;">
-        	<defs>
-          	<marker id="flux-arrN" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            	<path d="M0,0 L8,4 L0,8 z" fill="#2a9d4a"/>
-          	</marker>
-          	<marker id="flux-arrF" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            	<path d="M0,0 L8,4 L0,8 z" fill="#e07b00"/>
-          	</marker>
-        	</defs>
-
-        	<!-- region and curve -->
-        	<circle cx="150" cy="150" r="90" fill="#2a9d4a" fill-opacity="0.07" stroke="#888" stroke-width="3"/>
-        	<text x="150" y="160" font-size="20" fill="#888" text-anchor="middle" font-style="italic">C</text>
-
-        	<!-- outward unit normals -->
-        	<line x1="150" y1="60"  x2="150" y2="18"  stroke="#2a9d4a" stroke-width="3" marker-end="url(#flux-arrN)"/>
-        	<line x1="60"  y1="150" x2="18"  y2="150" stroke="#2a9d4a" stroke-width="3" marker-end="url(#flux-arrN)"/>
-        	<line x1="150" y1="240" x2="150" y2="282" stroke="#2a9d4a" stroke-width="3" marker-end="url(#flux-arrN)"/>
-        	<line x1="213.6" y1="86.4"  x2="243.3" y2="56.7"  stroke="#2a9d4a" stroke-width="3" marker-end="url(#flux-arrN)"/>
-        	<line x1="86.4"  y1="86.4"  x2="56.7"  y2="56.7"  stroke="#2a9d4a" stroke-width="3" marker-end="url(#flux-arrN)"/>
-        	<line x1="86.4"  y1="213.6" x2="56.7"  y2="243.3" stroke="#2a9d4a" stroke-width="3" marker-end="url(#flux-arrN)"/>
-        	<line x1="213.6" y1="213.6" x2="243.3" y2="243.3" stroke="#2a9d4a" stroke-width="3" marker-end="url(#flux-arrN)"/>
-        	<line x1="240" y1="150" x2="282" y2="150" stroke="#2a9d4a" stroke-width="3" marker-end="url(#flux-arrN)"/>
-        	<text x="252" y="50" font-size="18" fill="#2a9d4a" font-weight="bold">n</text>
-
-        	<!-- F at one point, with its projection onto n -->
-        	<g class="fragment" data-fragment-index="0">
-          	<line x1="240" y1="150" x2="270" y2="115" stroke="#e07b00" stroke-width="3" marker-end="url(#flux-arrF)"/>
-          	<text x="274" y="110" font-size="18" fill="#e07b00" font-weight="bold">F</text>
-          	<line x1="270" y1="115" x2="270" y2="150" stroke="#e07b00" stroke-width="1.5" stroke-dasharray="4,3"/>
-          	<circle cx="240" cy="150" r="3.5" fill="#333"/>
-        	</g>
-      	</svg>
-      	<p style="font-size:0.5em; margin-top:0;">
-        	<span style="color:#2a9d4a;">■</span> outward normal \(\mathbf{n}\) &nbsp;
-        	<span style="color:#e07b00;">■</span> field \(\mathbf{F}\) (dashed: its part along \(\mathbf{n}\))
-      	</p>
-    	</div>
-  	</div>
-	</section>	
-				
-	<section  align="left">		
-	<span style="font-size:23px">
-	<p>Green's Theorem can be applied directly to compute the work done when $\mathbf{F}$ is a force field or 
-	the circulation when $\mathbf{F}$ is a velocity field. However, to compute the flux, the formulation of the 
-	theorem needs to be modified using the concept of outward normal or divergence.</p>
-	
-	<span class="fragment fade-in">
-	<p>The flux is given by:</p>
-	\[
-	 \oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s
-	\]
-	</span>
-	<span class="fragment fade-in">
-	<p style="color:#00FF00">To Use Green's theorem we need to write $\mathbf{n}$ in terms of our parametrisation $\mathbf{r}$:</p>
-	\[
-	 \mathbf{n} = \frac{\mathbf{r'}}{||\mathbf{r}'||}\times\mathbf{k}
-	 = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
-	 \frac{x'}{||\mathbf{r}'||}&\frac{y'}{||\mathbf{r}'||}&0\\
-	 0&0&1
-	 \end{vmatrix}
-	 = \frac{1}{||\mathbf{r}'||}(y', -x', 0)
-	\]
-	<p>Here, $\displaystyle\frac{\mathbf{r}'}{||\mathbf{r}'||}$ is the unit tangent vector and $\mathbf{k} = (0,0,1)$</p>
-	</span>
-	<span class="fragment fade-in">
-	<p>Recalling $\displaystyle\mathrm{d}s = ||\mathbf{r}'||\,\mathrm{d}t$ gives</p>
-	\[
-	\color{red}{\boxed{\color{white}{
-	 \oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s = \oint_C (F_1, F_2)\cdot \left(\frac{\mathrm{d}y}{\mathrm{d}t}, -\frac{\mathrm{d}x}{\mathrm{d}t}\right)\,\mathrm{d}t 
-	 = \oint_C\left(-F_2\right)\,\mathrm{d}x + \left(F_1\right)\,\mathrm{d}y}}}
-	\]
-	<p>In the above setting $P = -F_2$ and $Q=F_1$ allows us to apply Green's theorem</p>
-	</span>
-	</section>
-	
-	
-	<section align="left">
-	<h1>Advanced Calculus L7</h1>
-	<br>
-	<ul>						
-		<li>Green's theorem</li>
-		<br>
-		<li>Using Green's theorem to compute the flux and/or circulation of a vector field</li>								
-		<br>
-		<li style="color:#00FF00">Examples</li>
-	</ul>
-	</section>		
-				
-	<section>			
-	<section  align="left">		
-	<h3>Example 7.2</h3>
-	<p>Find the counterclockwise circulation and outward flux of the field</p>
-	\[
-	\mathbf{F} = xy\mathbf{i}+y^2\mathbf{j}
-	\]
-	<p>around and over the boundary of the region enclosed by the curves $y=x^2$ and $y=x$ in the first quadrant</p>
-	<h3>Solution</h3>
-	<span class="fragment fade-in">
-	<p><b>Circulation:</b> We have $\mathbf{F} = (xy, y^2)$ so that </p>
-	\[
-	 P(x,y) = xy\quad\text{and}\quad Q(x,y) = y^2
-	\]
-	<p>with respective partial derivatives:</p>
-	\[
-	\frac{\partial Q}{\partial x} = 0 \quad\text{and}\quad\frac{\partial P}{\partial y} = x
-	\]
-	<p class="fragment fade-in" style="color:#00FF00">We are now in a position to implement Green's theorem </p>
-	
-	<img style="margin:0px;padding:0px;border: 3px solid red;position:absolute;top:400px;left:800px"				
-		height="250"					
-		src="figures/Example6p2GreensTheorem.png">
-	</span>
-	</section>	
-	
-	<section  align="left">		
-	<h3>Example 7.2 (ctd)</h3>
-	<p>We need to compute the integral:</p>
-	\[
-	 \begin{align*}
-	  \oint_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \oint_C F_1\,\mathrm{d}x+ F_2\,\mathrm{d}y\\
-	  &= \oint_C \left(xy\right)\,\mathrm{d}x+\left(y^2\right)\,\mathrm{d}y\\
-	  &= \int_0^1\int_{y=x^2}^{y=x} \left(\frac{\partial}{\partial x}\left(y^2\right) - \frac{\partial}{\partial y}\left(xy\right)\right)\,\mathrm{d}y\mathrm{d}x \\
-	  &= \int_0^1\int_{y=x^2}^{y=x}\left(-x\right)\,\mathrm{d}y\mathrm{d}x = \int_0^1\bigg[-xy\bigg]_{x^2}^{x}\,\mathrm{d}x\\
-	  &=\int_0^1 \left(-x^2+x^3\right)\,\mathrm{d}x = \bigg[-\frac{1}{3}x^3+\frac{1}{4}x^4\bigg]_0^1 = \color{red}{\boxed{\color{white}{-\frac{1}{12}}}}
-	 \end{align*}
-	\]
-	</section>
-	
-	<section  align="left">		
-	<h3>Example 7.2 (ctd)</h3>
-	<p><b>Flux:</b> For the flux equation we have that</p>
-	\[
-	 P(x,y) = -F_2 = -y^2\quad\text{and}\quad Q(x,y) = F_1 = xy
-	\]
-	<p>So that</p>
-	\[
-	 \oint_C \mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s = \oint_C \left(-y^2\right)\,\mathrm{d}x+\left(xy\right)\,\mathrm{d}y
-	\]
-	<span class="fragment fade-in">
-	<p>Computing the partial derivatives gives:</p>
-	\[
-	 \frac{\partial Q}{\partial x} = y\quad\text{and}\quad \frac{\partial P}{\partial y} = -2y
-	\]
-	</span>
-	<span class="fragment fade-in">
-	<p>And so by Green's theorem</p>
-	\[
-	 \begin{align*}
-	 \oint_C \mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s&=\int_0^1\int_{y=x^2}^{y=x}\left(3y\right)\,\mathrm{d}y\mathrm{d}x 
-	 = \int_0^1\left[\frac{3}{2}y^2\right]_{x^2}^x\,\mathrm{d}x\\
-	 &=\int_0^1 \frac{3}{2}\left(x^2-x^4\right)\,\mathrm{d}x = \frac{3}{2}\bigg[\frac{1}{3}x^3-\frac{1}{5}x^5\bigg]_0^1 
-	 = \color{red}{\boxed{\color{white}{\frac{1}{5}}}}
-	 \end{align*}
-	\]	
-	</span>
-	</Section>
-	
-	<section  align="left">		
-	<h3>Example 7.3</h3>
-	<p>Let</p>
-		\[
-		\mathbf{F} = \left(y^2-x^2\right)\mathbf{i}+\left(x^2+y^2\right)\mathbf{j}
-		\]
-		<p> and let $C$ be the boundary of the region $\mathcal{D}$ in the first quadrant bounded by the triangle 
-		$y=0$, $x=3$ and $y=x$, oriented counter-clockwise.</p>
-		
-		<p>(a) Sketch the region $\mathcal{D}$</p>
-		<p>(b) Evaluate $\displaystyle \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$ using Green's theorem</p>
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>We begin by drawing the region $\mathcal{D}$</p>
-		
-		<p>Here</p>
-		
-		\[
-		\color{red}{\boxed{\color{white}{
-		 P(x,y) = y^2-x^2 \quad\text{and}\quad Q(x,y) = x^2+y^2
-		 }}}
-		\]
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:450px;left:850px"				
-				height="175"					
-				src="figures/Example6p1Region.png">
-		
-		</span>
-	</section>	
-	
-	<section  align="left">		
-	<span style="font-size:26px">
-	<h3>Example 7.3 (ctd)</h3>
-	<p>Thus</p>
-	\[
-	\frac{\partial Q}{\partial x} = 2x \quad\text{and}\quad\frac{\partial P}{\partial y} = 2y 
-	\]
-	<span class="fragment fade-in">
-	<p>And so by Green's theorem we have</p>
-	\[
-	\begin{align*}
-	\oint_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \iint_\mathcal{D}\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\,\mathrm{d}x\mathrm{d}y\\
-	&=\int_0^3\int_0^{y=x}\left(2x-2y\right)\,\mathrm{d}y\mathrm{d}x	\\
-	&=\int_0^3\bigg[ 2xy-y^2\bigg]_0^x\,\mathrm{d}x = \int_0^3\left(2x^2-x^2\right)\,\mathrm{d}x\\
-	&=\int_0^3 x^2\,\mathrm{d}x = \left[\frac{1}{3}x^3\right]_0^3 = \color{red}{\boxed{\color{white}{9}}}
-	\end{align*}
-	\]
-	</span>
-	<p class="fragment fade-in" style="color:#00FF00">As demonstrated in Example 6.1, calculating this integral via direct line integration proved to 
-	be substantially less efficient than utilising Green's Theorem.</p>
-	</span>
-	</section>
-	
-	</section>
-						
-				
-	<section>
-	<h2 style="color:#00FF00">Lecture 7 Review</h2>
-	<br>
-					
-	<ul>						
-		<li>In this lecture we covered</li>
-		<ul>
-			<li>Green's theorem</li>
-			<li>Using Green's theorem to compute the flux and/or circulation of a vector field</li>							
-		</ul><br>
-		<li>After this lecture you should be able to</li>
-		<ul>
-			<li>State Green's Theorem and identify the conditions under which it can be applied to a 
-			vector field over a planar region.</li>
-			<li>Apply Green's Theorem to transform a line integral into a double integral, and vice versa, 
-			to simplify calculations.</li>							
-			<li>Evaluate line integrals over closed curves by using the double integral form of Green's Theorem</li>
-		</ul><br>					
-	</ul>			
-					
-	</section>					
-	<!-- ################################################### -->
-	<!-- ################################################### -->
+<!-- ===================================================== Green intro -->
+<section>
+  <span class="notes-ref">Notes §5.1</span>
+  <h3>Green's theorem</h3>
+  <div class="cols">
+    <div>
+      <p>Let $C$ denote a closed curve bounding a region $\mathcal{D}$</p>
+      <p>Green's theorem allows us to restate the line integral along $C$ as a multiple integral of a certain function over $\mathcal{D}$</p>
+      <div class="fragment box key">
+        <span class="box-title">Did you know?</span>
+        <p>The Green of Green's theorem was George Green (1793-1841), a self-taught
+        scientist from Nottingham!</p>
+        <p class="small muted">More about him on the next slide.</p>
+      </div>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <figure>
+      <img src="figures/svg/L7-green-region.svg"
+           alt="A shaded region D in the xy-plane bounded by a simple closed curve C, with arrows showing C traversed anticlockwise, so that D is always on the left.">
+    </figure>
+  </div>
+</section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
+<!-- ===================================================== NEW: George Green -->
+<section class="denser">
+  <h3>Who was George Green? (1793–1841)</h3>
+  <div class="cols wide-left">
+    <div>
+      <ul class="timeline">
+        <li><b>1793</b> Baptised on 14 July in Sneinton, Nottingham, the son of a baker.</li>
+        <li><b>1801–02</b> Four terms at Robert Goodacre's school in Nottingham: his only formal education.</li>
+        <li><b>1807 on</b> His father builds a brick windmill in Sneinton. George works at the mill and teaches himself mathematics in his spare time.</li>
+        <li><b>1828</b> Publishes <em>An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism</em>, sold by subscription to just 51 people. It coins the word <strong>potential</strong> and introduces what we now call <strong>Green's functions</strong>.</li>
+        <li><b>1833</b> Enters Gonville and Caius College, Cambridge, aged 40. He graduates fourth Wrangler in 1837 and is elected to a fellowship in 1839.</li>
+        <li><b>1841</b> Dies in Sneinton, largely unknown. From 1845 William Thomson (Lord Kelvin) brings the <em>Essay</em> to wide attention.</li>
+        <li><b>1993</b> A memorial plaque is dedicated in Westminster Abbey for his bicentenary.</li>
+      </ul>
+      <p class="small muted">A footnote on the name: Green's <em>Essay</em> works in three dimensions. The planar form in this lecture was first printed by Cauchy (1846) and proved by Riemann (1851), but it carries Green's name.</p>
+    </div>
+    <div>
+      <figure>
+        <img src="figures/WindMill.png" style="max-height:260px"
+             alt="Photograph of Green's Windmill, a brick tower windmill with white sails, in Sneinton, Nottingham.">
+        <figcaption>Green's Windmill, Sneinton: now a museum and science centre</figcaption>
+      </figure>
+      <div class="box key links">
+        <span class="box-title">Find out more</span>
+        <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Green/" target="_blank" rel="noopener">MacTutor biography of George Green</a></p>
+        <p><a href="https://www.greensmill.org.uk/about/about-george-green/" target="_blank" rel="noopener">Green's Windmill: about George Green</a></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Optional slide (about 2 minutes). Facts checked against MacTutor and greensmill.org.uk in December 2026.
+    The mill building was closed for repairs from November 2025, while the science centre and garden stayed open
+    (Wed–Sun, free). Check greensmill.org.uk before suggesting a visit.
+  </aside>
+</section>
+
+<!-- ===================================================== Theorem -->
+<section class="dense">
+  <span class="notes-ref">Notes §5.1</span>
+  <div class="box theorem">
+    <span class="box-title">Theorem 7.1 (Green's theorem)</span>
+    <p>Let $\mathcal{D}$ be a planar region and let $C$ be its boundary. Suppose that $C$ is a simple closed curve. Suppose also that $P=P(x,y)$
+    and $Q=Q(x,y)$ are any pair of continuously differentiable functions defined on $\mathcal{D}$, then</p>
+    \[
+    \oint_C	P(x,y)\,\mathrm{d}x + Q(x,y)\,\mathrm{d}y = \iint_\mathcal{D}\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y
+    \]
+    <p>where the curve $C$ is traversed anticlockwise in the integral on the left.</p>
+  </div>
+  <p class="fragment"><strong>Proof:</strong> for a proof of the above result see Section 5.1 of the notes</p>
+  <div class="fragment box key">
+    <span class="box-title">Checklist before you use Green's theorem</span>
+    <ol>
+      <li>Is $C$ <strong>closed</strong> and <strong>simple</strong> (it does not cross itself)?</li>
+      <li>Is $C$ traversed <strong>anticlockwise</strong>, so that $\mathcal{D}$ is on your left? If it is clockwise, the line integral changes sign.</li>
+      <li>Are $P$ and $Q$ continuously differentiable at <strong>every</strong> point of $\mathcal{D}$, inside as well as on $C$? Watch for points where they blow up, e.g. the vortex field $\dfrac{-y\,\mathbf{i}+x\,\mathbf{j}}{x^2+y^2}$ (Lecture 3, Example 3.2) when $\mathcal{D}$ contains the origin.</li>
+    </ol>
+  </div>
+  <aside class="notes">
+    Example note: ask the room what changes if C is traversed clockwise (sign flips),
+    and why C must be simple. About 2 minutes.
+    The checklist is a new addition. Item 3 links forward to Cauchy's theorem in Term 2.
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: why it is true -->
+<section class="dense">
+  <span class="notes-ref">Notes §5.1</span>
+  <h3>Why is Green's theorem true?</h3>
+  <div class="cols" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+    <ul>
+      <li class="fragment">Cut $\mathcal{D}$ into tiny squares and go anticlockwise round each one. Every inside edge is travelled
+      <strong>once in each direction</strong>, so it cancels. Only the edges on $C$ are left.</li>
+      <li class="fragment">Round one square with sides $\Delta x$, $\Delta y$:
+        <br>bottom and top give $\big[P(x,y)-P(x,y+\Delta y)\big]\Delta x \approx -\dfrac{\partial P}{\partial y}\Delta x\,\Delta y$,
+        <br>right and left give $\big[Q(x+\Delta x,y)-Q(x,y)\big]\Delta y\approx \dfrac{\partial Q}{\partial x}\Delta x\,\Delta y$.</li>
+    </ul>
+    <figure>
+      <img src="figures/svg/L7-tiling.svg" style="height:330px;width:auto;max-width:100%"
+           alt="Top: two adjacent squares, each with arrows going anticlockwise round its edges; on the shared edge the two arrows point in opposite directions. Bottom: a region made of many squares; all interior arrows come in opposite pairs, and only the arrows on the outer boundary are highlighted.">
+    </figure>
+  </div>
+  <div class="fragment">
+    <p>Add up all the squares and let them shrink:</p>
+    \[\oint_C P\,\mathrm{d}x+Q\,\mathrm{d}y \approx \sum \left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\Delta x\,\Delta y \;\to\; \iint_{\mathcal{D}}\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y\]
+    <p>The integrand is the 2D curl (Lecture 3): <strong>circulation per unit area</strong>.</p>
+  </div>
+  <aside class="notes">
+    New slide. Not a proof (Notes §5.1 has one), but the picture to remember. The same idea gives Stokes' theorem in Lecture 10.
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: recipe -->
+<section class="dense">
+  <h3>Using Green's theorem: a recipe, and when it is worth it</h3>
+  <div class="cols even">
+    <div class="box key">
+      <span class="box-title">Four steps</span>
+      <ol>
+        <li>Run the checklist: $C$ closed, simple, anticlockwise; $P$, $Q$ smooth on <strong>all</strong> of $\mathcal{D}$.</li>
+        <li>Read off $P$ (the $\mathrm{d}x$ part) and $Q$ (the $\mathrm{d}y$ part). For $\oint\mathbf{F}\cdot\mathrm{d}\mathbf{r}$: $P=F_1$, $Q=F_2$.</li>
+        <li>Compute $\dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y}$ and simplify <strong>before</strong> integrating.</li>
+        <li>Sketch $\mathcal{D}$, choose the order of integration, set the limits, integrate.</li>
+      </ol>
+    </div>
+    <div>
+      <table class="compare">
+        <thead><tr><th>Situation</th><th>Better choice</th></tr></thead>
+        <tbody>
+          <tr><td>$C$ is made of several pieces</td><td>Green: one double integral</td></tr>
+          <tr><td>The integrand along $C$ has no nice antiderivative</td><td>Green (Example 7.1)</td></tr>
+          <tr><td>$\partial Q/\partial x-\partial P/\partial y$ is a constant $k$</td><td>Green: answer is $k\times$ area</td></tr>
+          <tr><td>$C$ is not closed</td><td>Direct (or close it up and subtract the extra piece)</td></tr>
+          <tr><td>$\mathbf{F}$ is undefined somewhere inside $C$</td><td>Direct: Green does not apply</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Example 7.1 (vertical stack) -->
+<section>
+  <section class="denser">
+    <span class="notes-ref">Notes §5.1</span>
+    <div class="box example">
+      <span class="box-title">Example 7.1</span>
+      <p>Evaluate the integral </p>
+      \[
+        \oint_CP\,\mathrm{d}x+Q\,\mathrm{d}y
+      \]
+      <p>where $C$ is the boundary of the unit square $\mathcal{U}=[0,1]\times[0,1]$, traversed anticlockwise, and</p>
+      \[
+       P(x,y) = y^2+\sin{x^2}, \qquad Q(x,y) = \cos{y^2}-x
+      \]
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Firstly,</p>
+      \[
+       \frac{\partial Q}{\partial x} = -1,\qquad \frac{\partial P}{\partial y} = 2y
+      \]
+      <p>so that by Green's theorem:</p>
+      \[
+      \oint_C\left(y^2+\sin{x^2}\right)\,\mathrm{d}x +\left(\cos{y^2}-x\right)\,\mathrm{d}y = \int_0^1\int_0^1 \left(-1-2y\right)\,\mathrm{d}x\mathrm{d}y
+      \]
+    </div>
+    <aside class="notes">
+      Example note: $\sin x^2$ and $\cos y^2$ have no elementary antiderivatives. Done directly,
+      they cancel between opposite sides of the square, but students have to spot that; with Green
+      they never appear, because $\partial(\sin x^2)/\partial y = 0$ and $\partial(\cos y^2)/\partial x = 0$.
+      Wording changed from the original, which said "where U is the unit square" without naming C.
+    </aside>
+  </section>
+
+  <section>
+    <h3>Example 7.1 (ctd)</h3>
+    \[
+    \oint_C\left(y^2+\sin{x^2}\right)\,\mathrm{d}x +\left(\cos{y^2}-x\right)\,\mathrm{d}y = \int_0^1\int_0^1 \left(-1-2y\right)\,\mathrm{d}x\mathrm{d}y
+    \]
+    <div class="cols">
+      <div>
+        <p>Thus</p>
+        \[
+        \begin{align*}
+        \int_0^1\int_0^1 \left(-1-2y\right)\,\mathrm{d}x\mathrm{d}y &= \int_0^1\bigg[(-1-2y)x\bigg]_0^1\,\mathrm{d}y\\
+        &=\int_0^1\left(-1-2y\right)\,\mathrm{d}y\\
+        &= \bigg[-y-y^2\bigg]_0^1 = \answer{-2}
+        \end{align*}
+        \]
+      </div>
+      <figure>
+        <img src="figures/svg/L7-ex71-square.svg" style="max-height:300px"
+             alt="The unit square U with corners (0,0), (1,0), (1,1) and (0,1). Its boundary C is traversed anticlockwise.">
+        <figcaption>$C$ is the boundary of the unit square $\mathcal{U}$, traversed anticlockwise</figcaption>
+      </figure>
+    </div>
+    <p class="fragment small"><span class="accent">Takeaway:</span> the awkward terms $\sin x^2$ and $\cos y^2$ never had to be integrated:
+    $\partial(\sin x^2)/\partial y = 0$ and $\partial(\cos y^2)/\partial x = 0$, so they drop out of $\partial Q/\partial x-\partial P/\partial y$.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>Let $\mathbf{F} = x\,\mathbf{i} + y\,\mathbf{j}$ and let $C$ be the unit circle, traversed anticlockwise.
+    What is the circulation $\displaystyle\oint_C \mathbf{F}\cdot\mathrm{d}\mathbf{r}$?</p>
+    <ol class="choices">
+      <li>$0$</li>
+      <li>$\pi$</li>
+      <li>$2\pi$</li>
+      <li>$-2\pi$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> Here $P = x$ and $Q = y$, so $\dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y} = 0 - 0 = 0$.</p>
+    <p class="muted">Keep this field in mind: in a few slides we will find that its <em>flux</em> across the same circle is $2\pi$.</p>
+  </div>
+  <aside class="notes">
+    New slide (prototype suggestion). Show of hands or a poll for A–D before revealing.
+    The common wrong answer is C, from confusing circulation with flux.
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: quick check 2 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>In Example 7.1, suppose $C$ is traversed <strong>clockwise</strong> instead. What is
+    $\displaystyle\oint_C\left(y^2+\sin x^2\right)\mathrm{d}x+\left(\cos y^2-x\right)\mathrm{d}y$?</p>
+    <ol class="choices">
+      <li>$-2$</li>
+      <li>$2$</li>
+      <li>$0$</li>
+      <li>$-4$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: B.</strong> Reversing the direction of a line integral changes its sign. Green's theorem always
+    assumes anticlockwise, so use it as usual and then negate.</p>
+    <p class="muted">A ignores the direction. C and D have no route to them: if you got one, recheck $\partial Q/\partial x - \partial P/\partial y = -1-2y$.</p>
+  </div>
+  <aside class="notes">New slide. Orientation is the most common sign error on this topic.</aside>
+</section>
+
+<!-- ===================================================== NEW: Green and conservative fields -->
+<section class="denser">
+  <h3>Green's theorem and conservative fields (Lecture 6)</h3>
+  <div class="cols wide-left">
+    <div>
+      <p>If $\dfrac{\partial Q}{\partial x}=\dfrac{\partial P}{\partial y}$ at every point of $\mathcal{D}$, Green gives
+      $\displaystyle\oint_C P\,\mathrm{d}x+Q\,\mathrm{d}y=\iint_{\mathcal{D}}0\,\mathrm{d}x\,\mathrm{d}y=0.$
+      This is <strong>why</strong> the component test (curl $\mathbf{F}=\mathbf{0}$) of Lecture 6 works in the plane.</p>
+      <p class="fragment">Example 6.1 again: $\dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y}=2x-2y\neq0$, and the loop integral was $9\neq 0$. Example 7.3 gets the $9$ from Green.</p>
+      <div class="fragment box check">
+        <span class="box-title">Watch out: the vortex field</span>
+        <p>$\mathbf{F}=\dfrac{-y\,\mathbf{i}+x\,\mathbf{j}}{x^2+y^2}$ has $\dfrac{\partial Q}{\partial x}=\dfrac{\partial P}{\partial y}=\dfrac{y^2-x^2}{(x^2+y^2)^2}$ away from the origin.
+        But on the unit circle $\mathbf{F}=\mathbf{T}$, so the circulation is $2\pi$, not $0$.</p>
+        <p>No contradiction: $\mathbf{F}$ is undefined at the origin, which is <strong>inside</strong> $C$, so Green does not apply (checklist item 3).</p>
+      </div>
+    </div>
+    <figure>
+      <img src="figures/svg/L7-vortex.svg" style="height:300px;max-width:100%"
+           alt="Arrows of the vortex field circling the origin anticlockwise, with the unit circle C drawn on top. The origin is marked with an open circle labelled F undefined at the origin.">
+    </figure>
+  </div>
+  <aside class="notes">
+    New slide. Links Lecture 6 (component test, vortex field on the punctured plane) and Term 2 ($\oint\mathrm{d}z/z=2\pi i$).
+  </aside>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 7</h2>
+  <ul class="agenda">
+    <li class="done">Green's theorem</li>
+    <li class="current">Using Green's theorem to compute the flux and/or circulation of a vector field</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Circulation -->
+<section class="dense">
+  <span class="notes-ref">Notes §5.1</span>
+  <h3>Circulation: going <em>with</em> the flow</h3>
+  <div class="cols">
+    <div>
+      <p>Recall \(d\mathbf{r} = \mathbf{T}\,ds\), where \(\mathbf{T}\) is the unit tangent. So</p>
+      \[ \oint_C \mathbf{F}\cdot d\mathbf{r} \;=\; \oint_C \mathbf{F}\cdot\mathbf{T}\,ds \]
+      <ul>
+        <li class="fragment">\(\mathbf{F}\cdot\mathbf{T}\) is the part of \(\mathbf{F}\) that points <strong>along</strong> the curve.</li>
+        <li class="fragment">Think of \(\mathbf{F}\) as a current of water and walk once around \(C\) (anticlockwise).
+          <br>\(\mathbf{F}\cdot\mathbf{T} &gt; 0\) means the current helps you along.
+          <br>\(\mathbf{F}\cdot\mathbf{T} &lt; 0\) means it pushes against you.</li>
+        <li class="fragment">Adding this up all the way round gives the <strong>circulation</strong> of \(\mathbf{F}\) around \(C\), which measures how much the field <em>swirls around</em> the loop.</li>
+      </ul>
+      <p class="fragment">
+        <strong>Example:</strong> \(\mathbf{F}=\left( -y,\,x\right)\) on the unit circle.
+        Here \(\mathbf{F}=\mathbf{T}\), so \(\mathbf{F}\cdot\mathbf{T}=1\) and the circulation is \(\oint_C 1\,ds = 2\pi\).
+      </p>
+    </div>
+    <div>
+      <svg viewBox="0 0 300 300" width="100%" style="max-width:360px;" role="img"
+           aria-label="A circle C with unit tangent vectors T pointing anticlockwise around it; at one point a field vector F is drawn with a dashed line showing its component along T.">
+        <defs>
+          <marker id="circ-arrT" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#2a7fd4"/>
+          </marker>
+          <marker id="circ-arrF" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#b35f00"/>
+          </marker>
+        </defs>
+        <circle cx="150" cy="150" r="90" fill="none" stroke="#666" stroke-width="3"/>
+        <text x="150" y="160" font-size="20" fill="#555" text-anchor="middle" font-style="italic">C</text>
+        <line x1="240" y1="150" x2="240" y2="108" stroke="#2a7fd4" stroke-width="3" marker-end="url(#circ-arrT)"/>
+        <line x1="150" y1="60"  x2="108" y2="60"  stroke="#2a7fd4" stroke-width="3" marker-end="url(#circ-arrT)"/>
+        <line x1="60"  y1="150" x2="60"  y2="192" stroke="#2a7fd4" stroke-width="3" marker-end="url(#circ-arrT)"/>
+        <line x1="150" y1="240" x2="192" y2="240" stroke="#2a7fd4" stroke-width="3" marker-end="url(#circ-arrT)"/>
+        <line x1="213.6" y1="86.4" x2="183.9" y2="56.7" stroke="#2a7fd4" stroke-width="3" marker-end="url(#circ-arrT)"/>
+        <text x="168" y="48" font-size="18" fill="#2a7fd4" font-weight="bold">T</text>
+        <g class="fragment" data-fragment-index="0">
+          <line x1="213.6" y1="86.4" x2="163.6" y2="96.4" stroke="#b35f00" stroke-width="3" marker-end="url(#circ-arrF)"/>
+          <text x="140" y="104" font-size="18" fill="#b35f00" font-weight="bold">F</text>
+          <line x1="163.6" y1="96.4" x2="193.6" y2="66.4" stroke="#b35f00" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="213.6" cy="86.4" r="3.5" fill="#333"/>
+        </g>
+      </svg>
+      <p class="legend">
+        <span style="color:#2a7fd4;">■</span> unit tangent \(\mathbf{T}\) &nbsp;
+        <span style="color:#b35f00;">■</span> field \(\mathbf{F}\) (dashed: its part along \(\mathbf{T}\))
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Flux -->
+<section class="denser">
+  <span class="notes-ref">Notes §5.1</span>
+  <h3>Flux: flowing <em>across</em> the curve</h3>
+  <div class="cols">
+    <div>
+      <p>Swap the tangent \(\mathbf{T}\) for the <strong>outward unit normal</strong> \(\mathbf{n}\):</p>
+      \[ \text{Flux of } \mathbf{F} \text{ across } C \;=\; \oint_C \mathbf{F}\cdot\mathbf{n}\,ds \]
+      <ul>
+        <li class="fragment">\(\mathbf{F}\cdot\mathbf{n}\) is the part of \(\mathbf{F}\) that points <strong>straight out through</strong> the curve.</li>
+        <li class="fragment">Think of \(C\) as a fence in the water. Each small piece \(ds\) lets through roughly \(\mathbf{F}\cdot\mathbf{n}\,ds\) of water, counted <strong>outwards</strong>.</li>
+        <li class="fragment">Adding this up gives the <strong>net outflow</strong> through \(C\).
+          <br>Flux \(&gt; 0\): more leaves than enters. &nbsp; Flux \(&lt; 0\): more enters than leaves.</li>
+      </ul>
+      <p class="fragment">
+        <strong>Computing it:</strong> going anticlockwise, \(\mathbf{T}\,ds = \left( dx,\,dy\right)\).
+        Rotating by \(90^\circ\) clockwise gives \(\mathbf{n}\,ds = \left( dy,\,-dx\right)\). So for \(\mathbf{F}=\left( P,Q\right)\),
+        \[ \oint_C \mathbf{F}\cdot\mathbf{n}\,ds = \oint_C P\,dy - Q\,dx
+           \qquad\text{vs.}\qquad
+           \oint_C \mathbf{F}\cdot d\mathbf{r} = \oint_C P\,dx + Q\,dy \]
+      </p>
+      <p class="fragment">
+        <strong>Example:</strong> \(\mathbf{F}=\left( x,\,y\right)\) on the unit circle points straight outwards, so \(\mathbf{F}=\mathbf{n}\) and the flux is \(2\pi\).
+      </p>
+    </div>
+    <div>
+      <svg viewBox="0 0 300 300" width="100%" style="max-width:360px;" role="img"
+           aria-label="A shaded disc bounded by circle C with outward unit normal vectors n; at one point a field vector F is drawn with a dashed line showing its component along n.">
+        <defs>
+          <marker id="flux-arrN" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#1f7a3a"/>
+          </marker>
+          <marker id="flux-arrF" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#b35f00"/>
+          </marker>
+        </defs>
+        <circle cx="150" cy="150" r="90" fill="#1f7a3a" fill-opacity="0.07" stroke="#666" stroke-width="3"/>
+        <text x="150" y="160" font-size="20" fill="#555" text-anchor="middle" font-style="italic">C</text>
+        <line x1="150" y1="60"  x2="150" y2="18"  stroke="#1f7a3a" stroke-width="3" marker-end="url(#flux-arrN)"/>
+        <line x1="60"  y1="150" x2="18"  y2="150" stroke="#1f7a3a" stroke-width="3" marker-end="url(#flux-arrN)"/>
+        <line x1="150" y1="240" x2="150" y2="282" stroke="#1f7a3a" stroke-width="3" marker-end="url(#flux-arrN)"/>
+        <line x1="213.6" y1="86.4"  x2="243.3" y2="56.7"  stroke="#1f7a3a" stroke-width="3" marker-end="url(#flux-arrN)"/>
+        <line x1="86.4"  y1="86.4"  x2="56.7"  y2="56.7"  stroke="#1f7a3a" stroke-width="3" marker-end="url(#flux-arrN)"/>
+        <line x1="86.4"  y1="213.6" x2="56.7"  y2="243.3" stroke="#1f7a3a" stroke-width="3" marker-end="url(#flux-arrN)"/>
+        <line x1="213.6" y1="213.6" x2="243.3" y2="243.3" stroke="#1f7a3a" stroke-width="3" marker-end="url(#flux-arrN)"/>
+        <line x1="240" y1="150" x2="282" y2="150" stroke="#1f7a3a" stroke-width="3" marker-end="url(#flux-arrN)"/>
+        <text x="252" y="50" font-size="18" fill="#1f7a3a" font-weight="bold">n</text>
+        <g class="fragment" data-fragment-index="0">
+          <line x1="240" y1="150" x2="270" y2="115" stroke="#b35f00" stroke-width="3" marker-end="url(#flux-arrF)"/>
+          <text x="274" y="110" font-size="18" fill="#b35f00" font-weight="bold">F</text>
+          <line x1="270" y1="115" x2="270" y2="150" stroke="#b35f00" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="240" cy="150" r="3.5" fill="#333"/>
+        </g>
+      </svg>
+      <p class="legend">
+        <span style="color:#1f7a3a;">■</span> outward normal \(\mathbf{n}\) &nbsp;
+        <span style="color:#b35f00;">■</span> field \(\mathbf{F}\) (dashed: its part along \(\mathbf{n}\))
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Green for flux -->
+<section class="denser">
+  <span class="notes-ref">Notes §5.1</span>
+  <h3>Green's theorem for flux</h3>
+  <p>Green's Theorem can be applied directly to compute the work done when $\mathbf{F}$ is a force field or
+  the circulation when $\mathbf{F}$ is a velocity field. However, to compute the flux, the formulation of the
+  theorem needs to be modified using the concept of outward normal or divergence.</p>
+  <div class="fragment">
+    <p>The flux is given by:</p>
+    \[
+     \oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s
+    \]
+  </div>
+  <div class="fragment">
+    <p><strong>To use Green's theorem we need to write $\mathbf{n}$ in terms of our parametrisation $\mathbf{r}$:</strong></p>
+    \[
+     \mathbf{n} = \frac{\mathbf{r'}}{||\mathbf{r}'||}\times\mathbf{k}
+     = \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
+     \frac{x'}{||\mathbf{r}'||}&\frac{y'}{||\mathbf{r}'||}&0\\
+     0&0&1
+     \end{vmatrix}
+     = \frac{1}{||\mathbf{r}'||}(y', -x', 0)
+    \]
+    <p>Here, $\displaystyle\frac{\mathbf{r}'}{||\mathbf{r}'||}$ is the unit tangent vector and $\mathbf{k} = (0,0,1)$</p>
+  </div>
+</section>
+
+<section>
+  <span class="notes-ref">Notes §5.1</span>
+  <h3>Green's theorem for flux (ctd)</h3>
+  <div class="box key">
+    <span class="box-title">Key result</span>
+    <p>Recalling $\displaystyle\mathrm{d}s = ||\mathbf{r}'||\,\mathrm{d}t$ gives</p>
+    \[
+     \oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s = \oint_C (F_1, F_2)\cdot \left(\frac{\mathrm{d}y}{\mathrm{d}t}, -\frac{\mathrm{d}x}{\mathrm{d}t}\right)\,\mathrm{d}t
+     = \oint_C\left(-F_2\right)\,\mathrm{d}x + \left(F_1\right)\,\mathrm{d}y
+    \]
+    <p>In the above setting $P = -F_2$ and $Q=F_1$ allows us to apply Green's theorem</p>
+  </div>
+  <div class="fragment box theorem">
+    <span class="box-title">Summary: the two forms of Green's theorem, for $\mathbf{F} = (F_1, F_2)$</span>
+    \[
+    \begin{align*}
+    \text{Circulation:}\quad \oint_C \mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s &= \iint_{\mathcal{D}} \left(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right)\mathrm{d}x\mathrm{d}y &&\text{(the curl, } (\nabla\times\mathbf{F})\cdot\mathbf{k})\\
+    \text{Flux:}\quad \oint_C \mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s &= \iint_{\mathcal{D}} \left(\frac{\partial F_1}{\partial x}+\frac{\partial F_2}{\partial y}\right)\mathrm{d}x\mathrm{d}y &&\text{(the divergence, } \nabla\cdot\mathbf{F})
+    \end{align*}
+    \]
+    <p class="small">Check with the Quick check field $\mathbf{F} = (x, y)$ on the unit disc: curl $= 0$ and div $= 2$, so circulation $= 0$ and flux $= 2\times\pi = 2\pi$. The flux form returns in Lecture 9 as the 2D divergence theorem.</p>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: quick check 3 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>Let $\mathbf{F}=x^2\,\mathbf{i}+y\,\mathbf{j}$ and let $C$ be the boundary of the unit square $[0,1]\times[0,1]$.
+    What is the outward flux $\displaystyle\oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s$?</p>
+    <ol class="choices">
+      <li>$0$</li>
+      <li>$1$</li>
+      <li>$2$</li>
+      <li>$\tfrac32$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: C.</strong> Flux uses the divergence: $\dfrac{\partial F_1}{\partial x}+\dfrac{\partial F_2}{\partial y}=2x+1$, and
+    $\displaystyle\int_0^1\!\!\int_0^1(2x+1)\,\mathrm{d}x\,\mathrm{d}y=1+1=2$.</p>
+    <p class="muted">A uses the circulation form ($\partial F_2/\partial x-\partial F_1/\partial y=0$). B drops the $+1$. D integrates $2x$ as $x$.</p>
+  </div>
+  <aside class="notes">New slide. Problem Sheet 7 has no flux-form question, so this is students' only practice of it so far.</aside>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 7</h2>
+  <ul class="agenda">
+    <li class="done">Green's theorem</li>
+    <li class="done">Using Green's theorem to compute the flux and/or circulation of a vector field</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Example 7.2 (vertical stack) -->
+<section>
+  <section class="denser">
+    <span class="notes-ref">Notes §5.1</span>
+    <div class="cols wide-left">
+      <div>
+        <div class="box example">
+          <span class="box-title">Example 7.2</span>
+          <p>Find the anticlockwise circulation and outward flux of the field</p>
+          \[
+          \mathbf{F} = xy\mathbf{i}+y^2\mathbf{j}
+          \]
+          <p>around and over the boundary of the region enclosed by the curves $y=x^2$ and $y=x$ in the first quadrant</p>
         </div>
+        <div class="fragment">
+          <span class="solution-label">Solution</span>
+          <p><strong>Circulation:</strong> We have $\mathbf{F} = (xy, y^2)$ so that </p>
+          \[
+           P(x,y) = xy\quad\text{and}\quad Q(x,y) = y^2
+          \]
+          <p>with respective partial derivatives:</p>
+          \[
+          \frac{\partial Q}{\partial x} = 0 \quad\text{and}\quad\frac{\partial P}{\partial y} = x
+          \]
+          <p class="fragment"><strong>We are now in a position to implement Green's theorem</strong></p>
         </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+      </div>
+      <figure class="fragment" data-fragment-index="0">
+        <img src="figures/svg/L7-ex72-region.svg"
+             alt="The region D between the parabola y = x squared (below) and the line y = x (above) for x from 0 to 1. Its boundary C runs along the parabola from (0,0) to (1,1) and back along the line, anticlockwise.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 7.2 (ctd)</h3>
+    <p>We need to compute the integral:</p>
+    \[
+     \begin{align*}
+      \oint_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \oint_C F_1\,\mathrm{d}x+ F_2\,\mathrm{d}y\\
+      &= \oint_C \left(xy\right)\,\mathrm{d}x+\left(y^2\right)\,\mathrm{d}y\\
+      &= \int_0^1\int_{y=x^2}^{y=x} \left(\frac{\partial}{\partial x}\left(y^2\right) - \frac{\partial}{\partial y}\left(xy\right)\right)\,\mathrm{d}y\mathrm{d}x \\
+      &= \int_0^1\int_{y=x^2}^{y=x}\left(-x\right)\,\mathrm{d}y\mathrm{d}x = \int_0^1\bigg[-xy\bigg]_{x^2}^{x}\,\mathrm{d}x\\
+      &=\int_0^1 \left(-x^2+x^3\right)\,\mathrm{d}x = \bigg[-\frac{1}{3}x^3+\frac{1}{4}x^4\bigg]_0^1 = \answer{-\frac{1}{12}}
+     \end{align*}
+    \]
+  </section>
+
+  <section>
+    <h3>Example 7.2 (ctd): check the circulation directly</h3>
+    <p>The boundary has two pieces, both traversed anticlockwise (see the figure two slides back).</p>
+    <div class="box key">
+      <span class="box-title">Check it directly</span>
+      <p>Along $y=x^2$ from $(0,0)$ to $(1,1)$: $\mathrm{d}y=2x\,\mathrm{d}x$, so $\displaystyle\int_0^1\left(x^3+2x^5\right)\mathrm{d}x=\tfrac14+\tfrac13=\tfrac{7}{12}$.
+      Back along $y=x$: $\displaystyle\int_1^0 2x^2\,\mathrm{d}x=-\tfrac23$. Total $\tfrac{7}{12}-\tfrac{8}{12}=-\tfrac{1}{12}$ ✓</p>
+    </div>
+    <p class="fragment">Two line integrals and a substitution each time, against one double integral. For a region with more edges, or a harder integrand, Green wins by more.</p>
+    <aside class="notes">New slide. Optional if time is short.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 7.2 (ctd)</h3>
+    <p><strong>Flux:</strong> For the flux equation we have that</p>
+    \[
+     P(x,y) = -F_2 = -y^2\quad\text{and}\quad Q(x,y) = F_1 = xy
+    \]
+    <p>So that</p>
+    \[
+     \oint_C \mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s = \oint_C \left(-y^2\right)\,\mathrm{d}x+\left(xy\right)\,\mathrm{d}y
+    \]
+    <div class="fragment">
+      <p>Computing the partial derivatives gives:</p>
+      \[
+       \frac{\partial Q}{\partial x} = y\quad\text{and}\quad \frac{\partial P}{\partial y} = -2y
+      \]
+    </div>
+    <div class="fragment">
+      <p>And so by Green's theorem</p>
+      \[
+       \begin{align*}
+       \oint_C \mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s&=\int_0^1\int_{y=x^2}^{y=x}\left(3y\right)\,\mathrm{d}y\mathrm{d}x
+       = \int_0^1\left[\frac{3}{2}y^2\right]_{x^2}^x\,\mathrm{d}x\\
+       &=\int_0^1 \frac{3}{2}\left(x^2-x^4\right)\,\mathrm{d}x = \frac{3}{2}\bigg[\frac{1}{3}x^3-\frac{1}{5}x^5\bigg]_0^1
+       = \answer{\frac{1}{5}}
+       \end{align*}
+      \]
+    </div>
+  </section>
+
+</section>
+
+<!-- ===================================================== Example 7.3 (vertical stack) -->
+<section>
+  <section class="denser">
+    <span class="notes-ref">Notes §5.1</span>
+    <div class="cols wide-left">
+      <div>
+        <div class="box example">
+          <span class="box-title">Example 7.3</span>
+          <p>Let</p>
+          \[
+          \mathbf{F} = \left(y^2-x^2\right)\mathbf{i}+\left(x^2+y^2\right)\mathbf{j}
+          \]
+          <p> and let $C$ be the boundary of the region $\mathcal{D}$ in the first quadrant bounded by the triangle
+          $y=0$, $x=3$ and $y=x$, oriented anticlockwise.</p>
+          <p>(a) Sketch the region $\mathcal{D}$</p>
+          <p>(b) Evaluate $\displaystyle \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$ using Green's theorem</p>
+        </div>
+        <div class="fragment">
+          <span class="solution-label">Solution</span>
+          <p>We begin by drawing the region $\mathcal{D}$</p>
+          <p>Here</p>
+          \[
+          \answer{P(x,y) = y^2-x^2 \quad\text{and}\quad Q(x,y) = x^2+y^2}
+          \]
+        </div>
+      </div>
+      <figure class="fragment" data-fragment-index="0">
+        <img src="figures/svg/L7-ex73-triangle.svg"
+             alt="The triangle D with vertices (0,0), (3,0) and (3,3). Its boundary C is made of C1 along y = 0, C2 along x = 3 and C3 along y = x, traversed anticlockwise.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="denser">
+    <h3>Example 7.3 (ctd)</h3>
+    <p>Thus</p>
+    \[
+    \frac{\partial Q}{\partial x} = 2x \quad\text{and}\quad\frac{\partial P}{\partial y} = 2y
+    \]
+    <div class="fragment">
+      <p>And so by Green's theorem we have</p>
+      \[
+      \begin{align*}
+      \oint_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \iint_\mathcal{D}\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y\\
+      &=\int_0^3\int_0^{y=x}\left(2x-2y\right)\,\mathrm{d}y\mathrm{d}x	\\
+      &=\int_0^3\bigg[ 2xy-y^2\bigg]_0^x\,\mathrm{d}x = \int_0^3\left(2x^2-x^2\right)\,\mathrm{d}x\\
+      &=\int_0^3 x^2\,\mathrm{d}x = \left[\frac{1}{3}x^3\right]_0^3 = \answer{9}
+      \end{align*}
+      \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Why use Green?</span>
+      <p>This is Example 6.1 again. In Lecture 6 we parametrised three edges and computed three line integrals;
+      Green's theorem gives the same $9$ from one double integral.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: areas -->
+<section class="dense">
+  <h3>Bonus: areas from line integrals</h3>
+  <p>Choose $P$ and $Q$ with $\dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y}=1$. Then Green gives $\displaystyle\oint_C P\,\mathrm{d}x+Q\,\mathrm{d}y=\iint_{\mathcal{D}}1\,\mathrm{d}A=\text{area of }\mathcal{D}$.
+  With $P=-\tfrac12 y$, $Q=\tfrac12 x$:</p>
+  \[
+    \text{Area}(\mathcal{D}) = \answer{\frac12\oint_C \left(x\,\mathrm{d}y-y\,\mathrm{d}x\right)}
+  \]
+  <div class="fragment">
+    <p><strong>Example: the ellipse</strong> $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$. Take $\mathbf{r}(t)=(a\cos t,\,b\sin t)$, $t\in[0,2\pi]$ (anticlockwise). Then</p>
+    \[
+      x\,\mathrm{d}y-y\,\mathrm{d}x = \left(ab\cos^2 t+ab\sin^2 t\right)\mathrm{d}t = ab\,\mathrm{d}t,
+      \qquad \text{Area} = \frac12\int_0^{2\pi} ab\,\mathrm{d}t = \pi ab.
+    \]
+    <p class="small muted">Check: $a=b=r$ gives $\pi r^2$ ✓. A <em>planimeter</em>, an instrument that measures an area by tracing its boundary, works on exactly this principle.</p>
+  </div>
+  <aside class="notes">New, optional slide. Not on Problem Sheet 7.</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Using Green on a curve that is not closed, or on a clockwise curve without changing the sign.</li>
+        <li>Computing $\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}$ (the wrong way round), or $\dfrac{\partial P}{\partial x}$ instead of $\dfrac{\partial P}{\partial y}$.</li>
+        <li>Using Green when $\mathbf{F}$ is undefined inside $C$ (the vortex field).</li>
+        <li>Using the circulation form for a flux question. For flux, $P=-F_2$ and $Q=F_1$: the integrand is the divergence.</li>
+        <li>Wrong limits for $\mathcal{D}$. In Example 7.2, $y$ runs from $x^2$ (below) to $x$ (above).</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Sketch $\mathcal{D}$ and mark the direction of $C$ before anything else.</li>
+        <li>If the integrand is a constant $k$, the answer is $k\times$ area.</li>
+        <li>If $\partial Q/\partial x=\partial P/\partial y$ on a region with no holes, the answer must be $0$.</li>
+        <li>Does the sign match the picture? Positive circulation: $\mathbf{F}$ mostly helps you round. Positive flux: net outflow.</li>
+        <li>For a small example, check one edge (or all of them) directly, as for Example 7.2.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 7 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Green's theorem</li>
+        <li>Using Green's theorem to compute the flux and/or circulation of a vector field</li>
+      </ul>
+    </li>
+    <li>After this lecture you should be able to
+      <ul>
+        <li>State Green's Theorem and identify the conditions under which it can be applied to a
+        vector field over a planar region.</li>
+        <li>Apply Green's Theorem to transform a line integral into a double integral, and vice versa,
+        to simplify calculations.</li>
+        <li>Evaluate line integrals over closed curves by using the double integral form of Green's Theorem</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 7, Q1–Q2 · Read: Notes §5.1</p>
+  <aside class="notes">The "you should be able to" items are unchanged from the original. None of today's examples or quick checks reuses a Sheet 7 question.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer: replaces \color{red}{\boxed{\color{white}{...}}}
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-

@@ -1,435 +1,936 @@
 <!DOCTYPE html>
-<html>
+<!--
+  PROTOTYPE restyle of AC1L10.html (Lecture 10: Stokes' theorem), December 2026.
+  The original AC1L10.html is unchanged.
+
+  As in the Lecture 8 and 9 prototypes, this version adds teaching material (marked NEW in the comments).
+  NEW: the wind simulation from Lecture 9 is reused with its curl button switched on, as the comment
+  in AC1L9.html suggested ("For the Stokes lecture, uncomment").
+
+  Corrections to the original content (please check):
+    1. Ex 10.1: dr/dt = (-3 sin t, 3 cos t, 0); the original had -sin t in the first component.
+       The integrand -9 sin²t + 36 cos²t and the answer 27π were already correct.
+    2. Ex 10.2: the j-component of r_θ × r_φ is -9 sin²φ sin θ (the sign was +). Answer unchanged.
+    3. The theorem box was numbered "Theorem 9.1"; now Theorem 10.1.
+    4. Intro: "Gauss generalised this result" (a slip from Lecture 9) now refers to Stokes.
+    5. Intro: Stokes relates the line integral of F to the surface integral of curl F (it said "of F").
+    6. "Stoke's" corrected to "Stokes'" throughout.
+    7. Ex 10.2: stray "&" removed from the curl determinant; f = x²+y²+z² stated for n = ∇f/|∇f|.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 10: Stokes' theorem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
+  <!-- Wind simulation and pen (from AC1L9.html), restyled for the light theme -->
+  <style>
+    .wx-sim { position: relative; width: 720px; height: 340px; margin: 0; touch-action: none; }
+    .wx-sim canvas { position: absolute; left: 0; top: 0; border-radius: 8px; }
+    .reveal .wx-controls { font-size: 20px; margin-top: 10px; }
+    .reveal .wx-controls button {
+      font: inherit; padding: 3px 12px; margin: 0 3px; border-radius: 6px;
+      border: 1px solid var(--ac-accent, #0b4f8a); background: #fff; color: var(--ac-accent, #0b4f8a); cursor: pointer;
+    }
+    .reveal .wx-controls button.on { background: var(--ac-accent, #0b4f8a); color: #fff; }
+    .reveal .wx-readout { font-size: 22px; margin-top: 10px; }
+    .reveal .wx-readout b { color: var(--ac-accent, #0b4f8a); display: inline-block; min-width: 4.5em; }
+    .wx-legend { position: absolute; left: 8px; bottom: 8px; z-index: 3; pointer-events: none;
+                 font-size: 13px; padding: 2px 7px; border-radius: 5px; background: rgba(0,0,0,0.6); color: #ddd; }
+    .wx-swatch { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin: 0 3px 0 10px; }
+    /* Full-screen live map behind the map slides */
+    .wx-bgmap { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; border: 0; z-index: 0; visibility: hidden; }
+    .reveal { z-index: 1; }
+    html.wx-map-on .wx-bgmap.active { visibility: visible; }
+    html.wx-map-on body, html.wx-map-on .reveal-viewport, html.wx-map-on .reveal,
+    html.wx-map-on .reveal .backgrounds, html.wx-map-on .reveal .slide-background { background: transparent !important; }
+    html.wx-map-on .reveal, html.wx-map-on .reveal .slides { pointer-events: none; }
+    html.wx-map-on .reveal .controls, html.wx-map-on .reveal .progress, html.wx-map-on .wx-box { pointer-events: auto; }
+    html.wx-map-on .reveal .slide-number { color: #fff; }
+    .reveal .wx-box {
+      width: 36%; padding: 14px 20px; border-radius: 10px;
+      background: rgba(15, 25, 35, 0.80); color: #fff; line-height: 1.3;
+    }
+    .reveal .wx-box h3 { margin: 0 0 8px; color: #fff; font-size: 34px; }
+    .reveal .wx-box p, .reveal .wx-box li { font-size: 21px; margin: 6px 0; color: #fff; }
+    .reveal .wx-box ul { margin: 0 0 0 1em; }
+    .reveal .wx-box .wx-q { color: #ffd166; }
+    .reveal .wx-box .wx-hint { font-size: 14px; opacity: 0.7; margin-top: 10px; }
+    #wx-ink { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 50; pointer-events: none; }
+    #wx-ink.drawing { pointer-events: auto; cursor: crosshair; }
+    #wx-pen-badge {
+      position: fixed; right: 14px; bottom: 50px; z-index: 51; display: none;
+      font: 14px/1.2 sans-serif; padding: 6px 10px; border-radius: 6px; background: rgba(0,0,0,0.75); color: #fff;
+    }
+  </style>
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <section>
-	<h1>Advanced Calculus</h1>
-    <h2>Lecture 10</h2>
-    <p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-    <p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	<!-- ################################################### -->
-    <!-- ################################################### -->			
-	<section align="left">
-	<h1>Advanced Calculus L10</h1>
-	<br>
-	<ul>						
-		<li style="color:#00FF00">Integral theorems in 3 dimensions</li>
-		<br>
-		<li>Stoke's theorem</li>								
-		<br>
-		<li>Connections to Green's theorem in the plane</li>								
-	</ul>
-	</section>		
-	
-	<section  align="left">		
-	<p>The two primary integral theorems in three dimensions are <b>Gauss's Divergence Theorem</b> 
-	and <b>Stokes' Theorem</b>. These theorems relate integrals over a region to integrals over its boundary, 
-	generalising the one-dimensional <b>Fundamental Theorem of Vector Calculus</b>.</p>
-	
-	<p>In this lecture we consider <b style="color:#00FF00">Stoke's Theorem</b>, which incidentally we have already seen the 2-D version of!</p>
-	
-	<span class="fragment fade-in">
-	<img style="margin:25px;padding:0px"				
-				height="275"					
-				src="figures/StokesTheorem.png">
-	<p>Stoke's theorem applies to a piece of surface $S$ with a boundary curve $C$ and relates the line integral of a field $\mathbf{F}$
-	on $C$ to the surface integral of $\mathbf{F}$ on $S$</p>
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 10: Stokes' theorem</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    Students find the integral theorems hard. The NEW slides (big picture, wind simulation, what curl measures,
+    orientation, takeaways, which theorem, quick checks, common mistakes) can be skipped if time is short.
+  </aside>
+</section>
 
-	</span>
-	
-	<p class="fragment fade-in" style="color:#00FF00">Gauss generalised this result to three dimensions as we shall see ...</p>
-	</section>
-	
-	<section align="left">
-	<h1>Advanced Calculus L10</h1>
-	<br>
-	<ul>						
-		<li>Integral theorems in 3 dimensions</li>
-		<br>
-		<li style="color:#00FF00">Stoke's theorem</li>								
-		<br>
-		<li>Connections to Green's theorem in the plane</li>
-	</ul>
-	</section>		
-				
-	<section  align="left">	
-<textBox touch-action="none" >
-	<boxTitle>
-		<h3>Theorem 9.1 (Stoke's Theorem)</h3>
-	</boxTitle>			
-	<p>Let $S$ be a smooth two-dimensional surface in $\mathbb{R}^3$ with boundary $\partial S$ a piecewise smooth closed curve. Let $\mathbf{F}$ be any smooth vector field </p>
-	\[
-	\mathbf{F} = M(x,y,z)\mathbf{i}+N(x,y,z)\mathbf{j}+P(x,y,z)\mathbf{k}
-	\]
-	<p>defined on $S$. Then</p>
-	\[
-	\iint_S \left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma = \oint_{\partial S} \mathbf{F}\cdot\mathrm{d}\mathbf{r}
-	\]
-	<p></p>
-	</textBox>
-	
-	<span class="fragment fade-in">
-	<p><b>Note:</b></p>
-	<ol>
-		<li>If the vector field is curl free on $S$ then the LHS vanishes</li>
-		<li>As we shall see later on, Stoke's theorem naturally extends the circulation version of Green's 
-		theorem to 3 dimensions</li>
-	</ol>
-	</span>		
-	</section>	
-	
-	<section>
-		<section  align="left">	
-		<h3>Example 10.1</h3>
-		<p>Let $S$ be the part of the ellipsoid $\displaystyle 3x^2+3y^2+z^2=28$ lying above the plane $z=1$,
-		and $\mathbf{n}$ represent the normal to the surface $S$ with positive $z$ component. Let</p>
-		\[
-			\mathbf{F} = yz^2\mathbf{i} + 4xz\mathbf{j} + x^2yz\mathbf{k}
-		\]
-		<p>Apply Stoke's theorem to evaluate the surface integral</p>
-		\[
-			I = \iint_S \left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma
-		\]
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>By Stoke's theorem we have that</p>
-		\[
-			I = \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}
-		\]
-		
-		<p>We need a parametrisation of the bounding curve $C$ ...</p>
-		</span>
-		</section>
-		
-		<section  align="left">	
-		<span style="font-size:25.5px">
-		<h3>Example 10.1 (ctd)</h3>
-		<p>The curve $C$ is given by the intersection of the plane $z=1$ and the ellipsoid, <em>i.e.</em></p>
-		\[
-			3x^2+3y^2+1^2=28 \implies x^2+y^2=9, \quad z = 1
-		\]
-		<p>That is, the curve $C$ is the circle of radius 3 centred at the origin lying in the plane $z=1$</p>
-		<span class="fragment fade-in">
-		<p>We can parametrise this curve using cylindrical coordinates</p>
-		\[
-			\mathbf{r}(t) = (3\cos{t}, 3\sin{t}, 1),\quad t\in[0,2\pi]
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>Differentiating our parametrisation gives</p>
-		\[
-			\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t} = (-\sin{t}, 3\cos{t}, 0)
-		\]
-		<p>and since $\displaystyle\mathbf{F}(\mathbf{r}(t)) = (3\sin{t}, 12\cos{t},27\cos^2{t}\sin{t})$ we have</p>
-		\[
-		\begin{align*}
-		 \mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t\\
-		 &= (3\sin{t}, 12\cos{t},27\cos^2{t}\sin{t})\cdot(-\sin{t}, 3\cos{t}, 0)\\ 
-		 &= \color{red}{\boxed{\color{white}{-9\sin^2{t}+36\cos^2{t}}}}
-		 \end{align*}
-		\]
-		</span>
-		</span>
-		<img style="margin:25px;padding:0px;position:absolute;top:250px;left:750px"				
-				height="300"					
-				src="figures/Ex10p1EllipsoidPlane.png">
-		</section>
-		
-		<section  align="left">	
-		<h3>Example 10.1 (ctd)</h3>
-		<p>Thus we need to compute the integral</p>
-		\[
-		 \begin{align*}
-		 I = \oint_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \int_0^{2\pi} \left(-9\sin^2{t}+36\cos^2{t}\right)\,\mathrm{d}t\\
-		 &=\int_0^{2\pi} \left(45\cos^2{t} - 9\right)\,\mathrm{d}t
-		 \end{align*}
-		\]
-		<span class="fragment fade-in">
-		<p>Recalling that</p>
-		\[
-		\cos^2{t} = \frac{\cos{2t}+1}{2}
-		\]
-		<p>we can solve as </p>
-		\[
-		 \begin{align*}
-		  I &= \int_0^{2\pi} \left(\frac{45}{2}\left(\cos{2t}+1\right) - 9\right)\,\mathrm{d}t\\
-			&= \left[\frac{45}{4}\sin{2t}+\frac{45}{2}t-9t\right]_0^{2\pi} = \color{red}{\boxed{\color{white}{27\pi}}}
-		 \end{align*}
-		\]
-		</span>
-		</section>
-		
-	</section>
-	
-	<section>
-		<section  align="left">	
-		<h3>Example 10.2</h3>
-		<p>Using Stoke's theorem, show that the circulation of the field</p>
-		\[
-			\mathbf{F} = y\mathbf{i}-x\mathbf{j}
-		\]
-		<p>around the curve $C: x^2+y^2=9$ bounding the hemisphere</p>
-		\[
-			x^2+y^2+z^2=9, \quad z\geq 0
-		\]
-		<p>is given by</p>
-		\[
-		\oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} = -18\pi
-		\]
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>Stoke's theorem gives</p>
-		\[
-		\oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} = \iint_S\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma
-		\]
-		<p>We need to compute the surface integral ...</p>
-		</span>
-		</section>
-		
-		<section  align="left">	
-		<h3>Example 10.2 (ctd)</h3>
-		<p>A spherical coordinate representation of the hemisphere is</p>
-		\[
-		 \mathbf{r}(\theta, \phi) = (3\cos\theta\sin\phi, 3\sin\theta\sin\phi, 3\cos\phi),\quad\theta\in[0,2\pi),~ \phi\in[0,\pi/2]
-		\]
-		<p>and so</p>
-		\[
-		\begin{align*}
-		\mathbf{r}_\theta\times\mathbf{r}_\phi &= 
-		\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
-		-3\sin\theta\sin\phi&3\cos\theta\sin\phi&0\\
-		3\cos\theta\cos\phi&3\sin\theta\cos\phi&-3\sin\phi
-		\end{vmatrix}\\ 
-		&= (-9\cos\theta\sin^2\phi, 9\sin^2\phi\sin\theta, -9\sin\phi\cos\phi)
-		\end{align*}
-		\]
-		<span class="fragment fade-in">
-		<p>So that</p>
-		\[
-		||\mathbf{r}_\theta\times\mathbf{r}_\phi|| = 9\sin\phi \qquad\text{(Exercise!!!)}
-		\]
-		<p>Giving the surface element:</p>
-		\[
-		\mathrm{d}\sigma = ||\mathbf{r}_\theta\times\mathbf{r}_\phi||\,\mathrm{d}\theta\mathrm{d}\phi 
-		= \color{red}{\boxed{\color{white}{9\sin\phi\,\mathrm{d}\theta\mathrm{d}\phi}}}
-		\]
-		</span>
-		</section>
-		
-		<section  align="left">	
-		<span style="font-size:22.5px">
-		<h3>Example 10.2 (ctd)</h3>
-		<p>We need to compute</p>
-		\[		
-		\iint_S\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma = 
-		\int_0^{\pi/2}\int_0^{2\pi} \left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\left(9\sin\phi\right)\mathrm{d}\theta\mathrm{d}\phi
-		\]
-		<span class="fragment fade-in">
-		<p>The cross product term is</p>
-		\[
-			\nabla\times\mathbf{F} = 
-			\begin{vmatrix}
-			\mathbf{i}&\mathbf{j}&\mathbf{k}\\
-			\partial/\partial x&\partial/\partial y&\partial/\partial z&\\
-			y&-x&0
-			\end{vmatrix} = (0, 0, -2)
-		\]
-		<p>and the unit normal is</p>
-		\[
-		\mathbf{n} = \frac{\nabla f}{||\nabla f||} = \frac{1}{\sqrt{x^2+y^2+z^2}}(x,y,z) = \frac{1}{3}(x, y, z)
-		\]		
-		</span>
-		<span class="fragment fade-in">
-		<p>So that</p>
-		\[
-		\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n} = (0, 0, -2)\cdot\frac{1}{3}(x, y, z) = -\frac{2}{3}z
-		\]
-		<p>Or in spherical coordinates</p>
-		\[
-		 \color{red}{\boxed{\color{white}{\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n} = -2\cos\phi}}}
-		\]
-		</span>
-		</span>
-		</section>
-		
-		<section  align="left">	
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 10</h2>
+  <ul class="agenda">
+    <li class="current">Integral theorems in 3 dimensions</li>
+    <li>Stokes' theorem</li>
+    <li>Connections to Green's theorem in the plane</li>
+  </ul>
+</section>
 
-		<h3>Example 10.2 (ctd)</h3>
-		<p>Putting this all together</p>
-		\[
-		\begin{align*}
-		\iint_S\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma &= 
-		\int_0^{\pi/2}\int_0^{2\pi}\left(-18\cos\phi\sin\phi\right)\,\mathrm{d}\theta\mathrm{d}\phi\\
-		&=\int_0^{\pi/2}\bigg[-18\theta\cos\phi\sin\phi\bigg]_0^{2\pi}\,\mathrm{d}\phi\\
-		&=-36\pi\int_0^{\pi/2}\cos\phi\sin\phi\,\mathrm{d}\phi\\
-		&= -36\pi\bigg[\frac{1}{2}\sin^2\phi\bigg]_0^{\pi/2} = \color{red}{\boxed{\color{white}{-18\pi}}}
-		\end{align*}
-		\]
-		<p>As required</p>
-		
-		</section>
-	</section>	
-	
-	
-	<section align="left">
-	<h1>Advanced Calculus L10</h1>
-	<br>
-	<ul>						
-		<li>Integral theorems in 3 dimensions</li>		
-		<br>
-		<li>Stoke's theorem</li>								
-		<br>
-		<li style="color:#00FF00">Connections to Green's theorem in the plane</li>
-	</ul>
-	</section>		
-				
-	<section>
-	<section  align="left">		
-	<p style="color:#00FF00">Stoke's theorem generalises the circulation version of Green's theorem.</p>
-	
-	<p>To see this, let us view a planar region $\mathcal{D}$ as a flat surface with $z=0$, and suppose that </p>
-	\[\mathbf{F} = (F_1, F_2, 0)\]
-	<p>is a vector field</p>
-	
-	<span class="fragment fade-in">
-	<p>If $C$ denotes the closed curve bounding the region $\mathcal{D}$ (also denoted $\partial\mathcal{D}$) then the 
-	line integral of $\mathbf{F}$ about $C$ is</p>
-	\[
-		\oint_{C}\mathbf{F}\cdot\mathrm{d}\mathbf{r} = \oint_C F_1\mathrm{d}x + F_2\mathrm{d}y
-	\]
-	</span>
-	
-	<span class="fragment fade-in">
-	<p>We can rewrite this using Green's theorem as</p>
-	\[
-		\oint_C F_1\mathrm{d}x + F_2\mathrm{d}y = \iint_{\mathcal{D}}\left(\partial F_2/\partial x - \partial F_1/\partial y\right)\,\mathrm{d}x\mathrm{d}y
-	\]
-	</span>
-	</section>	
-	
-	<section  align="left">		
-	<p>But the integrand in the RHS of Green's theorem is just the $\mathbf{k}$ component of the curl of $\mathbf{F}$, <em>i.e.
-	</em>
-	\[
-	\iint_{\mathcal{D}}\left(\partial F_2/\partial x - \partial F_1/\partial y\right)\,\mathrm{d}x\mathrm{d}y = 
-	\iint_\mathcal{D}\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{k}\,\mathrm{d}A 
-	\]
-	<p>where $\mathrm{d}A = \mathrm{d}x\mathrm{d}y$</p>
-	
-	<span class="fragment fade-in">
-	<p>Now, since our surface is 'flat' we have that $\mathbf{n}=\mathbf{k}$ giving the relation</p>
-	\[
-	\color{red}{\boxed{\color{white}{
-		\begin{align*}
-		\oint_{C}\mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \iint_\mathcal{D}\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{k}\,\mathrm{d}A \\
-		&= \iint_\mathcal{D}\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma  
-		\end{align*}
-		}}}
-	\]
-	
-	<p>In a planar domain the surface element and the area element are equal, <em>i.e.</em> $\mathrm{d}\sigma = \mathrm{d}A$</p>
-	
-	</span>
-	</section>
-	</section>
-						
-				
-	<section>
-	<h2 style="color:#00FF00">Lecture 10 Review</h2>
-	<br>
-					
-	<ul>						
-		<li>In this lecture we covered</li>
-		<ul>
-			<li>Integral theorems in 3 dimensions</li>
-			<li>Stoke's theorem</li>
-			<li>Connections to Green's theorem in the plane</li>
-		</ul><br>
-		<li>After this lecture you should be able to</li>
-		<ul> 			
-			<li>State Stokes' Theorem and apply it to transform a line integral around a 
-			closed loop into a surface integral over the surface it bounds.</li>							
-			<li>Explain how both theorems are three-dimensional generalisations of Green's Theorem 
-			in the plane, and use them to simplify complex integral calculations</li>
-		</ul><br>					
-	</ul>		
-	
-					
-	</section>					
-	<!-- ################################################### -->
-	<!-- ################################################### -->
+<!-- ===================================================== Intro -->
+<section>
+  <span class="notes-ref">Notes §5.3</span>
+  <h3>Integral theorems in 3 dimensions</h3>
+  <div class="cols wide-left">
+    <div>
+      <p>The two primary integral theorems in three dimensions are <strong>Gauss's Divergence Theorem</strong>
+      and <strong>Stokes' Theorem</strong>. These theorems relate integrals over a region to integrals over its boundary,
+      generalising the one-dimensional <strong>Fundamental Theorem of Vector Calculus</strong>.</p>
+      <p>In this lecture we consider <strong>Stokes' Theorem</strong>, which incidentally we have already seen the 2-D version of!</p>
+      <p class="fragment">Stokes' theorem applies to a piece of surface $S$ with a boundary curve $C$ and relates the line integral of a field $\mathbf{F}$
+      on $C$ to the surface integral of $\nabla\times\mathbf{F}$ on $S$</p>
+      <p class="fragment accent">Stokes' theorem generalises the circulation form of Green's theorem to surfaces in three dimensions, as we shall see ...</p>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <figure class="fragment" data-fragment-index="1">
+      <img src="figures/svg/L10-stokes.svg" style="max-height:330px"
+           alt="A curved surface S with unit normals n pointing up and outwards. Its boundary curve, the boundary of S, carries arrows going anticlockwise when seen from above.">
+    </figure>
+  </div>
+  <aside class="notes">
+    Corrected from the original: it said "Gauss generalised this result" (a slip from Lecture 9) and
+    "the surface integral of F" (it is the curl of F). The figure replaces StokesTheorem.png, which looks mirrored.
+  </aside>
+</section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
-        </div>
-        </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+<!-- ===================================================== NEW: big picture -->
+<section>
+  <h3>The big picture: Gauss and Stokes side by side</h3>
+  <table class="compare">
+    <tr><th></th><th>Divergence Theorem (Lecture 9)</th><th>Stokes' Theorem (today)</th></tr>
+    <tr><td>Region</td><td>a solid $\mathcal{D}$</td><td>a surface $S$ (with an edge)</td></tr>
+    <tr><td>Its boundary</td><td>a closed surface $S$</td><td>a closed curve $C=\partial S$</td></tr>
+    <tr><td>Derivative</td><td>$\nabla\cdot\mathbf{F}$, a scalar</td><td>$\nabla\times\mathbf{F}$, a vector</td></tr>
+    <tr><td>Boundary integral</td><td>flux $\displaystyle\iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma$</td><td>circulation $\displaystyle\oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$</td></tr>
+    <tr><td>Statement</td><td>$\displaystyle\iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V = \iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma$</td><td>$\displaystyle\iint_S(\nabla\times\mathbf{F})\cdot\mathbf{n}\,\mathrm{d}\sigma = \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$</td></tr>
+    <tr><td>Flat version</td><td>Green, divergence form</td><td>Green, circulation form</td></tr>
+  </table>
+  <p class="fragment accent">Same idea as before: integrate a derivative over a region, get what the field does on the boundary.</p>
+</section>
+
+<!-- ===================================================== NEW: wind simulation, curl mode -->
+<section>
+  <h3>Circulation in the wind</h3>
+  <div style="display:grid; grid-template-columns: 730px 1fr; gap: 1.2em; align-items: start;">
+    <div>
+      <div class="wx-sim" data-mode="curl"><div class="wx-legend"></div></div>
+      <div class="wx-controls">
+        <button data-set="wind">wind speed</button>
+        <button data-set="curl">curl</button>
+        &nbsp;&nbsp; radius <input class="wx-radius" type="range" min="3" max="60" value="30" style="vertical-align:middle">
+      </div>
+      <div class="wx-readout" data-show="flux" style="display:none">
+        $\oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s=$ <b class="wx-line"></b>
+        &nbsp;&nbsp;
+        $\iint_\mathcal{R}\nabla\cdot\mathbf{F}\,\mathrm{d}x\mathrm{d}y=$ <b class="wx-area"></b>
+      </div>
+      <div class="wx-readout" data-show="circ">
+        $\oint_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s=$ <b class="wx-line"></b>
+        &nbsp;&nbsp;
+        $\iint_\mathcal{R}(\nabla\times\mathbf{F})\cdot\mathbf{k}\,\mathrm{d}x\mathrm{d}y=$ <b class="wx-area"></b>
+      </div>
+    </div>
+    <div class="box check small">
+      <span class="box-title">Try this</span>
+      <ol>
+        <li>Put $C$ on the low (L). Is the circulation positive or negative? Then on the high (H).</li>
+        <li>Put $C$ on the <strong>edge</strong> of the jet. The air goes in straight lines, but is the circulation zero?</li>
+        <li>Shrink the radius: circulation $\div$ area tends to $(\nabla\times\mathbf{F})\cdot\mathbf{k}$ at the centre.</li>
+      </ol>
+      <p>The two numbers always agree: the circulation form of Green's theorem, which is Stokes' theorem for a flat surface.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    1. The low turns anticlockwise: positive circulation, red curl shading. The high turns clockwise: negative.
+    2. The jet: on its flanks the speed changes across the stream (shear), so a small paddle wheel would turn
+       even though the air goes straight. Curl is not the same as "the flow goes round in circles".
+       Centred exactly on the jet axis, the two flanks cancel.
+    3. Radius slider: the circulation shrinks with the area, and circulation/area tends to the curl at the centre.
+    The "wind speed" button shows the flow; the readout then switches to the flux form, as in Lecture 9.
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: what curl measures -->
+<section class="dense">
+  <span class="notes-ref">Notes §2.2, §5.3</span>
+  <h3>What $(\nabla\times\mathbf{F})\cdot\mathbf{n}$ measures, and why the theorem is true</h3>
+  <div class="box key">
+    <span class="box-title">Curl is circulation per unit area</span>
+    <p>For a tiny loop round a point $P$, in a plane with unit normal $\mathbf{n}$:
+    $\displaystyle\quad (\nabla\times\mathbf{F})(P)\cdot\mathbf{n} \approx \frac{\text{circulation round the loop}}{\text{area inside the loop}}.$</p>
+  </div>
+  <figure class="fragment">
+    <img src="figures/svg/L10-tiny-loops.svg" style="max-height:240px"
+         alt="A region split into six small squares, each with arrows going anticlockwise just inside its edges. On every inner edge two arrows point opposite ways and cancel; only the outer boundary is left.">
+  </figure>
+  <p class="fragment">Chop $S$ into tiny patches and add up their circulations: shared edges cancel, so $\iint_S(\nabla\times\mathbf{F})\cdot\mathbf{n}\,\mathrm{d}\sigma = \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$. <span class="muted">(Same argument as Lecture 9, with loops instead of boxes.)</span></p>
+  <aside class="notes">
+    The patches can sit on a curved surface: each tiny patch is almost flat, with its own normal n.
+    This is why only the edge of S matters, which leads to the "any surface with the same boundary" shortcut later.
+  </aside>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 10</h2>
+  <ul class="agenda">
+    <li class="done">Integral theorems in 3 dimensions</li>
+    <li class="current">Stokes' theorem</li>
+    <li>Connections to Green's theorem in the plane</li>
+  </ul>
+</section>
+
+<!-- ===================================================== NEW: George Gabriel Stokes -->
+<section class="denser">
+  <h3>Who was George Gabriel Stokes? (1819–1903)</h3>
+  <div class="cols wide-left">
+    <div>
+      <ul class="timeline">
+        <li><b>1819</b> Born on 13 August in Skreen, County Sligo, Ireland, the youngest of six children of the parish's Protestant minister.</li>
+        <li><b>1837</b> Enters Pembroke College, Cambridge.</li>
+        <li><b>1841</b> Graduates as Senior Wrangler and first Smith's Prizeman.</li>
+        <li><b>1845</b> Derives the equations of motion of a viscous fluid, now called the <strong>Navier–Stokes equations</strong>.</li>
+        <li><b>1849</b> Becomes Lucasian Professor of Mathematics at Cambridge, the chair once held by Newton.</li>
+        <li><b>1852</b> Names and explains <strong>fluorescence</strong>.</li>
+        <li><b>1854–90</b> Secretary of the Royal Society (1854–85), then its President (1885–90). He is also MP for Cambridge University (1887–92).</li>
+        <li><b>1903</b> Dies on 1 February in Cambridge.</li>
+      </ul>
+      <p class="small muted">Whose theorem? It first appears in a letter from William Thomson (later Lord Kelvin) to Stokes, dated 2 July 1850. This is the same Thomson who rescued Green's <em>Essay</em> (Lecture 7). Stokes set it as a question in the 1854 Smith's Prize examination at Cambridge, and his name stuck.</p>
+    </div>
+    <div>
+      <figure>
+        <img src="figures/Stokes1860s.jpg" style="max-height:300px"
+             alt="Black-and-white photograph of George Gabriel Stokes in the 1860s: a bearded man in a dark coat, head and shoulders.">
+        <figcaption>Stokes in the 1860s (public domain, via Wikimedia Commons)</figcaption>
+      </figure>
+      <div class="box key links">
+        <span class="box-title">Find out more</span>
+        <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Stokes/" target="_blank" rel="noopener">MacTutor biography of Stokes</a></p>
+        <p><a href="https://en.wikipedia.org/wiki/Stokes%27_theorem#History" target="_blank" rel="noopener">History of Stokes' theorem</a></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Optional slide (about 2 minutes). Facts checked against MacTutor (Stokes) and Wikipedia (Stokes' theorem,
+    History) in December 2026. A nice exam-related hook: the theorem became famous as an exam question.
+    The apostrophe: "Stokes' theorem" (his name is Stokes), not "Stoke's".
+  </aside>
+</section>
+
+<!-- ===================================================== Theorem -->
+<section>
+  <span class="notes-ref">Notes §5.3</span>
+  <div class="box theorem">
+    <span class="box-title">Theorem 10.1 (Stokes' Theorem)</span>
+    <p>Let $S$ be a smooth two-dimensional surface in $\mathbb{R}^3$ with boundary $\partial S$ a piecewise smooth closed curve. Let $\mathbf{F}$ be any smooth vector field</p>
+    \[
+      \mathbf{F} = M(x,y,z)\mathbf{i}+N(x,y,z)\mathbf{j}+P(x,y,z)\mathbf{k}
+    \]
+    <p>defined on $S$. Then</p>
+    \[
+      \iint_S \left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma = \oint_{\partial S} \mathbf{F}\cdot\mathrm{d}\mathbf{r}
+    \]
+  </div>
+  <div class="fragment">
+    <p><strong>Note:</strong></p>
+    <ol>
+      <li>If the vector field is curl free on $S$ then the LHS vanishes</li>
+      <li>As we shall see later on, Stokes' theorem naturally extends the circulation version of Green's
+      theorem to 3 dimensions</li>
+    </ol>
+  </div>
+  <aside class="notes">Renumbered: the original box said "Theorem 9.1".</aside>
+</section>
+
+<!-- ===================================================== NEW: orientation + checklist -->
+<section class="dense">
+  <span class="notes-ref">Notes §4.3.2, §5.3</span>
+  <h3>The one thing to get right: orientation</h3>
+  <div class="cols wide-left">
+    <div>
+      <div class="box key">
+        <span class="box-title">$\mathbf{n}$ and $C$ must match (Lecture 8)</span>
+        <p>Curl the fingers of your right hand along $C$: your thumb points along $\mathbf{n}$. Equivalently, walk along $C$ with your head pointing along $\mathbf{n}$: the surface is on your <strong>left</strong>.</p>
+        <p>For a surface "facing up" ($\mathbf{n}$ has a positive $\mathbf{k}$ component), $C$ goes <strong>anticlockwise seen from above</strong>.</p>
+      </div>
+      <div class="fragment box theorem">
+        <span class="box-title">Checklist</span>
+        <ol>
+          <li>$S$ must have an <strong>edge</strong> $C$. (A closed surface, such as a sphere, has none.)</li>
+          <li>Choose $\mathbf{n}$ and $C$'s direction to match. Wrong direction: the answer changes sign.</li>
+          <li>$\mathbf{F}$ must be smooth on all of $S$.</li>
+        </ol>
+      </div>
+    </div>
+    <figure>
+      <img src="figures/svg/L8-positive-orientation.svg" style="max-height:260px"
+           alt="A surface S with upward normals n and a positively oriented curve C on it, with a right-hand-rule icon: fingers along C, thumb along n.">
+    </figure>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>$S$ is the upper hemisphere $x^2+y^2+z^2=9$, $z\ge0$, with the <strong>outward</strong> normal. Its edge is the circle $x^2+y^2=9$, $z=0$. Seen from above, which way must $C$ go for Stokes' theorem?</p>
+    <ol class="choices">
+      <li>Anticlockwise</li>
+      <li>Clockwise</li>
+      <li>Either way: the answer is the same</li>
+      <li>Neither: a hemisphere has no edge</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> At the top the outward normal is $\mathbf{k}$, pointing up; with your thumb up, your fingers curl anticlockwise seen from above.</p>
+    <p class="muted">C is wrong: reversing $C$ changes the sign of the line integral. D confuses the hemisphere with the whole sphere. This is exactly the set-up of Example 10.2.</p>
+  </div>
+  <aside class="notes">Poll A–D. Common wrong answers: C, and D.</aside>
+</section>
+
+<!-- ===================================================== Example 10.1 (vertical stack) -->
+<section>
+  <section class="dense">
+    <span class="notes-ref">Notes §5.3</span>
+    <div class="cols wide-left">
+      <div class="box example">
+        <span class="box-title">Example 10.1</span>
+        <p>Let $S$ be the part of the ellipsoid $3x^2+3y^2+z^2=28$ lying above the plane $z=1$,
+        and $\mathbf{n}$ represent the normal to the surface $S$ with positive $z$ component. Let
+        $\mathbf{F} = yz^2\mathbf{i} + 4xz\mathbf{j} + x^2yz\mathbf{k}$.
+        Apply Stokes' theorem to evaluate the surface integral</p>
+        \[
+          I = \iint_S \left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma
+        \]
+      </div>
+      <figure>
+        <img src="figures/svg/L10-ellipsoid.svg" style="max-height:290px"
+             alt="The cap of the ellipsoid above z = 1, with upward normals, sitting on the circle x^2 + y^2 = 9 in the plane z = 1, which carries anticlockwise arrows. The flat disc inside the circle is shaded.">
+      </figure>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>By Stokes' theorem we have that $\displaystyle I = \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$.
+      We need a parametrisation of the bounding curve $C$ ...</p>
+    </div>
+    <aside class="notes">
+      Orientation first: n has positive z component, so C goes anticlockwise seen from above (t increasing below).
+    </aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 10.1 (ctd)</h3>
+    <p>The curve $C$ is given by the intersection of the plane $z=1$ and the ellipsoid, <em>i.e.</em></p>
+    \[
+      3x^2+3y^2+1^2=28 \implies x^2+y^2=9, \quad z = 1
+    \]
+    <p>That is, the curve $C$ is the circle of radius 3 centred at the origin lying in the plane $z=1$</p>
+    <div class="fragment">
+      <p>We can parametrise this curve using cylindrical coordinates</p>
+      \[
+        \mathbf{r}(t) = (3\cos{t}, 3\sin{t}, 1),\quad t\in[0,2\pi]
+      \]
+    </div>
+    <div class="fragment">
+      <p>Differentiating our parametrisation gives
+      $\displaystyle\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t} = (-3\sin{t}, 3\cos{t}, 0)$,
+      and since $\mathbf{F}(\mathbf{r}(t)) = (3\sin{t}, 12\cos{t},27\cos^2{t}\sin{t})$ we have</p>
+      \[
+      \begin{align*}
+       \mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t
+       = (3\sin{t}, 12\cos{t},27\cos^2{t}\sin{t})\cdot(-3\sin{t}, 3\cos{t}, 0)\,\mathrm{d}t
+       = \answer{\left(-9\sin^2{t}+36\cos^2{t}\right)\mathrm{d}t}
+       \end{align*}
+      \]
+    </div>
+    <aside class="notes">Corrected: the original had dr/dt = (−sin t, 3 cos t, 0); the first component is −3 sin t.</aside>
+  </section>
+
+  <section>
+    <h3>Example 10.1 (ctd)</h3>
+    <p>Thus we need to compute the integral</p>
+    \[
+     \begin{align*}
+     I = \oint_C \mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \int_0^{2\pi} \left(-9\sin^2{t}+36\cos^2{t}\right)\,\mathrm{d}t
+     =\int_0^{2\pi} \left(45\cos^2{t} - 9\right)\,\mathrm{d}t
+     \end{align*}
+    \]
+    <div class="fragment">
+      <p>Recalling that $\displaystyle\cos^2{t} = \frac{\cos{2t}+1}{2}$ we can solve as</p>
+      \[
+       \begin{align*}
+        I &= \int_0^{2\pi} \left(\frac{45}{2}\left(\cos{2t}+1\right) - 9\right)\,\mathrm{d}t
+        = \left[\frac{45}{4}\sin{2t}+\frac{45}{2}t-9t\right]_0^{2\pi} = \answer{27\pi}
+       \end{align*}
+      \]
+    </div>
+    <p class="fragment muted">Quicker: $\int_0^{2\pi}\sin^2t\,\mathrm{d}t = \int_0^{2\pi}\cos^2t\,\mathrm{d}t = \pi$, so $I = -9\pi+36\pi = 27\pi$.</p>
+  </section>
+
+  <section>
+    <h3>Example 10.1: what to take away</h3>
+    <div class="box theorem">
+      <span class="box-title">Shortcut: any surface with the same edge gives the same answer</span>
+      <p>Stokes' theorem only "sees" $C$. So replace the ellipsoid cap by the <strong>flat disc</strong> $x^2+y^2\le9$, $z=1$, with $\mathbf{n}=\mathbf{k}$:</p>
+      \[
+        \nabla\times\mathbf{F} = \left(x^2z-4x,\; 2yz-2xyz,\; 4z-z^2\right),\qquad
+        (\nabla\times\mathbf{F})\cdot\mathbf{k}\,\big|_{z=1} = 4-1 = 3,
+      \]
+      \[
+        I = \iint_{\text{disc}} 3\,\mathrm{d}A = 3\times 9\pi = 27\pi\ ✓
+      \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Choosing a route</span>
+      <p>Hard surface, simple edge: go to the <strong>line integral</strong>, or to a <strong>flat surface</strong> with the same edge. Hard edge, simple curl: go to a <strong>surface integral</strong>.</p>
+    </div>
+    <aside class="notes">
+      The flat-surface trick is the technique behind Sheet 8 Q4 and Sheet 7 Q6*; don't work those here.
+    </aside>
+  </section>
+</section>
+
+<!-- ===================================================== Example 10.2 (vertical stack) -->
+<section>
+  <section class="dense">
+    <span class="notes-ref">Notes §5.3</span>
+    <div class="cols wide-left">
+      <div class="box example">
+        <span class="box-title">Example 10.2</span>
+        <p>Using Stokes' theorem, show that the circulation of the field $\mathbf{F} = y\mathbf{i}-x\mathbf{j}$
+        around the curve $C: x^2+y^2=9$ bounding the hemisphere $x^2+y^2+z^2=9$, $z\geq 0$, is given by</p>
+        \[
+        \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} = -18\pi
+        \]
+      </div>
+      <figure>
+        <img src="figures/svg/L10-hemisphere.svg" style="max-height:280px"
+             alt="The upper hemisphere of radius 3 with outward normals. Its boundary circle has blue arrows going anticlockwise seen from above; orange arrows for F = y i - x j go round clockwise.">
+      </figure>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>Stokes' theorem gives</p>
+      \[
+      \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} = \iint_S\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma
+      \]
+      <p>We need to compute the surface integral ...</p>
+    </div>
+    <p class="fragment accent">Look at the picture first: $\mathbf{F}$ goes round clockwise and $C$ anticlockwise, so expect a <strong>negative</strong> answer.</p>
+  </section>
+
+  <section class="dense">
+    <h3>Example 10.2 (ctd)</h3>
+    <p>A spherical coordinate representation of the hemisphere is</p>
+    \[
+     \mathbf{r}(\theta, \phi) = (3\cos\theta\sin\phi, 3\sin\theta\sin\phi, 3\cos\phi),\quad\theta\in[0,2\pi),~ \phi\in[0,\pi/2]
+    \]
+    <p>and so</p>
+    \[
+    \begin{align*}
+    \mathbf{r}_\theta\times\mathbf{r}_\phi &=
+    \begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\
+    -3\sin\theta\sin\phi&3\cos\theta\sin\phi&0\\
+    3\cos\theta\cos\phi&3\sin\theta\cos\phi&-3\sin\phi
+    \end{vmatrix}
+    = (-9\cos\theta\sin^2\phi, -9\sin^2\phi\sin\theta, -9\sin\phi\cos\phi)
+    \end{align*}
+    \]
+    <div class="fragment">
+      <p>So that $\;||\mathbf{r}_\theta\times\mathbf{r}_\phi|| = 9\sin\phi\;$ (Exercise!!!), giving the surface element:</p>
+      \[
+      \mathrm{d}\sigma = ||\mathbf{r}_\theta\times\mathbf{r}_\phi||\,\mathrm{d}\theta\mathrm{d}\phi
+      = \answer{9\sin\phi\,\mathrm{d}\theta\mathrm{d}\phi}
+      \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Notice</span>
+      <p>$\mathbf{r}_\theta\times\mathbf{r}_\phi = -3\sin\phi\,\mathbf{r}$ points <strong>inwards</strong> (as in Lecture 8). That is why we use only its length here, and take the outward $\mathbf{n}$ separately on the next slide.</p>
+    </div>
+    <aside class="notes">Corrected: the j-component was +9 sin²φ sin θ in the original; it is −9 sin²φ sin θ.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 10.2 (ctd)</h3>
+    <p>We need to compute</p>
+    \[
+    \iint_S\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma =
+    \int_0^{\pi/2}\int_0^{2\pi} \left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\left(9\sin\phi\right)\mathrm{d}\theta\mathrm{d}\phi
+    \]
+    <div class="fragment">
+      <p>The cross product term is</p>
+      \[
+        \nabla\times\mathbf{F} =
+        \begin{vmatrix}
+        \mathbf{i}&\mathbf{j}&\mathbf{k}\\
+        \partial/\partial x&\partial/\partial y&\partial/\partial z\\
+        y&-x&0
+        \end{vmatrix} = (0, 0, -2)
+      \]
+      <p>and, with $f = x^2+y^2+z^2$, the unit normal is</p>
+      \[
+      \mathbf{n} = \frac{\nabla f}{||\nabla f||} = \frac{1}{\sqrt{x^2+y^2+z^2}}(x,y,z) = \frac{1}{3}(x, y, z)
+      \]
+    </div>
+    <div class="fragment">
+      <p>So that $\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n} = (0, 0, -2)\cdot\frac{1}{3}(x, y, z) = -\frac{2}{3}z$, or in spherical coordinates</p>
+      \[
+       \answer{\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n} = -2\cos\phi}
+      \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 10.2 (ctd)</h3>
+    <p>Putting this all together</p>
+    \[
+    \begin{align*}
+    \iint_S\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma &=
+    \int_0^{\pi/2}\int_0^{2\pi}\left(-18\cos\phi\sin\phi\right)\,\mathrm{d}\theta\mathrm{d}\phi\\
+    &=\int_0^{\pi/2}\bigg[-18\theta\cos\phi\sin\phi\bigg]_0^{2\pi}\,\mathrm{d}\phi\\
+    &=-36\pi\int_0^{\pi/2}\cos\phi\sin\phi\,\mathrm{d}\phi\\
+    &= -36\pi\bigg[\frac{1}{2}\sin^2\phi\bigg]_0^{\pi/2} = \answer{-18\pi}
+    \end{align*}
+    \]
+    <p>As required</p>
+    <div class="fragment box key">
+      <span class="box-title">Sanity check</span>
+      <p>Negative, as the picture predicted ✓. Practise the other side on <strong>Problem Sheet 7 Q5</strong>: compute $\oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$ directly and check that you get the same number.</p>
+    </div>
+    <aside class="notes">
+      Ex 10.2 is the surface half of Sheet 7 Q5 (same hemisphere, same field). Leave the line-integral half to the students.
+    </aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 10</h2>
+  <ul class="agenda">
+    <li class="done">Integral theorems in 3 dimensions</li>
+    <li class="done">Stokes' theorem</li>
+    <li class="current">Connections to Green's theorem in the plane</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Connection to Green (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §5.3</span>
+    <p class="accent">Stokes' theorem generalises the circulation version of Green's theorem.</p>
+    <p>To see this, let us view a planar region $\mathcal{D}$ as a flat surface with $z=0$, and suppose that
+    $\mathbf{F} = (F_1, F_2, 0)$ is a vector field</p>
+    <div class="fragment">
+      <p>If $C$ denotes the closed curve bounding the region $\mathcal{D}$ (also denoted $\partial\mathcal{D}$) then the
+      line integral of $\mathbf{F}$ about $C$ is</p>
+      \[
+        \oint_{C}\mathbf{F}\cdot\mathrm{d}\mathbf{r} = \oint_C F_1\mathrm{d}x + F_2\mathrm{d}y
+      \]
+    </div>
+    <div class="fragment">
+      <p>We can rewrite this using Green's theorem as</p>
+      \[
+        \oint_C F_1\mathrm{d}x + F_2\mathrm{d}y = \iint_{\mathcal{D}}\left(\partial F_2/\partial x - \partial F_1/\partial y\right)\,\mathrm{d}x\mathrm{d}y
+      \]
+    </div>
+  </section>
+
+  <section>
+    <p>But the integrand in the RHS of Green's theorem is just the $\mathbf{k}$ component of the curl of $\mathbf{F}$, <em>i.e.</em></p>
+    \[
+    \iint_{\mathcal{D}}\left(\partial F_2/\partial x - \partial F_1/\partial y\right)\,\mathrm{d}x\mathrm{d}y =
+    \iint_\mathcal{D}\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{k}\,\mathrm{d}A
+    \]
+    <p>where $\mathrm{d}A = \mathrm{d}x\mathrm{d}y$</p>
+    <div class="fragment">
+      <p>Now, since our surface is 'flat' we have that $\mathbf{n}=\mathbf{k}$ giving the relation</p>
+      \[
+      \answer{
+        \begin{align*}
+        \oint_{C}\mathbf{F}\cdot\mathrm{d}\mathbf{r} &= \iint_\mathcal{D}\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{k}\,\mathrm{d}A \\
+        &= \iint_\mathcal{D}\left(\nabla\times\mathbf{F}\right)\cdot\mathbf{n}\,\mathrm{d}\sigma
+        \end{align*}
+      }
+      \]
+      <p>In a planar domain the surface element and the area element are equal, <em>i.e.</em> $\mathrm{d}\sigma = \mathrm{d}A$</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: which theorem? -->
+<section class="dense">
+  <h3>Which theorem do I use?</h3>
+  <table class="compare">
+    <tr><th>You are asked for ...</th><th>over / around ...</th><th>Use</th><th>Turns it into</th></tr>
+    <tr><td>a circulation $\oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$</td><td>a closed curve in the plane</td><td>Green (circulation form)</td><td>$\iint_\mathcal{R}(\partial F_2/\partial x-\partial F_1/\partial y)\,\mathrm{d}A$</td></tr>
+    <tr><td>a flux $\oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s$</td><td>a closed curve in the plane</td><td>Green (divergence form)</td><td>$\iint_\mathcal{R}\nabla\cdot\mathbf{F}\,\mathrm{d}A$</td></tr>
+    <tr><td>a flux $\iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma$</td><td>a <strong>closed</strong> surface</td><td>Divergence</td><td>$\iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V$</td></tr>
+    <tr><td>a circulation $\oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$</td><td>a closed curve in space</td><td>Stokes</td><td>$\iint_S(\nabla\times\mathbf{F})\cdot\mathbf{n}\,\mathrm{d}\sigma$ over any $S$ with edge $C$</td></tr>
+    <tr><td>$\iint_S(\nabla\times\mathbf{F})\cdot\mathbf{n}\,\mathrm{d}\sigma$</td><td>a surface with an edge</td><td>Stokes</td><td>$\oint_{\partial S}\mathbf{F}\cdot\mathrm{d}\mathbf{r}$, or a simpler surface with the same edge</td></tr>
+  </table>
+  <div class="fragment box key">
+    <span class="box-title">Two clues</span>
+    <p><strong>Is there a curl in the question?</strong> Think Stokes. <strong>Is the surface closed?</strong> Think Divergence. Then check orientation: outward $\mathbf{n}$ for Gauss; right-hand rule for Stokes and Green.</p>
+  </div>
+  <aside class="notes">A good slide to leave up while students start Sheets 7 and 8.</aside>
+</section>
+
+<!-- ===================================================== NEW: quick check 2 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>$S$ is the whole sphere $x^2+y^2+z^2=1$ with the outward normal, and $\mathbf{F}$ is any smooth vector field. What is $\displaystyle\iint_S(\nabla\times\mathbf{F})\cdot\mathbf{n}\,\mathrm{d}\sigma$?</p>
+    <ol class="choices">
+      <li>$0$</li>
+      <li>It depends on $\mathbf{F}$</li>
+      <li>$4\pi$</li>
+      <li>Stokes' theorem can't tell us</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> Cut the sphere along the equator. The two hemispheres share the equator as their edge, but traverse it in <strong>opposite</strong> directions (right-hand rule with outward normals), so the two circulations cancel.</p>
+    <p class="muted">The Divergence Theorem agrees: $\nabla\cdot(\nabla\times\mathbf{F}) = 0$ for every smooth $\mathbf{F}$ (Lecture 3), so the flux of a curl out of any closed surface is $0$.</p>
+  </div>
+  <aside class="notes">
+    Poll A–D. D is tempting ("a sphere has no edge"), which is exactly why the cut-in-two argument is worth showing.
+    Check div(curl F) = 0 on the board if it has not been done in Lecture 3.
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>$C$ and $\mathbf{n}$ not matched by the right-hand rule: the sign flips.</li>
+        <li>Forgetting the chain rule in $\mathrm{d}\mathbf{r}/\mathrm{d}t$, e.g. writing $-\sin t$ for $\frac{\mathrm{d}}{\mathrm{d}t}(3\cos t)$.</li>
+        <li>Not substituting $\mathbf{r}(t)$ into $\mathbf{F}$ before taking the dot product.</li>
+        <li>Getting a curl component wrong: write out the determinant, including the middle row's minus sign.</li>
+        <li>Using Stokes' theorem on a closed surface and looking for an edge that isn't there.</li>
+      </ul>
+    </div>
+    <div class="box theorem">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Does $\mathbf{F}$ mostly go with $C$ or against it? That predicts the sign.</li>
+        <li>Try a flat surface with the same edge: often the curl is simple there.</li>
+        <li>Curl-free $\mathbf{F}$ (a gradient): every circulation is $0$ (Lecture 6).</li>
+        <li>$\int_0^{2\pi}\sin^2t\,\mathrm{d}t=\int_0^{2\pi}\cos^2t\,\mathrm{d}t=\pi$, and $\int_0^{2\pi}\sin t\cos t\,\mathrm{d}t=0$.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 10 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Integral theorems in 3 dimensions</li>
+        <li>Stokes' theorem</li>
+        <li>Connections to Green's theorem in the plane</li>
+      </ul>
+    </li>
+    <li>After this lecture you should be able to
+      <ul>
+        <li>State Stokes' Theorem and apply it to transform a line integral around a
+        closed loop into a surface integral over the surface it bounds.</li>
+        <li>Explain how both theorems are three-dimensional generalisations of Green's Theorem
+        in the plane, and use them to simplify complex integral calculations</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 7 Q5 (Q6*) · Problem Sheet 8 Q2, Q4 (Q5*) · Read: Notes §5.3–5.4</p>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
+
+<!-- Model wind field, draggable circle, presenter pen (from AC1L9.html) -->
+<canvas id="wx-ink"></canvas>
+<div id="wx-pen-badge"></div>
+<script>
+	(function () {
+	  /* Model wind field: a low (L), a high (H) and a westerly jet.
+	     x in [-1.6, 1.6], y in [-0.8, 0.8], y pointing up.
+	     Each system = rotation (stream function) + inflow/outflow (potential). */
+	  var X0 = -1.6, X1 = 1.6, Y0 = -0.8, Y1 = 0.8;
+	  var SYSTEMS = [
+	    { name: 'L', x: -0.65, y: -0.15, s: 0.35, A:  0.12, B:  0.045 },  // A>0 anticlockwise, B>0 converging
+	    { name: 'H', x:  0.70, y: -0.05, s: 0.45, A: -0.15, B: -0.050 }
+	  ];
+	  var JET = { y: 0.6, w: 0.12, U: 0.45 }, BG_U = 0.08;
+
+	  function vel(x, y) {
+	    var u = BG_U + JET.U * Math.exp(-Math.pow((y - JET.y) / JET.w, 2)), v = 0;
+	    for (var i = 0; i < SYSTEMS.length; i++) {
+	      var p = SYSTEMS[i], dx = x - p.x, dy = y - p.y, s2 = p.s * p.s;
+	      var g = Math.exp(-(dx * dx + dy * dy) / s2);
+	      u += (-2 * p.A * dy - 2 * p.B * dx) / s2 * g;
+	      v += ( 2 * p.A * dx - 2 * p.B * dy) / s2 * g;
+	    }
+	    return [u, v];
+	  }
+	  var H = 0.004;
+	  function divAt(x, y)  { return (vel(x+H,y)[0]-vel(x-H,y)[0])/(2*H) + (vel(x,y+H)[1]-vel(x,y-H)[1])/(2*H); }
+	  function curlAt(x, y) { return (vel(x+H,y)[1]-vel(x-H,y)[1])/(2*H) - (vel(x,y+H)[0]-vel(x,y-H)[0])/(2*H); }
+
+	  // Line integral round the circle and area integral over the disc (midpoint rule)
+	  function integrals(cx, cy, R, which) {
+	    var n = 720, line = 0, k, th, f, c, s;
+	    for (k = 0; k < n; k++) {
+	      th = (k + 0.5) / n * 2 * Math.PI; c = Math.cos(th); s = Math.sin(th);
+	      f = vel(cx + R * c, cy + R * s);
+	      line += which === 'circ' ? (-f[0] * s + f[1] * c) : (f[0] * c + f[1] * s);
+	    }
+	    line *= 2 * Math.PI * R / n;
+	    var nr = 60, nt = 120, area = 0, i, j, r;
+	    for (i = 0; i < nr; i++) {
+	      r = (i + 0.5) / nr * R;
+	      for (j = 0; j < nt; j++) {
+	        th = (j + 0.5) / nt * 2 * Math.PI;
+	        var x = cx + r * Math.cos(th), y = cy + r * Math.sin(th);
+	        area += (which === 'circ' ? curlAt(x, y) : divAt(x, y)) * r;
+	      }
+	    }
+	    area *= (R / nr) * (2 * Math.PI / nt);
+	    return [line, area];
+	  }
+
+	  var POS = [228, 87, 46], NEG = [58, 134, 255], ZERO = [24, 24, 28];
+	  var LEGENDS = {
+	    wind: 'Shading: wind speed',
+	    div:  'Shading: ∇·F <span class="wx-swatch" style="background:rgb(228,87,46)"></span>&gt; 0 source' +
+	          '<span class="wx-swatch" style="background:rgb(58,134,255)"></span>&lt; 0 sink',
+	    curl: '<span class="wx-swatch" style="background:rgb(228,87,46)"></span>curl &gt; 0 anticlockwise' +
+	          '<span class="wx-swatch" style="background:rgb(58,134,255)"></span>curl &lt; 0 clockwise · try the jet: shear, no swirl'
+	  };
+
+	  function makeSim(wrap) {
+	    var W = 720, Hh = 340, dpr = window.devicePixelRatio || 1, layers = [];
+	    for (var k = 0; k < 3; k++) {
+	      var cv = document.createElement('canvas');
+	      cv.width = W * dpr; cv.height = Hh * dpr; cv.style.width = W + 'px'; cv.style.height = Hh + 'px';
+	      wrap.appendChild(cv); layers.push(cv);
+	    }
+	    var bg = layers[0], fg = layers[1], top = layers[2];
+	    var bctx = bg.getContext('2d'), fctx = fg.getContext('2d'), tctx = top.getContext('2d');
+	    fctx.scale(dpr, dpr); tctx.scale(dpr, dpr);
+	    function toPx(x, y) { return [(x - X0) / (X1 - X0) * W, (Y1 - y) / (Y1 - Y0) * Hh]; }
+
+	    var section = wrap.parentNode;
+	    while (section.tagName !== 'SECTION') section = section.parentNode;
+	    var buttons = section.querySelectorAll('[data-set]');
+	    var legend = section.querySelector('.wx-legend');
+	    var slider = section.querySelector('.wx-radius');
+	    var state = { mode: wrap.getAttribute('data-mode'), cx: -0.65, cy: -0.15, R: slider.value / 100 };
+
+	    function drawBackground() {
+	      var gw = 200, gh = 100, img = bctx.createImageData(gw, gh), vals = [], max = 0, i, j;
+	      for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) {
+	        var x = X0 + (i + 0.5) / gw * (X1 - X0), y = Y1 - (j + 0.5) / gh * (Y1 - Y0), val;
+	        if (state.mode === 'div') val = divAt(x, y);
+	        else if (state.mode === 'curl') val = curlAt(x, y);
+	        else { var f = vel(x, y); val = Math.sqrt(f[0] * f[0] + f[1] * f[1]); }
+	        vals.push(val); max = Math.max(max, Math.abs(val));
+	      }
+	      for (k = 0; k < vals.length; k++) {
+	        var c;
+	        if (state.mode === 'wind') {
+	          var t = Math.min(1, vals[k] / max); c = [30 + 60 * t, 34 + 70 * t, 44 + 90 * t];
+	        } else {
+	          var a = Math.sqrt(Math.min(1, Math.abs(vals[k]) / (0.6 * max))), end = vals[k] > 0 ? POS : NEG;
+	          c = [0, 1, 2].map(function (n) { return ZERO[n] + (end[n] - ZERO[n]) * a; });
+	        }
+	        img.data[4*k] = c[0]; img.data[4*k+1] = c[1]; img.data[4*k+2] = c[2]; img.data[4*k+3] = 255;
+	      }
+	      var tmp = document.createElement('canvas'); tmp.width = gw; tmp.height = gh;
+	      tmp.getContext('2d').putImageData(img, 0, 0);
+	      bctx.setTransform(1, 0, 0, 1, 0, 0);
+	      bctx.drawImage(tmp, 0, 0, bg.width, bg.height);
+	      bctx.scale(dpr, dpr);
+	      bctx.font = 'bold 32px sans-serif'; bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
+	      bctx.fillStyle = 'rgba(255,255,255,0.9)';
+	      SYSTEMS.forEach(function (p) { var q = toPx(p.x, p.y); bctx.fillText(p.name, q[0], q[1]); });
+	      bctx.font = '16px sans-serif'; var jq = toPx(-1.35, JET.y); bctx.fillText('jet →', jq[0], jq[1]);
+	      fctx.clearRect(0, 0, W, Hh);
+	    }
+
+	    function update() {
+	      // circle
+	      tctx.clearRect(0, 0, W, Hh);
+	      var c = toPx(state.cx, state.cy), rpx = state.R / (X1 - X0) * W;
+	      tctx.beginPath(); tctx.arc(c[0], c[1], rpx, 0, 2 * Math.PI);
+	      tctx.lineWidth = 3; tctx.strokeStyle = '#ffd166'; tctx.setLineDash([8, 5]); tctx.stroke();
+	      tctx.setLineDash([]); tctx.font = 'italic 20px serif'; tctx.fillStyle = '#ffd166';
+	      tctx.fillText('C', c[0] + rpx * 0.75 + 6, c[1] - rpx * 0.75 - 6);
+	      // numbers
+	      var which = state.mode === 'curl' ? 'circ' : 'flux', res = integrals(state.cx, state.cy, state.R, which);
+	      var boxes = section.querySelectorAll('.wx-readout');
+	      for (var b = 0; b < boxes.length; b++) {
+	        var tag = boxes[b].getAttribute('data-show');
+	        var show = tag === which || (tag === 'density' && which === 'flux');
+	        boxes[b].style.display = show ? '' : 'none';
+	        if (!show) continue;
+	        if (tag === 'density') {
+	          // flux per unit area of C, compared with div at its centre: they agree as C shrinks
+	          boxes[b].querySelector('.wx-ratio').textContent = (res[0] / (Math.PI * state.R * state.R)).toFixed(3);
+	          boxes[b].querySelector('.wx-divc').textContent = divAt(state.cx, state.cy).toFixed(3);
+	        } else {
+	          boxes[b].querySelector('.wx-line').textContent = res[0].toFixed(4);
+	          boxes[b].querySelector('.wx-area').textContent = res[1].toFixed(4);
+	        }
+	      }
+	    }
+
+	    function setMode(m) {
+	      state.mode = m; drawBackground(); update();
+	      for (var i = 0; i < buttons.length; i++) buttons[i].classList.toggle('on', buttons[i].getAttribute('data-set') === m);
+	      legend.innerHTML = LEGENDS[m];
+	    }
+	    for (var i = 0; i < buttons.length; i++) buttons[i].addEventListener('click', function () { setMode(this.getAttribute('data-set')); });
+	    slider.addEventListener('input', function () { state.R = slider.value / 100; update(); });
+
+	    // drag the circle (works with reveal's slide scaling)
+	    var dragging = false;
+	    function moveTo(e) {
+	      var rect = top.getBoundingClientRect();
+	      state.cx = X0 + (e.clientX - rect.left) / rect.width * (X1 - X0);
+	      state.cy = Y1 - (e.clientY - rect.top) / rect.height * (Y1 - Y0);
+	      update();
+	    }
+	    top.addEventListener('pointerdown', function (e) { dragging = true; moveTo(e); e.preventDefault(); });
+	    window.addEventListener('pointermove', function (e) { if (dragging) moveTo(e); });
+	    window.addEventListener('pointerup', function () { dragging = false; });
+
+	    // particles
+	    var P = [], N = 1300;
+	    function spawn(p) { p.x = X0 + Math.random() * (X1 - X0); p.y = Y0 + Math.random() * (Y1 - Y0); p.age = Math.random() * 120; }
+	    for (k = 0; k < N; k++) { var p = {}; spawn(p); P.push(p); }
+	    function step() {
+	      fctx.globalCompositeOperation = 'destination-out';
+	      fctx.fillStyle = 'rgba(0,0,0,0.07)'; fctx.fillRect(0, 0, W, Hh);
+	      fctx.globalCompositeOperation = 'source-over';
+	      fctx.strokeStyle = 'rgba(255,255,255,0.85)'; fctx.lineWidth = 1.2; fctx.beginPath();
+	      for (var q = 0; q < P.length; q++) {
+	        var p = P[q], f = vel(p.x, p.y), a = toPx(p.x, p.y);
+	        p.x += f[0] * 0.03; p.y += f[1] * 0.03; p.age++;
+	        var b = toPx(p.x, p.y); fctx.moveTo(a[0], a[1]); fctx.lineTo(b[0], b[1]);
+	        if (p.age > 160 || p.x < X0 || p.x > X1 || p.y < Y0 || p.y > Y1) spawn(p);
+	      }
+	      fctx.stroke();
+	    }
+	    (function loop() { if (section.classList.contains('present')) step(); requestAnimationFrame(loop); })();
+
+	    setMode(state.mode);
+	  }
+	  var sims = document.querySelectorAll('.wx-sim');
+	  for (var s = 0; s < sims.length; s++) makeSim(sims[s]);
+
+	  /* Presenter pen: D on/off, 1 orange, 2 blue, X clear. Clears on slide change. */
+	  var ink = document.getElementById('wx-ink'), ictx = ink.getContext('2d'), badge = document.getElementById('wx-pen-badge');
+	  var penOn = false, colour = 'rgb(255,120,60)', drawing = false;
+	  function sizeInk() {
+	    var d = window.devicePixelRatio || 1;
+	    ink.width = innerWidth * d; ink.height = innerHeight * d; ictx.setTransform(d, 0, 0, d, 0, 0);
+	  }
+	  function clearInk() { ictx.clearRect(0, 0, innerWidth, innerHeight); }
+	  function badgeUpdate() {
+	    badge.style.display = penOn ? 'block' : 'none';
+	    badge.innerHTML = 'Pen <span style="color:' + colour + '">●</span> (D to stop)';
+	    ink.classList.toggle('drawing', penOn);
+	  }
+	  sizeInk(); window.addEventListener('resize', sizeInk);
+	  ink.addEventListener('pointerdown', function (e) { drawing = true; ictx.beginPath(); ictx.moveTo(e.clientX, e.clientY); });
+	  ink.addEventListener('pointermove', function (e) {
+	    if (!drawing) return;
+	    ictx.lineTo(e.clientX, e.clientY); ictx.strokeStyle = colour; ictx.lineWidth = 5;
+	    ictx.lineCap = 'round'; ictx.lineJoin = 'round'; ictx.stroke();
+	  });
+	  window.addEventListener('pointerup', function () { drawing = false; });
+	  document.addEventListener('keydown', function (e) {
+	    if (e.target.tagName === 'INPUT') return;
+	    var k = e.key.toLowerCase();
+	    if (k === 'd') { penOn = !penOn; badgeUpdate(); }
+	    else if (k === '1') { colour = 'rgb(255,120,60)'; badgeUpdate(); }
+	    else if (k === '2') { colour = 'rgb(80,150,255)'; badgeUpdate(); }
+	    else if (k === 'x') clearInk();
+	  });
+	  Reveal.on('slidechanged', function () { clearInk(); penOn = false; badgeUpdate(); });
+
+	  /* Show the full-screen map only on the opening slide */
+	  var mapSlides = document.querySelectorAll('section[data-wx-map]'), maps = [];
+	  for (var m = 0; m < mapSlides.length; m++) {
+	    var fr = document.createElement('iframe');
+	    fr.className = 'wx-bgmap'; fr.title = 'Live wind map'; fr.src = mapSlides[m].getAttribute('data-wx-map');
+	    document.body.appendChild(fr); maps.push(fr);
+	  }
+	  function syncMap() {
+	    var cur = Reveal.getCurrentSlide(), on = false;
+	    for (var m = 0; m < mapSlides.length; m++) {
+	      var here = cur === mapSlides[m];
+	      maps[m].classList.toggle('active', here); if (here) on = true;
+	    }
+	    document.documentElement.classList.toggle('wx-map-on', on);
+	  }
+	  Reveal.on('ready', syncMap);
+	  Reveal.on('slidechanged', syncMap);
+	  setTimeout(syncMap, 0);
+	  // Dragging the globe moves keyboard focus into the map; clicking the box brings it back
+	  var boxes = document.querySelectorAll('section[data-wx-map] .wx-box');
+	  for (var q = 0; q < boxes.length; q++) boxes[q].addEventListener('mousedown', function () { window.focus(); });
+	})();
+	</script>
 </body>
 </html>
-
-

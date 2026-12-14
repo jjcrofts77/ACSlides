@@ -1,394 +1,467 @@
 <!DOCTYPE html>
-<html>
+<!--
+  PROTOTYPE restyle of AC1L5.html (Lecture 5: arc length, line integrals, work done), December 2026.
+  The original AC1L5.html is unchanged.
+
+  As in the Lecture 6 and 8-10 prototypes, this version adds teaching material (marked NEW in the comments).
+
+  Corrections to the original content (please check):
+    1. Ex 5.4: after substituting u = t^2 + 1 the integral is in du (it said dt). Answer 2√2 − 1 unchanged.
+    2. Ex 5.5: the antiderivative of 3t^3 is +(3/4)t^4 (it showed −). Answer 29/60 unchanged.
+    3. Ex 5.1: missing dt added to the boxed integral.
+    4. Typos: "inceases", "paramatrised", a stray ")" in F = (M, N, P), "i.e.the".
+    5. Notation made consistent within the lecture: vectors written (f(t), g(t), h(t)) with commas, and |.| for
+       length throughout (the Note slide used ||.||).
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 5: Arc length, line integrals and work</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <section>
-	<h1>Advanced Calculus</h1>
-    <h2>Lecture 5</h2>
-    <p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-    <p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	<!-- ################################################### -->
-    <!-- ################################################### -->			
-	<section align="left">
-	<h1>Advanced Calculus L5</h1>
-	<br>
-	<ul>
-		<li style="color:#00FF00">Arc length and the unit tangent vector</li>
-		<br>
-		<li>Line integrals</li>								
-		<br>
-		<li>Work done</li>
-	</ul>	
-	</section>		
-	
-	<section>
-	<section  align="left">		
-	<h3>Arc length along a curve</h3>
-	<p>Suppose we have a parametrisation of a smooth space curve, <em>i.e.</em></p>
-	\[
-	 \mathbf{r}(t) = \begin{pmatrix}f(t)&g(t)&h(t)\end{pmatrix}, \quad t\in[a, b]
-	\]
-	
-	<span class="fragment fade-in">
-	<p>Then we can measure the <b>distance</b> along the curve using the formula</p>
-		
-	<textBox touch-action="none" >
-	<boxTitle>
-		<h3>Definition 5.1</h3>
-	</boxTitle>			
-	<p>The <b>length</b> of a smooth curve $\mathbf{r}(t)=(f(t), g(t), h(t))$, $t\in[a, b]$ that is traced exactly once as
-	$t$ inceases from $a$ to $b$ is</p>
-	\[
-		L = \int_a^b\sqrt{\left(\frac{\mathrm{d}f}{\mathrm{d}t}\right)^2+\left(\frac{\mathrm{d}g}{\mathrm{d}t}\right)^2
-		+\left(\frac{\mathrm{d}h}{\mathrm{d}t}\right)^2}\,\mathrm{d}t
-	\]
-	<p></p>
-	</textBox>
-	</span>
-	
-	<p class="fragment fade-in" style="color:#00FF00">Setting $\mathbf{v}=\mathrm{d}\mathbf{r}/\mathrm{d}t$ we can write the above as 
-	$\displaystyle L=\int_a^b|\mathbf{v}|\,\mathrm{d}t$</p>
-	</section>
-	
-	<section align="left">
-	<h3>Example 5.1</h3>
-	<p>Find the length of one turn of the helix</p>
-	\[
-		\mathbf{r}(t) = \begin{pmatrix}\cos(t)&\sin(t)&t\end{pmatrix}
-	\]
-	<h3>Solution</h3>
-	<span class="fragment fade-in">
-	<p>The helix makes one full turn as $t$ runs from 0 to $2\pi$. The length of this portion of curve is
-	\[
-	\begin{align*}
-		L &=\int_a^b|\mathbf{v}|\,\mathrm{d}t = \int_0^{2\pi}\sqrt{(-\sin(t))^2+(\cos(t))^2+(1)^2}\,\mathrm{d}t\\
-		&=\color{red}{\boxed{\color{white}{\int_0^{2\pi}\sqrt{2} = 2\pi\sqrt{2}}}}
-	\end{align*}
-	\]
-	</span>
-	</section>
-	
-	<section align="left">
-	<span style="font-size: 25px">
-	<textBox touch-action="none" >
-	<boxTitle>
-		<h3>Definition 5.2</h3>
-	</boxTitle>			
-	<p>The <b>unit tangent vector</b> of a differentiable curve $\mathbf{r}(t)=(f(t), g(t), h(t))$, $t\in[a, b]$ </p>
-	\[
-		\mathbf{T} = \frac{\mathbf{v}}{|\mathbf{v}|}
-	\]	
-	<p>where $\mathbf{v}=\mathrm{d}\mathbf{r}/\mathrm{d}t$</p>
-	</textBox>
-	<span class="fragment fade-in">
-	<h3>Example 5.2</h3>
-	<p>Find the tangent unit vector of the helix $\mathbf{r}(t) = (\cos(t), \sin(t), t)$
-	<h3>Solution</h3>
-	</span>
-	<span class="fragment fade-in">
-	\begin{align*}
-	\mathbf{v} &= (-\sin(t), \cos(t), 1)\\
-	|\mathbf{v}| &= \sqrt{(-\sin(t))^2+(\cos(t))^2+1} = \sqrt{2}\\	
-	\mathbf{T} &= \frac{\mathbf{v}}{|\mathbf{v}|} =\color{red}{\boxed{\color{white}{ \frac{1}{\sqrt{2}}(-\sin(t), \cos(t), 1)}}}\\	
-	\end{align*}
-	</span>
-	</span>
-	</section>
-	
-	</section>
-				
-	<section align="left">
-	<h1>Advanced Calculus L5</h1>
-	<br>
-	<ul>						
-		<li>Arc length and the unit tangent vector</li>
-		<br>
-		<li style="color:#00FF00">Line integrals</li>								
-		<br>
-		<li>Work done</li>
-	</ul>
-	</section>		
-				
-	<section>			
-	<section  align="left">		
-	<p>We can generalise the concepts in the previous slides in order to integrate a scalar field $f$ over a 
-	curve $\mathbf{r}(t)$</p>
-	
-	<p>Such integrals are called <b>line integrals</b> and they have important applications in physics and applied mathematics</p>
-	
-	<p></p>
-	<span class="fragment fade-in">
-	<textBox touch-action="none" >
-	<boxTitle>
-		<h3>Definition 5.3</h3>
-	</boxTitle>			
-	<p>The <b>line integral</b> of a scalar field $f:\mathbb{R}^3\to\mathbb{R}$ along a curve parametrised by 
-	$\mathbf{r}=\mathbf{r}(t)$, $t\in[a, b]$ is</p>
-	\[
-		\int_C f(x,y,z)\,\mathrm{d}s = \int_a^b f(\mathbf{r}(t))|\mathbf{r}'(t)|\,\mathrm{d}t
-	\]	
-	<p>Such an integral is also known as a <b>path integral</b></p>
-	</textBox>
-	</span>
-	<p class="fragment fade-in" style="color:#00FF00">We call $\mathrm{d}s = |\mathbf{r}'(t)|\mathrm{d}t$ the <b>arc length element</b> </p>
-	
-	</section>		
-	
-	<section  align="left">
-	<h3>Example 5.3</h3>
-	<p>Evaluate </p>
-	\[
-	 \int_C (xy+y+z)\,\mathrm{d}s
-	\]
-	<p>along the curve $\mathbf{r}(t) = (2t, t, 2-2t), ~t\in[0, 1]$</p>
-	<h3>Solution</h3>
-	<span class="fragment fade-in">
-	\[
-	\begin{align*}
-	\mathbf{r}'(t) &= (2, 1, -2)\\
-	|\mathbf{r}'(t)| &=\sqrt{9} = 3\\
-	f(\mathbf{r}(t))&=2t^2-t+2
-	\end{align*}
-	\]
-	</span>
-	
-	<span class="fragment fade-in">
-	Thus
-	\[
-	\begin{align*}
-		\int_C (xy+y+z)\,\mathrm{d}s &= \int_0^1 \left(2t^2-t+2\right)\cdot\left(3\right)\,\mathrm{d}t\\
-		&=3\left[\frac{2}{3}t^3-\frac{1}{2}t^2+2t\right]_0^1 = \color{red}{\boxed{\color{white}{\frac{13}{2}}}}
-	\end{align*}
-	\]
-	</span>
-	</section>
-	
-	<section  align="left">	
-	<span style="font-size: 26px">	
-	<h3>Example 5.4</h3>
-	<p>Find the mass of a wire that lies along the curve 
-	\[
-	\mathbf{r}(t) = \begin{pmatrix}t^2-1&0&2t\end{pmatrix}\quad t\in[0, 1]
-	\]
-	with density $\rho(t) = (3/2)t$
-	
-	<h3>Solution </h3>
-	<span class="fragment fade-in">
-	<p>The mass, $M$, of the wire is given by</p>
-	\[
-		M = \int_C \rho(t)\,\mathrm{d}s = \int_0^1\rho(t)|\mathbf{r}'(t)|\,\mathrm{d}t
-	\]
-	<p>Or</p>
-	\[
-		M = \int_0^1 \frac{3}{2}t\cdot 2\sqrt{t^2+1}\,\mathrm{d}t
-	\]
-	</span>
-	<span class="fragment fade-in">
-	<p>We can solve this integral by setting $u=t^2+1$ so that</p>
-	\[
-		\color{red}{\boxed{\color{white}{
-		M = \frac{3}{2}\int_1^2u^{\frac{1}{2}}\,\mathrm{d}t = \frac{3}{2}\left[\frac{2}{3}u^{\frac{3}{2}}\right]_1^2 = 2\sqrt{2}-1
-		}}}
-	\]
-	</span>
-	</span>
-	</section>
-	
-	</section>
-				
-	<section align="left">
-	<h1>Advanced Calculus L5</h1>
-	<br>
-	<ul>						
-		<li>Arc length and the unit tangent vector</li>
-		<br>
-		<li>Line integrals</li>								
-		<br>
-		<li style="color:#00FF00">Work done</li>
-	</ul>
-	</section>	
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 5: Arc length, line integrals and work</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (why the formula, unrolled helix, curtain picture, takeaways, quick checks, summary table,
+    common mistakes) can be skipped if time is short.
+  </aside>
+</section>
 
-	<section>
-	<section  align="left">		
-	<p>Suppose that $\mathbf{F} = \begin{pmatrix}M(x,y,z)&N(x,y,z)&P(x,y,z))\end{pmatrix}$ is a vector field and</p>
-	\[
-		\mathbf{r}(t) = \begin{pmatrix}f(t)&g(t)&h(t)\end{pmatrix},\quad t\in[a, b]
-	\]
-	<p>is a parametrisation of a smooth space curve</p>
-	
-	<p>If $\mathbf{F}$ represents a force then the integral of the scalar field $\mathbf{F}\cdot\mathbf{T}$, 
-	<em>i.e.</em>the scalar component of $\mathbf{F}$ in the direction of the unit vector $\mathbf{T}$, over the curve is
-	called the <b style="color:#00FF00">work done</b> by $\mathbf{F}$</p>
-	
-	<img style="margin:0px;padding:0px;position:absolute;top:375px;left:150px"				
-		height="175"					
-		src="figures/WorkFig.png">
-	
-	</section>	
-	
-	<section  align="left">		
-	<textBox touch-action="none" >
-	<boxTitle>
-	<h3>Definition 5.4</h3>
-	</boxTitle>			
-	<p>The <b>work</b> done by a force $\mathbf{F}$ over a smooth curve $C$ paramatrised by $\mathbf{r}(t),~t\in[a, b]$ is</p>
-	\[
-		W = \int_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s = \int_a^b\mathbf{F}(\mathbf{r}(t))\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t
-	\]
-	<p></p>
-	</textBox>
-	
-	<span class="fragment fade-in">
-	<h3>Example 5.5</h3>
-	<p>Find the work done by $\displaystyle\mathbf{F} = (y-x^2, z-y^2, x-z^2)$ over the curve</p>
-	\[
-		\mathbf{r}(t) = (t, t^2, t^3), \quad t\in[0, 1]
-	\]
-	<h3>Solution</h3>
-	</span>
-	<span class="fragment fade-in">
-	<p>Evaluate $\mathbf{F}$ on the curve:</p>
-	\[
-	\begin{align*}
-	 \mathbf{F} = (y-x^2, z-y^2, x-z^2) &= (t^2-t^2, t^3-t^4, t-t^6)\\
-	 &= (0, t^3-t^4, t-t^6)
-	 \end{align*}
-	\]
-	</span>
-	</section>
-	
-	<section  align="left">			
-	<h3>Example 5.5 (ctd)</h3>
-	<p>Thus $\mathbf{F}= (0, t^3-t^4, t-t^6)$ and</p>
-	\[
-	 \frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t}\left(t, t^2, t^3\right) = (1, 2t, 3t^2)
-	\]
-	<span class="fragment fade-in">
-	<p>So</p>
-	\[
-	 \mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t} = (0, t^3-t^4, t-t^6)\cdot(1, 2t, 3t^2) = 2t^4-2t^5+3t^3-3t^8
-	\]
-	</span>
-	<span class="fragment fade-in">
-	<p>Finally, we integrate:</p>
-	\[
-	 \begin{align*}
-	 W = \int_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s&=\int_C\mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t\\
-	   &= \int_0^12t^4-2t^5+3t^3-3t^8\,\mathrm{d}t\\
-	   &= \left[\frac{2}{5}t^5-\frac{2}{6}t^6-\frac{3}{4}t^4-\frac{3}{9}t^9\right]_0^1 = \color{red}{\boxed{\color{white}{\frac{29}{60}}}}
-	 \end{align*}
-	\]
-	</span>
-	</section>
-	</section>	
-	
-	<section  align="left">
-	<h3>Note</h3>
-	<p>The notation for the line integral used to compute work is varied in the literature, and the following expressions 
-	are generally considered equivalent in the context of a force field $\mathbf{F}$ acting along a curve $C$:</p>	
-	\[	
-	\color{red}{\boxed{\color{white}{
-	\begin{align*}	
-		\int_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s&=\int_a^b\mathbf{F}\cdot\frac{\mathbf{r}'(t)}{||\mathbf{r}'(t)||}||\mathbf{r}'(t)||\,\mathrm{d}t\\
-		&=\int_a^b\mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t\\
-		&=\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}\quad (\textbf{compact differential form})\\
-		&=\int_CM\,\mathrm{d}x+N\,\mathrm{d}y+P\,\mathrm{d}z \quad (\textbf{$\mathrm{d}t$'s cancelled})
-	\end{align*}
-	}}}
-	\]
-	</section>
-				
-	<section>
-	<h2 style="color:#00FF00">Lecture 5 Review</h2>
-	<br>
-					
-	<ul>						
-		<li>In this lecture we covered</li>
-		<ul>
-			<li>Arc length and the unit tangent vector</li>		
-			<li>Line integrals</li>										
-			<li>Work done</li>
-		</ul><br>
-		<li>After this lecture you should be able to</li>
-		<ul>
-			<li>Parametrise a given curve in two or three dimensions to prepare it for integration</li>
-			<li>Compute the arc length of a curve and explain its relation to the line element</li>
-			<li>Evaluate scalar line integrals and vector line integrals along a specified path</li>										
-			<li>Apply vector line integrals to calculate the work done by a force field along a given path</li>
-		</ul><br>					
-	</ul>			
-					
-	</section>					
-	<!-- ################################################### -->
-	<!-- ################################################### -->
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 5</h2>
+  <ul class="agenda">
+    <li class="current">Arc length and the unit tangent vector</li>
+    <li>Line integrals</li>
+    <li>Work done</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Arc length (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §4.2.1</span>
+    <h3>Arc length along a curve</h3>
+    <p>Suppose we have a parametrisation of a smooth space curve, <em>i.e.</em></p>
+    \[
+     \mathbf{r}(t) = (f(t),\ g(t),\ h(t)), \quad t\in[a, b]
+    \]
+    <div class="fragment">
+      <p>Then we can measure the <strong>distance</strong> along the curve using the formula</p>
+      <div class="box definition">
+        <span class="box-title">Definition 5.1</span>
+        <p>The <strong>length</strong> of a smooth curve $\mathbf{r}(t)=(f(t), g(t), h(t))$, $t\in[a, b]$ that is traced exactly once as
+        $t$ increases from $a$ to $b$ is</p>
+        \[
+          L = \int_a^b\sqrt{\left(\frac{\mathrm{d}f}{\mathrm{d}t}\right)^2+\left(\frac{\mathrm{d}g}{\mathrm{d}t}\right)^2
+          +\left(\frac{\mathrm{d}h}{\mathrm{d}t}\right)^2}\,\mathrm{d}t
+        \]
+      </div>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <p class="fragment accent">Setting $\mathbf{v}=\mathrm{d}\mathbf{r}/\mathrm{d}t$ we can write the above as
+    $\displaystyle L=\int_a^b|\mathbf{v}|\,\mathrm{d}t$</p>
+  </section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
+  <section>
+    <h3>Why the formula works: Pythagoras on tiny steps</h3>
+    <figure>
+      <img src="figures/svg/L5-arclength.svg" style="max-height:260px"
+           alt="Left: a wavy curve from r(a) to r(b) with an inscribed polygon of straight chords. Right: one chord magnified as the hypotenuse of a right-angled triangle with sides delta x and delta y.">
+    </figure>
+    <ol>
+      <li class="fragment">Chop $[a,b]$ into small steps $\Delta t$. Each piece of curve is almost a straight chord.</li>
+      <li class="fragment">Pythagoras: $\Delta s \approx \sqrt{\Delta x^2+\Delta y^2+\Delta z^2} \approx \sqrt{x'(t)^2+y'(t)^2+z'(t)^2}\,\Delta t = |\mathbf{r}'(t)|\,\Delta t$.</li>
+      <li class="fragment">Add up the chords and let $\Delta t\to0$: $L=\displaystyle\int_a^b|\mathbf{r}'(t)|\,\mathrm{d}t$. <span class="muted">If $t$ is time, $|\mathbf{r}'(t)|$ is the <strong>speed</strong>: distance $=\int$ speed $\mathrm{d}t$.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="cols wide-left">
+      <div>
+        <div class="box example">
+          <span class="box-title">Example 5.1</span>
+          <p>Find the length of one turn of the helix $\mathbf{r}(t) = (\cos(t),\ \sin(t),\ t)$</p>
         </div>
+        <span class="solution-label">Solution</span>
+        <div class="fragment">
+          <p>The helix makes one full turn as $t$ runs from 0 to $2\pi$. The length of this portion of curve is</p>
+          \[
+          \begin{align*}
+            L &=\int_a^b|\mathbf{v}|\,\mathrm{d}t = \int_0^{2\pi}\sqrt{(-\sin(t))^2+(\cos(t))^2+(1)^2}\,\mathrm{d}t\\
+            &=\answer{\int_0^{2\pi}\sqrt{2}\,\mathrm{d}t = 2\pi\sqrt{2}}
+          \end{align*}
+          \]
         </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L5-helix.svg" style="max-height:330px"
+             alt="Left: one turn of a helix round a cylinder with unit tangent vectors. Right: the cylinder unrolled flat; the helix becomes the diagonal of a square of side 2 pi, of length 2 pi root 2.">
+        <figcaption>Sanity check: unroll the cylinder. One turn is the diagonal of a $2\pi\times2\pi$ square.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <div class="box definition">
+      <span class="box-title">Definition 5.2</span>
+      <p>The <strong>unit tangent vector</strong> of a differentiable curve $\mathbf{r}(t)=(f(t), g(t), h(t))$, $t\in[a, b]$ is
+      $\displaystyle\mathbf{T} = \frac{\mathbf{v}}{|\mathbf{v}|}$, where $\mathbf{v}=\mathrm{d}\mathbf{r}/\mathrm{d}t$</p>
+    </div>
+    <div class="fragment">
+      <div class="box example">
+        <span class="box-title">Example 5.2</span>
+        <p>Find the tangent unit vector of the helix $\mathbf{r}(t) = (\cos(t), \sin(t), t)$</p>
+      </div>
+      <span class="solution-label">Solution</span>
+    </div>
+    <div class="fragment">
+      \[
+      \begin{align*}
+      \mathbf{v} &= (-\sin(t), \cos(t), 1),\qquad
+      |\mathbf{v}| = \sqrt{(-\sin(t))^2+(\cos(t))^2+1} = \sqrt{2}\\
+      \mathbf{T} &= \frac{\mathbf{v}}{|\mathbf{v}|} =\answer{\frac{1}{\sqrt{2}}(-\sin(t), \cos(t), 1)}
+      \end{align*}
+      \]
+    </div>
+    <p class="fragment muted">$\mathbf{T}$ is the direction of travel only: it does not care how fast you go. Check: $|\mathbf{T}|^2 = \frac12(\sin^2t+\cos^2t+1) = 1$ ✓.</p>
+    <aside class="notes">Ex 5.2 is the same as Sheet 3 Q2.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>What is the length of $\mathbf{r}(t) = (3\cos t,\ 3\sin t,\ 4t)$ for $0\le t\le 2\pi$?</p>
+    <ol class="choices">
+      <li>$10\pi$</li>
+      <li>$6\pi$</li>
+      <li>$8\pi$</li>
+      <li>$5$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> $|\mathbf{r}'(t)| = \sqrt{9\sin^2t+9\cos^2t+16} = \sqrt{25} = 5$, a constant speed, so $L = 5\times2\pi = 10\pi$.</p>
+    <p class="muted">Unrolled: base $2\pi\cdot3 = 6\pi$ (B, the circumference), height $8\pi$ (C, the rise); $\sqrt{(6\pi)^2+(8\pi)^2} = 10\pi$ ✓. D forgets to integrate.</p>
+  </div>
+  <aside class="notes">Poll A–D. B and C are each one side of the unrolled triangle.</aside>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 5</h2>
+  <ul class="agenda">
+    <li class="done">Arc length and the unit tangent vector</li>
+    <li class="current">Line integrals</li>
+    <li>Work done</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Line integrals (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §4.2.2</span>
+    <div class="cols wide-left">
+      <div>
+        <p>We can generalise the concepts in the previous slides in order to integrate a scalar field $f$ over a
+        curve $\mathbf{r}(t)$</p>
+        <p>Such integrals are called <strong>line integrals</strong> and they have important applications in physics and applied mathematics</p>
+      </div>
+      <figure class="fragment" data-fragment-index="2">
+        <img src="figures/svg/L5-curtain.svg" style="max-height:230px"
+             alt="A curve C in the plane with a vertical curtain above it whose height at each point is f(x, y). The line integral is the area of the curtain.">
+      </figure>
+    </div>
+    <div class="fragment box definition" data-fragment-index="1">
+      <span class="box-title">Definition 5.3</span>
+      <p>The <strong>line integral</strong> of a scalar field $f:\mathbb{R}^3\to\mathbb{R}$ along a curve parametrised by
+      $\mathbf{r}=\mathbf{r}(t)$, $t\in[a, b]$ is</p>
+      \[
+        \int_C f(x,y,z)\,\mathrm{d}s = \int_a^b f(\mathbf{r}(t))|\mathbf{r}'(t)|\,\mathrm{d}t
+      \]
+      <p>Such an integral is also known as a <strong>path integral</strong></p>
+    </div>
+    <p class="fragment accent" data-fragment-index="2">We call $\mathrm{d}s = |\mathbf{r}'(t)|\mathrm{d}t$ the <strong>arc length element</strong>. Picture: a curtain of height $f$ hung along $C$; the integral is its area.</p>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 5.3</span>
+      <p>Evaluate $\displaystyle\int_C (xy+y+z)\,\mathrm{d}s$ along the curve $\mathbf{r}(t) = (2t, t, 2-2t), ~t\in[0, 1]$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      \[
+      \mathbf{r}'(t) = (2, 1, -2),\qquad
+      |\mathbf{r}'(t)| =\sqrt{9} = 3,\qquad
+      f(\mathbf{r}(t))=(2t)(t)+t+(2-2t)=2t^2-t+2
+      \]
+    </div>
+    <div class="fragment">
+      <p>Thus</p>
+      \[
+      \begin{align*}
+        \int_C (xy+y+z)\,\mathrm{d}s &= \int_0^1 \left(2t^2-t+2\right)\cdot\left(3\right)\,\mathrm{d}t
+        =3\left[\frac{2}{3}t^3-\frac{1}{2}t^2+2t\right]_0^1 = \answer{\frac{13}{2}}
+      \end{align*}
+      \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Sanity check</span>
+      <p>With $f=1$ the integral is $\int_0^1 3\,\mathrm{d}t = 3$, the length of $C$. $C$ is the straight line from $(0,0,2)$ to $(2,1,0)$, of length $\sqrt{4+1+4} = 3$ ✓.</p>
+    </div>
+  </section>
+
+  <section class="denser">
+    <div class="box example">
+      <span class="box-title">Example 5.4</span>
+      <p>Find the mass of a wire that lies along the curve $\mathbf{r}(t) = (t^2-1,\ 0,\ 2t)$, $t\in[0, 1]$, with density $\rho(t) = (3/2)t$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>The mass, $M$, of the wire is given by</p>
+      \[
+        M = \int_C \rho(t)\,\mathrm{d}s = \int_0^1\rho(t)|\mathbf{r}'(t)|\,\mathrm{d}t
+      \]
+      <p>Or, since $\mathbf{r}'(t) = (2t, 0, 2)$ and $|\mathbf{r}'(t)| = 2\sqrt{t^2+1}$,</p>
+      \[
+        M = \int_0^1 \frac{3}{2}t\cdot 2\sqrt{t^2+1}\,\mathrm{d}t
+      \]
+    </div>
+    <div class="fragment">
+      <p>We can solve this integral by setting $u=t^2+1$, so that $\mathrm{d}u = 2t\,\mathrm{d}t$ and $u$ runs from $1$ to $2$:</p>
+      \[
+        \answer{M = \frac{3}{2}\int_1^2u^{\frac{1}{2}}\,\mathrm{d}u = \frac{3}{2}\left[\frac{2}{3}u^{\frac{3}{2}}\right]_1^2 = 2\sqrt{2}-1}
+      \]
+    </div>
+    <p class="fragment muted">Sanity check: the wire has length $\approx 2.30$ and density between $0$ and $1.5$, so $0 < M < 3.4$; and $2\sqrt2-1\approx1.83$ ✓.</p>
+    <aside class="notes">Corrected: the original wrote ∫ u^{1/2} dt after substituting; it is du (with the 2t dt absorbed).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 2 (scalar line integral) -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>$C$ is the quarter circle $\mathbf{r}(t) = (2\cos t,\ 2\sin t)$, $0\le t\le\pi/2$. What is $\displaystyle\int_C x\,\mathrm{d}s$?</p>
+    <ol class="choices">
+      <li>$4$</li>
+      <li>$2$</li>
+      <li>$\pi$</li>
+      <li>$0$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> $|\mathbf{r}'(t)| = |(-2\sin t, 2\cos t)| = 2$, so $\displaystyle\int_0^{\pi/2}(2\cos t)(2)\,\mathrm{d}t = 4\big[\sin t\big]_0^{\pi/2} = 4$.</p>
+    <p class="muted">B forgets $|\mathbf{r}'(t)|$ (it treats $\mathrm{d}s$ as $\mathrm{d}t$). C is the length of $C$. D: $x\ge0$ on $C$, so the answer must be positive.</p>
+  </div>
+  <aside class="notes">
+    The problem sheets have no scalar line integral ∫ f ds (module review), so this is worth doing in full.
+  </aside>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 5</h2>
+  <ul class="agenda">
+    <li class="done">Arc length and the unit tangent vector</li>
+    <li class="done">Line integrals</li>
+    <li class="current">Work done</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Work (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes §4.2.2</span>
+    <p>Suppose that $\mathbf{F} = (M(x,y,z),\ N(x,y,z),\ P(x,y,z))$ is a vector field and
+    $\mathbf{r}(t) = (f(t),\ g(t),\ h(t))$, $t\in[a, b]$, is a parametrisation of a smooth space curve</p>
+    <p>If $\mathbf{F}$ represents a force then the integral of the scalar field $\mathbf{F}\cdot\mathbf{T}$,
+    <em>i.e.</em> the scalar component of $\mathbf{F}$ in the direction of the unit vector $\mathbf{T}$, over the curve is
+    called the <strong>work done</strong> by $\mathbf{F}$</p>
+    <figure>
+      <img src="figures/svg/L5-work.svg" style="max-height:340px"
+           alt="A path from A to B. At two points the force F and the unit tangent T are drawn; the component of F along T is positive at the first point (F helps) and negative at the second (F opposes).">
+    </figure>
+  </section>
+
+  <section>
+    <div class="box definition">
+      <span class="box-title">Definition 5.4</span>
+      <p>The <strong>work</strong> done by a force $\mathbf{F}$ over a smooth curve $C$ parametrised by $\mathbf{r}(t),~t\in[a, b]$ is</p>
+      \[
+        W = \int_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s = \int_a^b\mathbf{F}(\mathbf{r}(t))\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t
+      \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Why the square root disappears</span>
+      <p>$\mathbf{T}\,\mathrm{d}s = \dfrac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}\,|\mathbf{r}'(t)|\,\mathrm{d}t = \mathbf{r}'(t)\,\mathrm{d}t$. So for work you never need $|\mathbf{r}'(t)|$.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 5.5</span>
+      <p>Find the work done by $\mathbf{F} = (y-x^2,\ z-y^2,\ x-z^2)$ over the curve $\mathbf{r}(t) = (t, t^2, t^3)$, $t\in[0, 1]$</p>
+    </div>
+    <span class="solution-label">Solution</span>
+    <div class="fragment">
+      <p>Evaluate $\mathbf{F}$ on the curve:</p>
+      \[
+       \mathbf{F} = (y-x^2,\ z-y^2,\ x-z^2) = (t^2-t^2,\ t^3-t^4,\ t-t^6) = (0,\ t^3-t^4,\ t-t^6)
+      \]
+    </div>
+    <aside class="notes">Ex 5.5 is the same as Sheet 8 Q1.</aside>
+  </section>
+
+  <section>
+    <h3>Example 5.5 (ctd)</h3>
+    <p>Thus $\mathbf{F}= (0, t^3-t^4, t-t^6)$ and
+    $\displaystyle\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t}\left(t, t^2, t^3\right) = (1, 2t, 3t^2)$</p>
+    <div class="fragment">
+      <p>So</p>
+      \[
+       \mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t} = (0, t^3-t^4, t-t^6)\cdot(1, 2t, 3t^2) = 2t^4-2t^5+3t^3-3t^8
+      \]
+    </div>
+    <div class="fragment">
+      <p>Finally, we integrate:</p>
+      \[
+       \begin{align*}
+       W = \int_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s&=\int_0^1\mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t
+         = \int_0^1\left(2t^4-2t^5+3t^3-3t^8\right)\mathrm{d}t\\
+         &= \left[\frac{2}{5}t^5-\frac{2}{6}t^6+\frac{3}{4}t^4-\frac{3}{9}t^9\right]_0^1 = \answer{\frac{29}{60}}
+       \end{align*}
+      \]
+    </div>
+    <p class="fragment muted">Arithmetic check: $\frac25-\frac13+\frac34-\frac13 = \frac{24-20+45-20}{60} = \frac{29}{60}$ ✓. Positive: on balance $\mathbf{F}$ pushes along the path.</p>
+    <aside class="notes">Corrected: the original antiderivative showed −(3/4)t^4; it is +(3/4)t^4.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Note on notation -->
+<section>
+  <h3>Note: one integral, four ways of writing it</h3>
+  <p>The notation for the line integral used to compute work is varied in the literature, and the following expressions
+  are generally considered equivalent in the context of a force field $\mathbf{F}$ acting along a curve $C$:</p>
+  \[
+  \answer{
+  \begin{align*}
+    \int_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s&=\int_a^b\mathbf{F}\cdot\frac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}|\mathbf{r}'(t)|\,\mathrm{d}t\\
+    &=\int_a^b\mathbf{F}\cdot\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}\,\mathrm{d}t\\
+    &=\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}\quad (\textbf{compact differential form})\\
+    &=\int_CM\,\mathrm{d}x+N\,\mathrm{d}y+P\,\mathrm{d}z \quad (\textbf{$\mathrm{d}t$'s cancelled})
+  \end{align*}
+  }
+  \]
+  <p class="fragment muted">To <em>compute</em>, always go to the second line. In the last form, substitute $x=x(t)$ and $\mathrm{d}x = x'(t)\,\mathrm{d}t$, and so on: in Ex 5.5, $\mathrm{d}x=\mathrm{d}t$, $\mathrm{d}y=2t\,\mathrm{d}t$, $\mathrm{d}z=3t^2\,\mathrm{d}t$.</p>
+</section>
+
+<!-- ===================================================== NEW: summary -->
+<section>
+  <h3>Summary: three integrals along a curve</h3>
+  <table class="compare">
+    <tr><th>You want</th><th>Write</th><th>In terms of $t$</th><th>Needs $|\mathbf{r}'(t)|$?</th></tr>
+    <tr><td>Length</td><td>$\displaystyle\int_C\mathrm{d}s$</td><td>$\displaystyle\int_a^b|\mathbf{r}'(t)|\,\mathrm{d}t$</td><td>yes</td></tr>
+    <tr><td>Mass, average, area of a curtain</td><td>$\displaystyle\int_C f\,\mathrm{d}s$</td><td>$\displaystyle\int_a^b f(\mathbf{r}(t))\,|\mathbf{r}'(t)|\,\mathrm{d}t$</td><td>yes</td></tr>
+    <tr><td>Work, circulation</td><td>$\displaystyle\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$</td><td>$\displaystyle\int_a^b\mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,\mathrm{d}t$</td><td>no</td></tr>
+  </table>
+  <div class="fragment box theorem">
+    <span class="box-title">Recipe</span>
+    <ol>
+      <li><strong>Parametrise</strong> $C$ as $\mathbf{r}(t)$, $t\in[a,b]$. Check $\mathbf{r}(a)$ and $\mathbf{r}(b)$ are the right end points.</li>
+      <li>Compute $\mathbf{r}'(t)$ (and $|\mathbf{r}'(t)|$ if needed). Simplify before integrating: look for $\sin^2+\cos^2$.</li>
+      <li><strong>Substitute</strong> $\mathbf{r}(t)$ into $f$ or $\mathbf{F}$, so everything is in terms of $t$. Then integrate from $a$ to $b$.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Treating $\mathrm{d}s$ as $\mathrm{d}t$: forgetting $|\mathbf{r}'(t)|$ in $\int f\,\mathrm{d}s$.</li>
+        <li>Putting $|\mathbf{r}'(t)|$ into a work integral, where it cancels.</li>
+        <li>Leaving $f$ or $\mathbf{F}$ in terms of $x,y,z$ instead of substituting $\mathbf{r}(t)$.</li>
+        <li>The wrong range of $t$: one turn of $(\cos t,\sin t,\dots)$ is $0\le t\le2\pi$.</li>
+        <li>Substituting $u$ but keeping $\mathrm{d}t$ and the old limits.</li>
+      </ul>
+    </div>
+    <div class="box theorem">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>A length is at least the straight-line distance between the end points.</li>
+        <li>Constant speed: length $=$ speed $\times$ (range of $t$).</li>
+        <li>$\int_C 1\,\mathrm{d}s$ is the length; $\int f\,\mathrm{d}s$ lies between $\min f$ and $\max f$ times the length.</li>
+        <li>$|\mathbf{T}| = 1$.</li>
+        <li>Work sign: does $\mathbf{F}$ mostly point along the path, or against it?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 5 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Arc length and the unit tangent vector</li>
+        <li>Line integrals</li>
+        <li>Work done</li>
+      </ul>
+    </li>
+    <li>After this lecture you should be able to
+      <ul>
+        <li>Parametrise a given curve in two or three dimensions to prepare it for integration</li>
+        <li>Compute the arc length of a curve and explain its relation to the line element</li>
+        <li>Evaluate scalar line integrals and vector line integrals along a specified path</li>
+        <li>Apply vector line integrals to calculate the work done by a force field along a given path</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 5 Q1–Q3 · Problem Sheet 3 Q2 · Problem Sheet 8 Q1 · Read: Notes §4.2.1–4.2.2</p>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
