@@ -1,350 +1,398 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 20 (Term 2, Lecture 10: real integrals by residues), December 2026.
+  Same format as the Term 1 decks. New teaching material is marked NEW. Original backed up; also in Dropbox version history.
+  No history slide: no main named theorem.
+  Also fixes: the original called Reveal.initialize twice and used KaTeX; now MathJax 3 like the other decks.
+
+  Module leader's decision (2026-12-11): add a short section on trigonometric integrals (z = e^{i theta}), so that
+  Term 2 Sheet 7 Q1 practises taught material. Worked example: int_0^{2pi} d theta/(2 + cos theta) = 2 pi/sqrt 3 (not Q1).
+
+  Corrections (please check):
+    1. dz written for dx in the real integrals (Ex 20.1, Ex 20.2); now dx.
+    2. Ex 20.1: two "&" on one aligned line (misrendered); fixed.
+    3. Ex 20.2: "two of these lies" -> lie; "altogether" -> all together.
+    4. The ML bound, previously only an image (MLI.png), is now written out.
+    5. Title "AdvancedCalculus" -> "Advanced Calculus". Review lead-in "should be / be able" -> "should / be able"; item unchanged;
+       "trigonometric integrals" added to the "covered" list.
+  Quick checks avoid Sheet 7 (1/(x^2+1), 1/((x^2+a^2)(x^2+b^2)), cos 3 theta/(5 - 4 cos theta)).
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 20: Real integrals by residues</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Advanced Calculus</h1>
-		<h2>Lecture 20</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  
-	<!-- ################################################### -->
-    <!-- ################################################### -->				
-	<section align="left">
-		<h1>AdvancedCalculus L20</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 					
-			<li>Residue integration for real integrals</li></span>							
-			<br>
-			<li>Examples</li>										
-		</ul>
-		
-	</section>					
-			
-											
-	<section>
-		<section  align="left">					
-			<h3>Residue integration for real integrals</h3>					
-					
-			<p>It is a quite surprising consequence of complex analysis that many real integrals
-			that arise in science and technology can be solved using the techniques of residue theory</p>					
-			
-			<span class="fragment fade-in">
-			<p>In this course we shall consider integrals of the form</p>
-			\[
-			\int_{-\infty}^\infty f(x)\,\mathrm{d}x
-			\]
-			<p>With $f(x)$ a real-valued function</p>
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>Such an integral is termed an <em>improper integral</em> and has the meaning</p>
-			\[
-			 \int_{-\infty}^\infty f(x)\,\mathrm{d}x = \lim_{a\to-\infty}\int_a^0 f(x)\,\mathrm{d}x +\lim_{b\to\infty}\int_0^b f(x)\,\mathrm{d}x
-			\]
-			</span>
-		</section>
-		<section  align="left">		
-		<p>We will further restrict ourselves to functions of the form</p>
-		\[
-		 f(x)=\frac{P(x)}{Q(x)}
-		\]
-		<p>With $P, Q$ polynomials</p>
-		
-		<p class="fragment fade-in">We will require $Q(x)$ to have degree at least two units higher than that of $P(x)$ and be such that $Q$ is non-zero for all real values of $x$</p>
-		
-		<span class="fragment fade-in">
-		<p>Examples of functions satisfying these conditions are</p>
-		\[
-		 \frac{1}{1+x^2}, \quad\frac{x^2+1}{x^4+1} \quad\text{and}\quad \frac{1}{(x^2-2x+5)^2}
-		\]
-		<p><em>i.e.</em> rational functions</p>
-		</span>
-		</section>
-	</section>
-			
-	<section>
-		<section  align="left">										
-		<p>Now consider the contour integral</p>
-		\[
-		\oint_\mathcal{C} f(z)\mathrm{d}z 
-		\]
-		<p>where $f$ is the same function as in the integral </p>
-		\[
-		\int_{-\infty}^\infty f(x)\mathrm{d}x
-		\]
-		<p>and $\mathcal{C}$ is the contour in the figure</p>
-		
-		<span class="fragment fade-in">
-		<p>Now</p>
-		
-		<p>$\bullet ~~f$ is rational</p>
-		
-		<p>$\bullet ~~$ so has finitely many poles</p>
-		
-		<p>$\bullet ~~$ for large enough $R$ all poles in the upper half-plane will be contained in $\mathcal{C}$</p>
-		</span>
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:350px;left:650px"				
-				height="175"					
-				src="figures/ContourUpper.png">
-					
-		</section>
-		<section  align="left">											
-			<p>Thus by the <em>residue theorem</em> we have that</p>
-			\[
-			 \oint_\mathcal{C}f(z)\mathrm{d}z =\int_\mathcal{S}f(z)\mathrm{d}z+\int_{-R}^R f(x)\mathrm{d}x = 2\pi i\sum_j\mathrm{Res}(f; z_j)~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-			\]
-			<p>Here, the sum is over all poles in the upper half-plane</p>
-			
-			<span class="fragment fade-in">
-			<p>We can rewrite the above as </p>
-			\[
-			 \int_{-R}^R f(x)\mathrm{d}x = 2\pi i \sum_j \mathrm{Res}(f; z_j)-\int_\mathcal{S}f(z)\mathrm{d}z~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-			\]
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>And so in the $R\to\infty$ limit we have</p> 
-			\[
-			\color{red}{\boxed{\color{white}{
-			\int_{-\infty}^\infty f(x)\mathrm{d}x = 2\pi i \sum_j \mathrm{Res}(f; z_j)}}}~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-			\]
-					
-			<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:425px;left:625px"				
-				height="100"					
-				src="figures/MLI.png">		
-			</span>
-			
-			<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:165px;left:700px"				
-				height="150"					
-				src="figures/ContourUpper.png">		
-		</section>
-		<section  align="left">									
-		<p>To summarise, we can compute real integrals of the form </p>
-		\[
-		 \int_{-\infty}^\infty f(x)\mathrm{d}x
-		\]
-		<p>With $f(x)=P(x)/Q(x)$ such that $Q$ is non-zero for all real $x$ and is of degree at least 2 greater
-		than the numerator $P$ using the following formula</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		 \int_{-\infty}^\infty f(x)\mathrm{d}x = 2\pi i \sum_j \mathrm{Res}(f; z_j)}}}
-		\]
-		
-		<p class="fragment fade-in"> Importantly, the sum is over all poles in the upper half-plane</p>
-		
-		<p class="fragment fade-in">Hopefully, all this will become clear after we consider some examples...</p>
-		
-		</section>
-	</section>
-			
-	<section align="left">
-		<h1>AdvancedCalculus L20</h1>
-		<br>
-		<ul>
-			
-			<li>Residue integration for real integrals</li>
-			<br>
-			<span style="color: #00FF00"> 					
-			<li>Examples</li>								</span>		
-		</ul>
-		
-	</section>				
-			
-	<section>
-		<section  align="left">									
-		
-		<h3>Example 20.1</h3> 
-		<p>Show that</p>
-		\[
-		 \int_{-\infty}^\infty \frac{x}{(x^2-2x+2)^2}\mathrm{d}x = \frac{\pi}{2}
-		\]
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>The function $f(x) = P(x)/Q(x)$ satisfies the conditions required to use the residue theorem since</p>
-		\[
-		P(x) = x \quad \text{and}\quad Q(x) = (x^2-2x+2)^2
-		\]
-		<p>So that $Q$ (fourth order) has degree three units higher than $P$ (first order) and also $Q$ has no real roots</p>
-		</span>
-		
-		<span class="fragment fade-in">
-		<p style="color:#00FF00">Note that the function $f$ has singularities $z_{1,2}=1\pm i$ both being second order poles and that only
-		one of these lies in the upper half-plane</p>
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:50px;left:750px"				
-				height="175"					
-				src="figures/Ex20p1.png">
-		</span>
-		</section>
-		
-		<section  align="left">									
-		<p>Thus we can compute the integral as</p>
-		\[
-		 \int_{-\infty}^\infty \frac{x}{(x^2-2x+2)^2}\, \mathrm{d}z= 2\pi i \mathrm{Res}(f;1+i)
-		\]
-		<p>Thus we need to compute the residue of $f$ at $z_1=1+i:$</p>
-		\[
-		 \begin{align*}
-		 \mathrm{Res}(f;1+i) &=\lim_{z\to 1+i}\left\{\frac{\mathrm{d}}{\mathrm{d}z}\bigg[(z-(1+i))^2f(z)\bigg]\right\}\\
-		 &= \frac{\mathrm{d}}{\mathrm{d}z}\bigg[\frac{z}{(z-(1-i))^2}\bigg]_{z=1+i}\\
-		 &=\bigg[\frac{1}{(z-(1-i))^2}-\frac{2z}{(z-(1-i))^3}\bigg]_{z=1+i}
-		 &= \frac{1}{(2i)^2}-\frac{2(1+i)}{(2i)^3} = \color{red}{\boxed{\color{white}{\frac{1}{4i}}}}
-		 \end{align*}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Thus</p>
-		\[
-		\int_{-\infty}^\infty \frac{x}{(x^2-2x+2)^2}\, \mathrm{d}z = 2\pi i\frac{1}{4i} = \color{red}{\boxed{\color{white}{\frac{\pi}{2}}}}
-		\]
-		<p>As required</p>
-		</span>
-		</section>
-	</section>
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 20: Real integrals by residues</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    New this year: a short section on trigonometric integrals (z = e^{i theta}), needed for Sheet 7 Q1.
+    The other NEW slides (recipe, quick checks, common mistakes, the course in one slide) can be skipped if time is short.
+  </aside>
+</section>
 
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 20</h2>
+  <ul class="agenda">
+    <li class="current">Residue integration for real integrals</li>
+    <li>Examples</li>
+    <li>Trigonometric integrals</li>
+  </ul>
+</section>
 
-	<section>
-		<section  align="left">									
-		
-		<h3>Example 20.2</h3> 
-		<p>Show that</p>
-		\[
-		 \int_0^\infty \frac{\mathrm{d}x}{1+x^4} = \frac{\pi}{2\sqrt{2}}
-		\]
-						
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>The function $f(x) = P(x)/Q(x)$ satisfies the conditions required to use the residue theorem since</p>
-		\[
-		P(x) = 1 \quad \text{and}\quad Q(x) = 1+x^4
-		\]
-		<p>So that $Q$ (fourth order) has degree four units higher than $P$ (zeroth order) and also $Q(x)$ has no real roots</p>
-		</span>
-		
-		<span class="fragment fade-in">
-		<p style="color:#00FF00">Note that the function $f$ has singularities $z_{n}=e^{(2n-1)\pi i/4}, n=1,\ldots 4$ all four being first order poles and that 
-		two of these lies in the upper half-plane</p>
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:50px;left:750px"				
-				height="175"					
-				src="figures/Ex20p2.png">
-		</span>
-		</section>
-		
-		<section  align="left">									
-		<p>Thus we can compute the integral as</p>
-		\[
-		 \int_{-\infty}^\infty \frac{1}{1+x^4}\, \mathrm{d}z= 2\pi i \bigg(\mathrm{Res}(f;e^{\pi i/4}) + \mathrm{Res}(f;e^{3\pi i/4})\bigg)
-		\]
-		<p>Thus we need to compute the residues of $f$ at $z_1=e^{\pi i/4}$ and $z_2=e^{3\pi i/4}$:</p>
-		
-		<span class="fragment fade-in">
-		<p> Since $f$ is rational and the poles are first order we have </p>
-		\[
-		 \mathrm{Res}(f;z_0) = \left.\frac{p}{q'}\right|_{z=z_0}
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>In our case</p>		
-		\[
-		 p=1 \quad \text{and}\quad q' = \frac{\mathrm{d}}{\mathrm{d}z}\left(1+z^4\right) = 4z^3
-		\]
-		<p>Thus</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		\mathrm{Res}(f; z_1) = \left.\frac{1}{4z^3}\right|_{z=z_1} =\frac{1}{4}e^{-3\pi i/4}=-\frac{1}{4}e^{\pi i/4} \quad\text{and}\quad\mathrm{Res}(f; z_2) = \left.\frac{1}{4z^3}\right|_{z=z_2} =\frac{1}{4}e^{-9\pi i/4}=\frac{1}{4}e^{-\pi i/4}}}}
-		\]
-				
-		</section>
-		
-		<section  align="left">									
-		<p>Putting this altogether we find that</p>
-		\[
-		\begin{align*}
-		 \int_{-\infty}^\infty \frac{1}{1+x^4}\, \mathrm{d}z &= 2\pi i \bigg(\mathrm{Res}(f;e^{\pi i/4}) + \mathrm{Res}(f;e^{3\pi i/4})\bigg)\\
-		 &=2\pi i \bigg(-\frac{1}{4}e^{\pi i/4}+\frac{1}{4}e^{-\pi i/4}\bigg)\\
-		 &= -\frac{2\pi i}{4}2i\sin\left(\frac{\pi}{4}\right) = \pi\frac{1}{\sqrt{2}}
-		 \end{align*}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>To obtain the final result we note that since the integrand $f=1/(1+x^4)$ is an <em>even function</em>, that</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		\begin{align*}		
-		 \int_{0}^\infty \frac{1}{1+x^4}\, \mathrm{d}z &=\frac{1}{2}\int_{-\infty}^\infty \frac{1}{1+x^4}\, \mathrm{d}z\\
-		 &= \frac{\pi}{2\sqrt{2}}		 
-		 \end{align*}}}}
-		\]
-		<p>As required</p>
-		</span>
-		</section>
-	</section>
+<!-- ===================================================== Setup (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §6.0.3</span>
+    <h3>Residue integration for real integrals</h3>
+    <p>A surprising consequence of complex analysis: many <strong>real</strong> integrals that arise in science and engineering can be evaluated using residues.</p>
+    <div class="fragment">
+      <p>First we consider integrals of the form</p>
+      \[ \int_{-\infty}^\infty f(x)\,\mathrm{d}x, \qquad f \text{ real-valued} \]
+    </div>
+    <div class="fragment">
+      <p>Such an integral is an <em>improper integral</em>, meaning</p>
+      \[ \int_{-\infty}^\infty f(x)\,\mathrm{d}x = \lim_{a\to-\infty}\int_a^0 f(x)\,\mathrm{d}x +\lim_{b\to\infty}\int_0^b f(x)\,\mathrm{d}x \]
+    </div>
+  </section>
 
-	<section>
-		<h2 style="color:#00FF00">Lecture 20 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-					<ul>
-						<li>residue integration of real integrals</li>													
-						<li>examples</li>
-					</ul><br>
-					<li>After this lecture you should be </li>
-					<ul>
-						<li>be able to apply the residue theorem to compute real integrals that commonly arise in engineering and physics applications</li>												
-					</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+  <section>
+    <h3>Which functions?</h3>
+    <p>We restrict ourselves to rational functions $\ f(x)=\dfrac{P(x)}{Q(x)}$, with $P$, $Q$ polynomials such that</p>
+    <div class="box key">
+      <span class="box-title">Conditions</span>
+      <ol>
+        <li>$\deg Q \geq \deg P + 2$, and</li>
+        <li>$Q(x)\neq0$ for all real $x$ (no poles on the real axis).</li>
+      </ol>
+    </div>
+    <div class="fragment">
+      <p>Examples satisfying these conditions:</p>
+      \[ \frac{1}{1+x^2}, \qquad \frac{x^2+1}{x^4+1}, \qquad \frac{1}{(x^2-2x+5)^2} \]
+    </div>
+    <p class="fragment small muted">Condition 1 makes the integral converge, and (next slides) makes the arc contribution vanish.</p>
+  </section>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== The method (vertical stack) -->
+<section>
+  <section>
+    <h3>The contour</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+      <div>
+        <p>Consider $\displaystyle\oint_\mathcal{C} f(z)\,\mathrm{d}z$, with the same $f$, where $\mathcal{C}$ is the segment $[-R,R]$ followed by the semicircle $\mathcal{S}$: $|z|=R$ in the upper half-plane.</p>
+        <ul>
+          <li class="fragment">$f$ is rational, so it has finitely many poles;</li>
+          <li class="fragment">so for $R$ large enough, $\mathcal{C}$ encloses <strong>all</strong> the poles in the upper half-plane.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="figures/svg/L20-contour.svg" style="height:330px;width:auto;max-width:100%"
+             alt="A semicircular contour: the real segment from -R to R, then the arc S of radius R back through the upper half-plane. Poles z1 and z2 in the upper half-plane are inside; z3 in the lower half-plane is not counted.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>The argument</h3>
+    <p>By the residue theorem (Lecture 19), summing over the poles $z_j$ in the upper half-plane,</p>
+    \[ \oint_\mathcal{C}f(z)\,\mathrm{d}z = \int_{-R}^R f(x)\,\mathrm{d}x + \int_\mathcal{S}f(z)\,\mathrm{d}z = 2\pi i\sum_j\mathrm{Res}(f; z_j) \]
+    <div class="fragment box key">
+      <span class="box-title">The arc vanishes ($ML$ bound)</span>
+      <p>$\displaystyle\left|\int_\mathcal{S} f\,\mathrm{d}z\right| \leq \underbrace{\max_{\mathcal{S}}|f|}_{M}\times\underbrace{\pi R}_{L}$.
+      Since $\deg Q\geq\deg P+2$, for large $R$ we have $|f(z)|\leq K/R^2$ on $\mathcal{S}$, so the arc integral is at most $\dfrac{K\pi}{R}\to0$ as $R\to\infty$.</p>
+    </div>
+    <div class="fragment">
+      <p>Letting $R\to\infty$:</p>
+      \[ \answer{\int_{-\infty}^\infty f(x)\,\mathrm{d}x = 2\pi i \sum_{\text{upper half-plane}} \mathrm{Res}(f; z_j)} \]
+    </div>
+    <aside class="notes">The ML bound was previously shown only as an image (MLI.png); it is now written out.</aside>
+  </section>
+
+  <!-- NEW: recipe -->
+  <section>
+    <h3>A recipe</h3>
+    <div class="box key">
+      <span class="box-title">To evaluate $\int_{-\infty}^\infty \frac{P(x)}{Q(x)}\,\mathrm{d}x$</span>
+      <ol>
+        <li><strong>Check</strong> the conditions: $\deg Q\geq\deg P+2$ and no real zeros of $Q$.</li>
+        <li><strong>Find</strong> the zeros of $Q$ and keep only those with $\mathrm{Im}\,z>0$.</li>
+        <li><strong>Compute</strong> the residues there (Lecture 19: $p/q'$ for simple poles).</li>
+        <li><strong>Multiply</strong> their sum by $2\pi i$.</li>
+        <li><strong>Check:</strong> the answer must be real (and positive if $f>0$).</li>
+      </ol>
+    </div>
+    <p class="fragment small">For an even integrand, $\int_0^\infty = \frac12\int_{-\infty}^\infty$ (Example 20.2).</p>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 20</h2>
+  <ul class="agenda">
+    <li class="done">Residue integration for real integrals</li>
+    <li class="current">Examples</li>
+    <li>Trigonometric integrals</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 20.1 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 20.1</span>
+      <p>Show that $\displaystyle\int_{-\infty}^\infty \frac{x}{(x^2-2x+2)^2}\,\mathrm{d}x = \frac{\pi}{2}$.</p>
+    </div>
+    <div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+      <div>
+        <div class="fragment">
+          <span class="solution-label">Solution</span>
+          <p>$P(x) = x$ (degree 1) and $Q(x) = (x^2-2x+2)^2$ (degree 4): the degree difference is $3\geq2$, and $Q$ has no real roots.</p>
+        </div>
+        <p class="fragment">$x^2-2x+2=0$ gives $z=1\pm i$, so $f$ has <strong>second-order</strong> poles at $1\pm i$. Only $1+i$ is in the upper half-plane.</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L20-ex1.svg" style="height:260px;width:auto;max-width:100%"
+             alt="The semicircular contour with a pole at 1+i inside and a pole at 1-i below the real axis, outside.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 20.1 (ctd)</h3>
+    <p>So $\displaystyle\int_{-\infty}^\infty \frac{x}{(x^2-2x+2)^2}\,\mathrm{d}x = 2\pi i\,\mathrm{Res}(f;1+i)$. Writing $f(z) = \dfrac{z}{(z-(1+i))^2(z-(1-i))^2}$,</p>
+    \[ \begin{align*}
+      \mathrm{Res}(f;1+i) &=\lim_{z\to 1+i}\frac{\mathrm{d}}{\mathrm{d}z}\Big[(z-(1+i))^2f(z)\Big]
+      = \frac{\mathrm{d}}{\mathrm{d}z}\left[\frac{z}{(z-(1-i))^2}\right]_{z=1+i}\\
+      &=\left[\frac{1}{(z-(1-i))^2}-\frac{2z}{(z-(1-i))^3}\right]_{z=1+i}
+      = \frac{1}{(2i)^2}-\frac{2(1+i)}{(2i)^3} = \answer{\frac{1}{4i}}
+    \end{align*} \]
+    <div class="fragment">
+      <p>Thus</p>
+      \[ \int_{-\infty}^\infty \frac{x}{(x^2-2x+2)^2}\,\mathrm{d}x = 2\pi i\cdot\frac{1}{4i} = \answer{\frac{\pi}{2}} \]
+      <p>as required. Real, as it must be.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 20.2 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 20.2</span>
+      <p>Show that $\displaystyle\int_0^\infty \frac{\mathrm{d}x}{1+x^4} = \frac{\pi}{2\sqrt{2}}$.</p>
+    </div>
+    <div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+      <div>
+        <div class="fragment">
+          <span class="solution-label">Solution</span>
+          <p>$P = 1$ (degree 0) and $Q = 1+x^4$ (degree 4), and $Q$ has no real roots.</p>
+        </div>
+        <p class="fragment">The poles are the fourth roots of $-1$ (Lecture 11): $z_n=e^{(2n-1)\pi i/4}$, $n=1,\ldots, 4$, all simple. Two of them, $e^{\pi i/4}$ and $e^{3\pi i/4}$, lie in the upper half-plane.</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L20-ex2.svg" style="height:260px;width:auto;max-width:100%"
+             alt="The four poles of 1/(1+z^4) on the unit circle at angles 45, 135, 225 and 315 degrees; the two in the upper half-plane lie inside the semicircular contour.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 20.2 (ctd)</h3>
+    <p>So $\displaystyle\int_{-\infty}^\infty \frac{\mathrm{d}x}{1+x^4} = 2\pi i \Big(\mathrm{Res}(f;e^{\pi i/4}) + \mathrm{Res}(f;e^{3\pi i/4})\Big)$.</p>
+    <div class="fragment">
+      <p>The poles are simple, so use $\mathrm{Res}(f;z_0) = p(z_0)/q'(z_0)$ with $p=1$, $q' = 4z^3$:</p>
+      \[ \answer{\mathrm{Res}(f; e^{\pi i/4}) = \frac{1}{4}e^{-3\pi i/4}=-\frac{1}{4}e^{\pi i/4}, \qquad \mathrm{Res}(f; e^{3\pi i/4}) = \frac{1}{4}e^{-9\pi i/4}=\frac{1}{4}e^{-\pi i/4}} \]
+    </div>
+    <div class="fragment">
+      <p>Putting these together,</p>
+      \[ \int_{-\infty}^\infty \frac{\mathrm{d}x}{1+x^4} = \frac{2\pi i}{4}\left(e^{-\pi i/4}-e^{\pi i/4}\right) = \frac{2\pi i}{4}\left(-2i\sin\frac{\pi}{4}\right) = \frac{\pi}{\sqrt{2}} \]
+    </div>
+    <div class="fragment">
+      <p>The integrand is <em>even</em>, so</p>
+      \[ \int_{0}^\infty \frac{\mathrm{d}x}{1+x^4} =\frac{1}{2}\int_{-\infty}^\infty \frac{\mathrm{d}x}{1+x^4} = \answer{\frac{\pi}{2\sqrt{2}}} \]
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick checks -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (3 minutes)</span>
+    <p>(a) Which integrand does <strong>not</strong> satisfy the conditions for this method?</p>
+    <ol class="choices">
+      <li>$\dfrac{1}{x^4+1}$</li>
+      <li>$\dfrac{x^2}{x^2+1}$</li>
+      <li>$\dfrac{1}{x^2+x+1}$</li>
+      <li>$\dfrac{x}{(x^2+4)^2}$</li>
+    </ol>
+    <p>(b) Evaluate $\displaystyle\int_{-\infty}^{\infty}\frac{\mathrm{d}x}{x^2+2x+2}$.</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) <strong>B:</strong> the degree difference is $0$ (in fact the integral diverges).
+    (b) The poles are $-1\pm i$; in the upper half-plane, $\mathrm{Res}(f;-1+i) = \dfrac{1}{2z+2}\Big|_{-1+i} = \dfrac{1}{2i}$, so the integral is $2\pi i\cdot\dfrac{1}{2i} = \pi$.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 20</h2>
+  <ul class="agenda">
+    <li class="done">Residue integration for real integrals</li>
+    <li class="done">Examples</li>
+    <li class="current">Trigonometric integrals</li>
+  </ul>
+</section>
+
+<!-- ===================================================== NEW: trigonometric integrals (vertical stack) -->
+<section>
+  <section>
+    <h3>Trigonometric integrals</h3>
+    <p>A second type of real integral: $\displaystyle\int_0^{2\pi} F(\cos\theta,\sin\theta)\,\mathrm{d}\theta$, where $F$ is a rational function.</p>
+    <div class="fragment box key">
+      <span class="box-title">Substitute $z=e^{i\theta}$</span>
+      <p>As $\theta$ runs from $0$ to $2\pi$, $z$ goes once round the unit circle $|z|=1$, anticlockwise. Then</p>
+      \[ \cos\theta = \frac{1}{2}\left(z+\frac1z\right),\qquad \sin\theta = \frac{1}{2i}\left(z-\frac1z\right),\qquad \mathrm{d}\theta = \frac{\mathrm{d}z}{iz} \]
+      <p class="small">More generally $\cos n\theta = \frac12\left(z^n+z^{-n}\right)$ and $\sin n\theta = \frac{1}{2i}\left(z^n - z^{-n}\right)$ (Euler's formula, Lecture 11).</p>
+    </div>
+    <p class="fragment">The real integral becomes $\displaystyle\oint_{|z|=1} g(z)\,\mathrm{d}z$ with $g$ rational, and the residue theorem does the rest: <strong>only poles inside the unit circle count</strong>.</p>
+    <aside class="notes">New section, added at the module leader's request (2026-12-11) so that Sheet 7 Q1 practises taught material. The example below is deliberately different from Q1.</aside>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 20.3</span>
+      <p>Show that $\displaystyle\int_0^{2\pi} \frac{\mathrm{d}\theta}{2+\cos\theta} = \frac{2\pi}{\sqrt3}$.</p>
+    </div>
+    <div class="cols" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center">
+      <div>
+        <div class="fragment">
+          <span class="solution-label">Solution</span>
+          <p>With $z = e^{i\theta}$,</p>
+          \[ \begin{align*} \int_0^{2\pi} \frac{\mathrm{d}\theta}{2+\cos\theta} &= \oint_{|z|=1}\frac{1}{2+\frac12\left(z+\frac1z\right)}\cdot\frac{\mathrm{d}z}{iz}\\ &= \oint_{|z|=1}\frac{2}{i\left(z^2+4z+1\right)}\,\mathrm{d}z \end{align*} \]
+        </div>
+        <p class="fragment">$z^2+4z+1=0$ gives $z=-2\pm\sqrt3$. Only $z_1 = -2+\sqrt3\approx-0.27$ is inside $|z|=1$.</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L20-trig.svg" style="height:230px;width:auto;max-width:100%"
+             alt="The unit circle with the pole at -2 plus root 3 inside it and the pole at -2 minus root 3 outside.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 20.3 (ctd)</h3>
+    <p>$z_1$ is a simple pole, so by the $p/q'$ rule with $p = \dfrac{2}{i}$, $q = z^2+4z+1$:</p>
+    \[ \mathrm{Res}(g; z_1) = \frac{2/i}{2z_1+4} = \frac{2}{i\cdot 2\sqrt3} = \frac{1}{i\sqrt3} \]
+    <div class="fragment">
+      <p>By the residue theorem,</p>
+      \[ \int_0^{2\pi} \frac{\mathrm{d}\theta}{2+\cos\theta} = 2\pi i\cdot\frac{1}{i\sqrt3} = \answer{\frac{2\pi}{\sqrt3}} \]
+    </div>
+    <p class="fragment small"><span class="accent">Check:</span> the integrand lies between $\tfrac13$ and $1$, so the answer must lie between $\tfrac{2\pi}{3}\approx2.09$ and $2\pi$. And $2\pi/\sqrt3\approx3.63$ ✓.</p>
+    <p class="fragment small muted">For Sheet 7 Q1, use $\cos3\theta = \frac12(z^3+z^{-3})$; there is then also a pole at $z=0$ to include.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Including poles in the <strong>lower</strong> half-plane (or, for trig integrals, outside $|z|=1$).</li>
+        <li>Using the method when $\deg Q < \deg P+2$, or when $Q$ has real zeros.</li>
+        <li>Forgetting $\mathrm{d}\theta = \mathrm{d}z/(iz)$, which adds a factor $1/z$ and possibly a pole at $0$.</li>
+        <li>Getting the order of a pole wrong: $(x^2-2x+2)^2$ gives <strong>double</strong> poles.</li>
+        <li>Forgetting to halve for $\int_0^\infty$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>A real integral must give a <strong>real</strong> answer: if an $i$ survives, look for a slip.</li>
+        <li>A positive integrand must give a positive answer.</li>
+        <li>Rough size: bound the integrand above and below (Example 20.3).</li>
+        <li>Odd integrand over $(-\infty,\infty)$? The answer is $0$.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: the course in one slide -->
+<section class="dense">
+  <h3>The course in one slide</h3>
+  <table class="compare">
+    <thead><tr><th>Term 1</th><th>Term 2</th></tr></thead>
+    <tbody>
+      <tr><td>Limits and partial derivatives (L2)</td><td>Complex derivative: independent of direction; CR equations (L12)</td></tr>
+      <tr><td>Mixed partial derivatives are equal (L2)</td><td>Real and imaginary parts of analytic functions are harmonic (L12–13)</td></tr>
+      <tr><td>Line integrals, conservative fields (L5–6)</td><td>Contour integrals; antiderivatives and path independence (L15)</td></tr>
+      <tr><td>Green's theorem; the vortex field (L6–7)</td><td>Cauchy's theorem; $\oint\mathrm{d}z/z = 2\pi i$ (L15–16)</td></tr>
+      <tr><td>Taylor's theorem (L4)</td><td>Laurent series, residues, real integrals (L17–20)</td></tr>
+    </tbody>
+  </table>
+  <p class="fragment small"><span class="accent">One idea runs through it all:</span> an integral round a closed curve is decided by what happens <em>inside</em> it.</p>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 20 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>residue integration of real integrals</li>
+        <li>examples</li>
+        <li>trigonometric integrals</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to apply the residue theorem to compute real integrals that commonly arise in engineering and physics applications</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 7 (Term 2), Q1, Q5–Q6 · Read: Notes Part II §6.0.3</p>
+  <aside class="notes">Lead-in fixed; the item is unchanged. "Trigonometric integrals" added to the covered list (new section).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

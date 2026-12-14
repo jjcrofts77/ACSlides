@@ -1,369 +1,363 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 19 (Term 2, Lecture 9: residues and the residue theorem), December 2026.
+  Same format as the Term 1 decks. New teaching material is marked NEW. Original backed up; also in Dropbox version history.
+  History: Cauchy already has full slides in Lectures 12 and 15, so no new history slide (a pointer is given).
+  Also fixes: the original called Reveal.initialize twice and used KaTeX; now MathJax 3 like the other decks.
+
+  Corrections (please check):
+    1. Opening sentence: "analytic on and within a closed curve containing the point z0" -> analytic on and inside C.
+    2. Definition 19.1: the residue is defined as b1 (the original defined it as "the non-zero part of the integral").
+    3. Multiple-singularity formula: summation index clash (n, i, m) tidied to k = 1..m.
+    4. Ex 19.1: the second part was labelled "(a)"; now "(b)". \textcolor removed.
+    5. p/q' rule: p and q need only be analytic, not polynomials; q needs a simple zero.
+    6. Ex 19.2: "since f is continuous" -> since the expression is continuous there (f itself is not defined at the pole).
+    7. "over page" -> "on the previous slides". Review lead-in "should be / be able" -> "should / be able"; items unchanged.
+  Not derived on purpose: the simple-pole formula b1 = lim (z - a) f(z) is Sheet 6 Q4.
+  Quick checks avoid Sheet 7 (2i/(z^2+1), 1/(z^3 - z), 2z - i/(z+i)).
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 19: Residues and the residue theorem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Advanced Calculus</h1>
-		<h2>Lecture 19</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  
-	<!-- ################################################### -->
-    <!-- ################################################### -->				
-	<section align="left">
-		<h1>Advanced Calculus L19</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 					
-			<li>The residue theorem &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</li></span>							
-			<br>
-			<li>Examples</li>										
-		</ul>
-		
-	</section>					
-			
-				
-	<section>
-		<section  align="left">					
-			<h3>Residues</h3>					
-						
-			<p>From Cauchy's theorem we know that if $f$ is analytic on and within a closed curve containing the point $z_0$ then</p>
-			\[
-			 I = \oint_\mathcal{C} f(z)\mathrm{d}z = 0
-			\]			
-						
-			<p class="fragment fade-in">In general, if $f(z)$ is <em>not</em> analytic within $\mathcal{C}$ then $I$ is nonzero</p>
-			
-			<p class="fragment fade-in">If $z_0$ is the only singularity in $\mathcal{C}$ then the integral can be easily evaluated</p>
-			
-			<span class="fragment fade-in">
-			<p>To see this let us represent $f(z)$ by its Laurent series about the point $z_0$:
-			
-			\[
-			 f(z) = \sum_{n=0}^\infty a_n(z-z_0)^n + \sum_{n=1}^{\infty} \frac{b_{n}}{(z-z_0)^n}
-			\]
-			</span>
-			
-			<p class="fragment fade-in">Integrating term by term gives...</p>
-			
-		</section>
-				
-		<section  align="left">				
-			\[
-			\oint_\mathcal{C}f(z)\mathrm{d}z = \sum_{n=0}^\infty \oint_\mathcal{C}a_n(z-z_0)^n\mathrm{d}z + \sum_{n=1}^\infty \oint_\mathcal{C}\frac{b_n}{(z-z_0)^n}\mathrm{d}z
-			\]
-			<p>Here $\mathcal{C}$ is the curve given by $|z-z_0|=r$</p>
-			
-			<span class="fragment fade-in">
-			<p>Now recall that </p>
-			\[			
-			 \oint_\mathcal{C}(z-z_0)^n\mathrm{d}z = \begin{cases} 2\pi i,&n=-1\\0,&\text{otherwise}\end{cases}
-			\]
-			</span>
-			
-			<span class="fragment fade-in">
-			<p >So that the only non-zero term in the above integral is the $b_1$ term so that</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			 \oint_\mathcal{C}f(z)\mathrm{d}z = 2\pi ib_1}}}
-			\]
-			</span>
-			
-			<p class="fragment fade-in" style="color:#00FF00"> The $b_1$ term is the coefficient on the first negative power term in the LS</p>
-		</section>
-				
-		<section  align="left">										
-		<p>The ideas presented above can be extended using the <em>multiple annulus theorem</em></p> 
-		
-		<span class="fragment fade-in">
-		<p>If $\mathcal{C}_i$ are $m$ closed paths within $\mathcal{C}$ each enclosing an isolated singularity $z_i$ of $f(z)$ then it can be shown that<p>		
-		\[
-		 \oint_\mathcal{C}f(z)\mathrm{d}z = 2\pi i\sum_{n=1}^m b_{1}^{(n)}
-		\]
-		<p>where $b_1^{(i)}$ indicates the coefficient associated with the first negative power term in the LS of $f$ expanded about the point $z_i$</p>
-		</span>
-		
-		<span class="fragment fade-in">
-		<textBox touch-action="none" >
-			<boxTitle>
-			<h3>Definition 19.1 &emsp;(Residue)</h3>
-			</boxTitle>			
-			<p>The non-zero part of the integral arising due to the singularity at $z_0$ is known as the <em>residue</em> of $f(z)$ and is denoted $\mathrm{Res}(f;z_0), $
-			<em>i.e.</em></p>
-			\[
-			\oint_\mathcal{C} f(z)\mathrm{d}z = 2\pi i\mathrm{Res}(f;z_0)
-			\]
-			<p></p>
-		</textBox>
-		</span>
-		</section>
-			
-	</section>
-			
-	<section  align="left">					
-		<h3>The Residue Theorem</h3>					
-				
-		<p>By simple analogy we obtain the following important result</p>
-		
-				<textBox touch-action="none" >
-			<boxTitle>
-			<h3>Theorem 19.1 &emsp;(Residue theorem)</h3>
-			</boxTitle>			
-			<p>If $f(z)$ is analytic on and inside the simple closed path $\mathcal{C}$ except at a finite number of isolated singularities of $f$, $z_1, z_2, \ldots, z_m$, then</p>
-			\[
-			\oint_\mathcal{C} f(z)\mathrm{d}z = 2\pi i\sum_{n=1}^m \mathrm{Res}(f;z_n)
-			\]
-			<p></p>
-		</textBox>
-		<p class="fragment fade-in" style="color:#00FF00">As we shall see the above theorem has many important consequences...</p>
-	</section>
-			
-			
-			
-	<!-- ################################################### -->
-    <!-- ################################################### -->				
-	<section align="left">
-		<h1>Advanced Calculus L19</h1>
-		<br>
-		<ul>			
-			<li>The residue theorem &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;</li>
-			<br>
-			<span style="color: #00FF00"> 					
-			<li>Examples</li></span>
-		</ul>
-		
-	</section>						
-			
-	<section>
-		<section  align="left">										
-					
-		<h3>Example 19.1</h3> 
-		<p>Find the singularities and corresponding residues of</p>
-		\[
-			f(z) = \frac{z^2+5z+3}{(z-1)(z+2)^2}
-		\]
-		
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>The function has 2 poles:</p>
-		\[
-		z_1=1 \quad\text{and}\quad z_2=-2
-		\]
-		<p>which are first and second order, respectively</p>
-		</span>
-		
-		<span class="fragment fade-in">
-		 <p>Let us rewrite $f$ using partial fractions</p>
-		 \[
-		 f(z) = \frac{z^2+5z+3}{(z-1)(z+2)^2} = \frac{1}{z-1}+\frac{1}{(z+2)^2}
-		 \]
-		</span>		
-		</section>
-				
-		<section  align="left">										
-			<p> (a) $z_1=1$</p>
-			
-			<span  class="fragment fade-in">
-			<p>Since we are expanding about $z_1=1$, we want to write $f$ in the form </p>
-			\[
-			\begin{align*}
-			 f(z) &= \frac{1}{z-1}+\frac{1}{(z+2)^2}\\ 
-			 &=\sum_{n=0}^\infty a_n(z-1)^n + \sum_{n=1}^\infty \frac{b_n}{(z-1)^n}
-			 \end{align*}
-			\]			
-			</span>
-			
-			<p class="fragment fade-in">The first term in line one above is already in the correct form</p>
-			
-			<span  class="fragment fade-in">
-			<p> The second term is analytic at $z=1$ so we can write it as a Taylor series:</p>
-			\[
-			 \frac{1}{(z+2)^2} = \frac{1}{9}-\frac{2}{27}(z-1)+\frac{1}{27}(z-1)^2-\cdots \quad\text{\textcolor{#00FF00}{(exercise)}}
-			\]
-			</span>
-			<span class="fragment fade-in">
-			<p>Thus the Laurent series at $z_1=1$ is </p>
-			\[			
-			f(z) = \color{red}{\boxed{\color{white}{\frac{1}{z-1}}}}\color{white}{+\frac{1}{9}-\frac{2}{27}(z-1)+\frac{1}{27}(z-1)^2-\cdots} \implies \color{red}{\boxed{\color{white}{\mathrm{Res}(f; 1)=1}}}
-			\]			
-			</span>
-		</section>
-				
-		<section  align="left">										
-			<p> (a) $z_2=-2$</p>
-						<span  class="fragment fade-in">
-			<p>Since we are expanding about $z_2=-2$, we want to write $f$ in the form </p>
-			\[
-			\begin{align*}
-			 f(z) &= \frac{1}{z-1}+\frac{1}{(z+2)^2}\\ 
-			 &=\sum_{n=0}^\infty a_n(z+2)^n + \sum_{n=1}^\infty \frac{b_n}{(z+2)^n}
-			 \end{align*}
-			\]			
-			</span>
-			<p class="fragment fade-in">The second term in line one above is already in the correct form</p>
-			
-			<span  class="fragment fade-in">
-			<p> The first term is analytic at $z_2=-2$ so we can write it as a Taylor series:</p>
-			\[
-			 \frac{1}{(z-1)} = -\frac{1}{3}-\frac{z+2}{9}-\frac{1}{27}(z+2)^2-\frac{1}{81}(z+2)^3-\cdots \quad\text{\textcolor{#00FF00}{(exercise)}}
-			\]
-			</span>
-			<span class="fragment fade-in">
-			<p>Thus the Laurent series at $z_2=-2$ is </p>
-			\[			
-			f(z) = \frac{1}{(z+2)^2}-\frac{1}{3}-\frac{z+2}{9}-\frac{1}{27}(z+2)^2-\frac{1}{81}(z+2)^3-\cdots \implies \color{red}{\boxed{\color{white}{\mathrm{Res}(f; -2)=0}}}
-			\]			
-		</section>
-			
-	</section>
-			
-	<section>
-		<section  align="left">		
-			<h3>Additional results</h3>				
-			<p>Sometimes we can compute the residue without reference to the LS</p>
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 19: Residues and the residue theorem</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (the picture, which method when, Example 19.3, quick checks, common mistakes) can be skipped if time is short.
+  </aside>
+</section>
 
-			<p class="fragment fade-in">1. If $z_i$ is a <em>removable singularity</em> then $\mathrm{Res}(f;z_i)=0$</p>
-			
-			<span class="fragment fade-in">
-			<p>2. If $z_i$ is a <em>simple pole</em> then </p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			 \mathrm{Res}(f;z_i) = b_1 = \lim_{z\to z_i}\left\{(z-z_i)f(z)\right\}}}}
-			\]
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>3. If $z_i$ is a <em>pole of order $m$</em> then</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			 \mathrm{Res}(f;z_i) =\lim_{z\to z_i}\left\{\frac{1}{(m-1)!}\frac{\mathrm{d}^{m-1}}{\mathrm{d}z^{m-1}}\left((z-z_i)^mf(z)\right)\right\}}}}
-			\]
-			</span>
-			
-			<p style="color:#00FF00" class="fragment fade-in"> If $z_i$ is an <em>essential singularity</em> then we need to compute the LS to determine the residue</p>
-		</section>
-				
-		<section  align="left">	
-			<p>Another result that is sometimes useful is the following:</p>
-			
-			<p>Assuming that</p>
-			\[
-			 f(z) = \frac{p(z)}{q(z)} \quad\text{with } p(z_i)\neq 0
-			\]
-			<p>and that $q(z)$ has a simple zero at $z_i$ then</p>
-			
-			\[
-			\color{red}{\boxed{\color{white}{
-			 \mathrm{Res}(f; z_i) = \frac{p(z_i)}{q'(z_i)}}}}
-			\]
-			
-			<p style="color:#00FF00">In the above $p(z)$ and $q(z)$ are polynomial functions</p>
-						
-		</section>						
-			
-	</section>
-			
-	<section>
-		<section  align="left">										
-			<h3>Example 19.2</h3> 
-			<p>Using the results over page compute the residues of the function</p>
-			\[
-			 f(z) = \frac{z^2+5z+3}{(z-1)(z+2)^2}
-			\]
-			<p>thus verifying our earlier results</p>
-				
-			<h3>Solution</h3>
-			<span class="fragment fade-in">
-			<p>Since $z_1=1$ is a simple pole we have that</p>
-			\[
-			 \begin{align*}
-			 \mathrm{Res}(f; 1) &= \lim_{z\to 1}\left\{(z-1)f(z)\right\}\\
-			 &=\lim_{z\to 1}\left\{\frac{z^2+5z+3}{(z+2)^2}\right\}= \left.\frac{z^2+5z+3}{(z+2)^2}\right|_{z=1} = \color{red}{\boxed{\color{white}{1}}}
-			 \end{align*} 
-			\]
-			</span>
-			<p style="color:#00FF00" class="fragment fade-in">The last line follows since $f$ is continuous</p>		
-		</section>
-				
-		<section  align="left">										
-			<p> Since $z_2=-2$ is a second order pole we have that</p>
-			\[
-			 \begin{align*}
-			 \mathrm{Res}(f; -2) &= \lim_{z\to -2}\left\{\frac{\mathrm{d}}{\mathrm{d}z}\left((z+2)^2f(z)\right)\right\}\\
-			 &=\lim_{z\to -2}\left\{\frac{\mathrm{d}}{\mathrm{d}z}\left(\frac{z^2+5z+3}{z-1}\right)\right\}\\
-			 &=\lim_{z\to -2}\left\{\frac{z^2-2z-8}{(z-1)^2}\right\} = \left.\frac{z^2-2z-8}{(z-1)^2}\right|_{z=-2} = \color{red}{\boxed{\color{white}{0}}}
-			 \end{align*} 
-			\]		
-			<p>Again the last line follows since $f$ is continuous</p>
-			
-			<p style="color:#00FF00" class="fragment fade-in">Which is in agreement with our earlier result</p>
-		</section>
-			
-	</section>
-	
-	<section>
-		<h2 style="color:#00FF00">Lecture 19 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-				<ul>
-					<li>residues</li>
-					<li>the residue theorem</li>												
-					<li>examples</li>
-				</ul><br>
-			<li>After this lecture you should be </li>
-				<ul>
-					<li>be able to compute the residues of a function at its isolated singularities</li>						
-					<li>know how to apply the residue theorem to evaluate integrals of complex valued functions</li>
-				</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 19</h2>
+  <ul class="agenda">
+    <li class="current">The residue theorem</li>
+    <li>Examples</li>
+  </ul>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Residues (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §6.0.1</span>
+    <h3>Residues</h3>
+    <p>From Cauchy's theorem (Lecture 15), if $f$ is analytic on and inside a simple closed curve $\mathcal{C}$, then</p>
+    \[ \oint_\mathcal{C} f(z)\,\mathrm{d}z = 0 \]
+    <p class="fragment">If $f$ is <em>not</em> analytic inside $\mathcal{C}$, the integral is in general non-zero.</p>
+    <div class="fragment">
+      <p>Suppose $z_0$ is the only singularity inside $\mathcal{C}$, and it is isolated. Represent $f$ by its Laurent series about $z_0$ (Lecture 18):</p>
+      \[ f(z) = \sum_{n=0}^\infty a_n(z-z_0)^n + \sum_{n=1}^{\infty} \frac{b_{n}}{(z-z_0)^n} \]
+    </div>
+    <p class="fragment">and integrate term by term round a small circle $|z-z_0|=r$ (by the annulus theorem, this gives the same answer as $\mathcal{C}$).</p>
+  </section>
+
+  <section>
+    <h3>Only $b_1$ survives</h3>
+    \[ \oint_\mathcal{C}f(z)\,\mathrm{d}z = \sum_{n=0}^\infty a_n\oint_\mathcal{C}(z-z_0)^n\,\mathrm{d}z + \sum_{n=1}^\infty b_n\oint_\mathcal{C}\frac{\mathrm{d}z}{(z-z_0)^n} \]
+    <div class="fragment">
+      <p>Recall (Lecture 16) that</p>
+      \[ \oint_\mathcal{C}(z-z_0)^n\,\mathrm{d}z = \begin{cases} 2\pi i,&n=-1\\0,&\text{otherwise}\end{cases} \]
+    </div>
+    <div class="fragment">
+      <p>so the only non-zero term is the $b_1$ term:</p>
+      \[ \answer{\oint_\mathcal{C}f(z)\,\mathrm{d}z = 2\pi i\,b_1} \]
+    </div>
+    <p class="fragment accent">$b_1$ is the coefficient of $\dfrac{1}{z-z_0}$, the first negative power in the Laurent series.</p>
+  </section>
+
+  <section>
+    <h3>More than one singularity</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+      <div>
+        <p>By the multiple annulus theorem (Lecture 16), if $\mathcal{C}$ encloses isolated singularities $z_1,\ldots,z_m$ of $f$, put a small circle round each:</p>
+        \[ \oint_\mathcal{C}f(z)\,\mathrm{d}z = 2\pi i\sum_{k=1}^m b_{1}^{(k)} \]
+        <p>where $b_1^{(k)}$ is the coefficient of $\dfrac{1}{z-z_k}$ in the Laurent series of $f$ about $z_k$.</p>
+      </div>
+      <figure>
+        <img src="figures/svg/L19-residues.svg" style="height:320px;width:auto;max-width:100%"
+             alt="A closed curve C enclosing three singularities z1, z2, z3, each surrounded by a small dashed circle. A fourth singularity lies outside C and is labelled outside: ignored.">
+      </figure>
+    </div>
+    <div class="fragment box definition">
+      <span class="box-title">Definition 19.1 (residue)</span>
+      <p>The coefficient $b_1$ in the Laurent series of $f$ about an isolated singularity $z_0$ is the <em>residue</em> of $f$ at $z_0$, written $\mathrm{Res}(f;z_0)$. So $\ \oint_\mathcal{C} f\,\mathrm{d}z = 2\pi i\,\mathrm{Res}(f;z_0)$ for a curve enclosing only $z_0$.</p>
+    </div>
+    <aside class="notes">Definition reworded: the original defined the residue as "the non-zero part of the integral"; it is b1, and the integral is 2 pi i times it.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Residue theorem -->
+<section>
+  <h3>The residue theorem</h3>
+  <div class="box theorem">
+    <span class="box-title">Theorem 19.1 (Residue theorem)</span>
+    <p>If $f(z)$ is analytic on and inside the positively oriented simple closed path $\mathcal{C}$, except at finitely many isolated singularities $z_1, z_2, \ldots, z_m$ inside $\mathcal{C}$, then</p>
+    \[ \oint_\mathcal{C} f(z)\,\mathrm{d}z = 2\pi i\sum_{k=1}^m \mathrm{Res}(f;z_k) \]
+  </div>
+  <ul>
+    <li class="fragment">It contains everything since Lecture 15: no singularities inside gives Cauchy's theorem; $f = g(z)/(z-z_0)$ gives Cauchy's integral formula, since $\mathrm{Res} = g(z_0)$.</li>
+    <li class="fragment">Singularities <strong>outside</strong> $\mathcal{C}$ contribute nothing.</li>
+  </ul>
+  <p class="fragment accent">Integration becomes algebra: find the residues inside $\mathcal{C}$ and add them up. Lecture 20 uses this for real integrals.</p>
+  <p class="fragment small muted">Cauchy developed this "calculus of residues"; see his history slides in Lectures 12 and 15.</p>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 19</h2>
+  <ul class="agenda">
+    <li class="done">The residue theorem</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 19.1 (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §6.0.2</span>
+    <div class="box example">
+      <span class="box-title">Example 19.1</span>
+      <p>Find the singularities and corresponding residues of $\displaystyle f(z) = \frac{z^2+5z+3}{(z-1)(z+2)^2}$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>The function has two poles: $z_1=1$ (simple) and $z_2=-2$ (order 2).</p>
+    </div>
+    <div class="fragment">
+      <p>Partial fractions give</p>
+      \[ f(z) = \frac{z^2+5z+3}{(z-1)(z+2)^2} = \frac{1}{z-1}+\frac{1}{(z+2)^2} \]
+      <p class="small muted">(Check: the coefficient of $\frac{1}{z+2}$ turns out to be $0$.)</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 19.1 (ctd): (a) $z_1=1$</h3>
+    <p>We want $f$ in the form $\ \displaystyle\sum_{n=0}^\infty a_n(z-1)^n + \sum_{n=1}^\infty \frac{b_n}{(z-1)^n}$.</p>
+    <ul>
+      <li class="fragment">The term $\dfrac{1}{z-1}$ is already in this form.</li>
+      <li class="fragment">$\dfrac{1}{(z+2)^2}$ is analytic at $z=1$, so it has a Taylor series there (exercise):
+        \[ \frac{1}{(z+2)^2} = \frac{1}{9}-\frac{2}{27}(z-1)+\frac{1}{27}(z-1)^2-\cdots \]</li>
+    </ul>
+    <div class="fragment">
+      <p>So the Laurent series about $z_1=1$ is</p>
+      \[ f(z) = \frac{1}{z-1}+\frac{1}{9}-\frac{2}{27}(z-1)+\cdots \implies \answer{\mathrm{Res}(f; 1)=1} \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 19.1 (ctd): (b) $z_2=-2$</h3>
+    <p>Now we want $f$ in the form $\ \displaystyle\sum_{n=0}^\infty a_n(z+2)^n + \sum_{n=1}^\infty \frac{b_n}{(z+2)^n}$.</p>
+    <ul>
+      <li class="fragment">The term $\dfrac{1}{(z+2)^2}$ is already in this form.</li>
+      <li class="fragment">$\dfrac{1}{z-1}$ is analytic at $z=-2$, so (exercise)
+        \[ \frac{1}{z-1} = -\frac{1}{3}-\frac{z+2}{9}-\frac{(z+2)^2}{27}-\cdots \]</li>
+    </ul>
+    <div class="fragment">
+      <p>So the Laurent series about $z_2=-2$ is</p>
+      \[ f(z) = \frac{1}{(z+2)^2}-\frac{1}{3}-\frac{z+2}{9}-\cdots \implies \answer{\mathrm{Res}(f; -2)=0} \]
+    </div>
+    <p class="fragment small"><span class="accent">Note:</span> a pole can have residue $0$. There is a $1/(z+2)^2$ term but no $1/(z+2)$ term.</p>
+    <aside class="notes">Relabelled: the original headed this part "(a)" as well.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Shortcuts (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>Computing residues without the Laurent series</h3>
+    <p>Sometimes we can compute the residue directly:</p>
+    <ol>
+      <li class="fragment">If $z_0$ is a <em>removable singularity</em>, then $\mathrm{Res}(f;z_0)=0$.</li>
+      <li class="fragment">If $z_0$ is a <em>simple pole</em>, then
+        \[ \answer{\mathrm{Res}(f;z_0) = \lim_{z\to z_0}\big\{(z-z_0)f(z)\big\}} \]</li>
+      <li class="fragment">If $z_0$ is a <em>pole of order $m$</em>, then
+        \[ \answer{\mathrm{Res}(f;z_0) =\lim_{z\to z_0}\left\{\frac{1}{(m-1)!}\frac{\mathrm{d}^{m-1}}{\mathrm{d}z^{m-1}}\Big((z-z_0)^mf(z)\Big)\right\}} \]</li>
+    </ol>
+    <p class="fragment accent">If $z_0$ is an <em>essential singularity</em>, we must compute the Laurent series to find the residue.</p>
+    <aside class="notes">The proof of rule 2 is Sheet 6 Q4, so it is not derived here. Rule 3 with m = 1 gives rule 2.</aside>
+  </section>
+
+  <section>
+    <h3>One more shortcut: $p/q'$</h3>
+    <div class="box key">
+      <span class="box-title">Simple zero of the denominator</span>
+      <p>If $f(z) = \dfrac{p(z)}{q(z)}$ with $p$, $q$ analytic at $z_0$, $p(z_0)\neq 0$, and $q$ has a <strong>simple</strong> zero at $z_0$, then</p>
+      \[ \answer{\mathrm{Res}(f; z_0) = \frac{p(z_0)}{q'(z_0)}} \]
+    </div>
+    <div class="fragment box example">
+      <span class="box-title">Example</span>
+      <p>$f(z) = \dfrac{e^z}{\sin z}$ at $z_0=0$: $\ p = e^z$, $q = \sin z$, $q'(0) = \cos 0 = 1$, so $\ \mathrm{Res}(f;0) = \dfrac{e^0}{1} = 1$.</p>
+      <p class="small muted">No need to factorise $q$, which is why this rule is so useful.</p>
+    </div>
+    <aside class="notes">Corrected: the original said p and q are polynomials; they need only be analytic.</aside>
+  </section>
+
+  <!-- NEW: which method -->
+  <section>
+    <h3>Which method when?</h3>
+    <table class="compare">
+      <thead><tr><th>Type of $z_0$</th><th>Quickest route to $\mathrm{Res}(f;z_0)$</th></tr></thead>
+      <tbody>
+        <tr><td>removable</td><td>$0$</td></tr>
+        <tr><td>simple pole, $f = p/q$</td><td>$p(z_0)/q'(z_0)$, or $\lim (z-z_0)f(z)$</td></tr>
+        <tr><td>pole of order $m\ge2$</td><td>the derivative formula, or the Laurent series if it is easy</td></tr>
+        <tr><td>essential</td><td>the Laurent series (Lecture 18)</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment small">Always <strong>classify first</strong> (Lectures 14 and 18): the formula for a simple pole gives nonsense at a double pole.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 19.2 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 19.2</span>
+      <p>Use the results on the previous slides to compute the residues of $\displaystyle f(z) = \frac{z^2+5z+3}{(z-1)(z+2)^2}$, verifying Example 19.1.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>$z_1=1$ is a simple pole, so</p>
+      \[ \mathrm{Res}(f; 1) = \lim_{z\to 1}\big\{(z-1)f(z)\big\} = \lim_{z\to 1}\frac{z^2+5z+3}{(z+2)^2} = \frac{9}{9} = \answer{1} \]
+    </div>
+    <p class="fragment small muted">We can substitute $z=1$ because $\frac{z^2+5z+3}{(z+2)^2}$ is continuous there (unlike $f$ itself).</p>
+  </section>
+
+  <section>
+    <h3>Example 19.2 (ctd)</h3>
+    <p>$z_2=-2$ is a pole of order $m=2$, so</p>
+    \[ \begin{align*}
+      \mathrm{Res}(f; -2) &= \lim_{z\to -2}\frac{\mathrm{d}}{\mathrm{d}z}\Big((z+2)^2f(z)\Big) = \lim_{z\to -2}\frac{\mathrm{d}}{\mathrm{d}z}\left(\frac{z^2+5z+3}{z-1}\right)\\
+      &=\lim_{z\to -2}\frac{z^2-2z-8}{(z-1)^2} = \frac{4+4-8}{9} = \answer{0}
+    \end{align*} \]
+    <p class="fragment">This agrees with Example 19.1.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: Ex 19.3 -->
+<section>
+  <div class="box example">
+    <span class="box-title">Example 19.3 (using the residue theorem)</span>
+    <p>For the same $f$, evaluate $\displaystyle\oint_\mathcal{C} f(z)\,\mathrm{d}z$ anticlockwise round (a) $|z|=3$ and (b) $|z+2|=1$.</p>
+  </div>
+  <div class="fragment">
+    <p><strong>(a)</strong> Both poles, $1$ and $-2$, lie inside $|z|=3$:</p>
+    \[ \oint_\mathcal{C} f\,\mathrm{d}z = 2\pi i\big(\mathrm{Res}(f;1)+\mathrm{Res}(f;-2)\big) = 2\pi i(1+0) = \answer{2\pi i} \]
+  </div>
+  <div class="fragment">
+    <p><strong>(b)</strong> Only $z=-2$ lies inside $|z+2|=1$ ($z=1$ is a distance $3$ away), so</p>
+    \[ \oint_\mathcal{C} f\,\mathrm{d}z = 2\pi i\cdot\mathrm{Res}(f;-2) = \answer{0} \]
+    <p class="small muted">Zero, even though $f$ has a double pole inside: what matters is the residue.</p>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: quick checks -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (3 minutes)</span>
+    <p>Find: &nbsp; (a) $\mathrm{Res}\left(\dfrac{1}{z^2+4};\,2i\right)$ &nbsp;&nbsp; (b) $\mathrm{Res}\left(\dfrac{e^z}{z^3};\,0\right)$ &nbsp;&nbsp; (c) $\mathrm{Res}\left(e^{1/z};\,0\right)$</p>
+    <ol class="choices">
+      <li>(a) $-\tfrac{i}{4}$, (b) $\tfrac12$, (c) $1$</li>
+      <li>(a) $\tfrac{1}{4i}$, (b) $1$, (c) $0$</li>
+      <li>(a) $\tfrac{1}{4}$, (b) $\tfrac12$, (c) $1$</li>
+      <li>(a) $-\tfrac{i}{4}$, (b) $\tfrac16$, (c) $\infty$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> (a) $p/q' = \dfrac{1}{2z}\Big|_{2i} = \dfrac{1}{4i} = -\dfrac{i}{4}$.
+    (b) From Example 18.2, the $\frac1z$ coefficient is $\frac{1}{2!}$.
+    (c) $e^{1/z} = 1+\frac1z+\frac{1}{2!z^2}+\cdots$, so $b_1 = 1$.</p>
+    <p class="muted">B's (a) is right but unsimplified; its (b) and (c) are wrong. D's (b) takes the $z^0$ coefficient; a residue is never "$\infty$".</p>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Including residues at singularities <strong>outside</strong> $\mathcal{C}$.</li>
+        <li>Using the simple-pole formula at a pole of order $2$ or more (the limit is then infinite).</li>
+        <li>Taking the wrong coefficient: the residue is the coefficient of $(z-z_0)^{-1}$, not of the lowest power.</li>
+        <li>Forgetting the $\frac{1}{(m-1)!}$ in the order-$m$ formula.</li>
+        <li>Forgetting the factor $2\pi i$ in the residue theorem.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Draw $\mathcal{C}$, mark every singularity, and tick those inside.</li>
+        <li>Check a residue two ways when you can (Examples 19.1 and 19.2).</li>
+        <li>Clockwise contour? Multiply by $-1$.</li>
+        <li>For a rational $f$ whose denominator degree is at least $2$ more than the numerator's, the residues at all the poles add up to $0$.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">The last sanity check follows from shrinking the integral round a huge circle to zero; it can be mentioned without proof.</aside>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 19 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>residues</li>
+        <li>the residue theorem</li>
+        <li>examples</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to compute the residues of a function at its isolated singularities</li>
+        <li>know how to apply the residue theorem to evaluate integrals of complex valued functions</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 6 (Term 2), Q4; Problem Sheet 7, Q2–Q4 · Read: Notes Part II §6.0.1–6.0.2</p>
+  <aside class="notes">Lead-in fixed; the two items are unchanged.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

@@ -1,422 +1,420 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 17 (Term 2, Lecture 7: Taylor series of complex functions), December 2026.
+  Same format as the Term 1 decks. New teaching material is marked NEW. Original backed up; also in Dropbox version history.
+  History slide: Brook Taylor and Colin Maclaurin (MacTutor, December 2026). Portraits from Wikimedia Commons, public domain:
+  Taylor1720.jpg (Hans Hysing, c. 1720, Royal Society); Maclaurin1795.jpg (David Steuart Erskine, c. 1795).
+  Also fixes: the original called Reveal.initialize twice and used KaTeX; now MathJax 3 like the other decks.
+
+  Corrections (please check):
+    1. Ex 17.1: the sum started at n = 1; it starts at n = 0 (f^(n)(1) = (-1)^n n! for n = 0, 1, 2, ...).
+    2. Ex 17.5: "4^2/4!" -> z^4/4!.
+    3. Ex 17.2: "the Taylor series at z0" -> at z0 = 0; "a first order pole at z0 = 1" -> at z = 1.
+    4. Taylor's theorem stated precisely: f analytic in the disc |z - z0| < R => the series converges to f there.
+    5. Ex 17.3: broken fragment class (the line was always hidden/styled wrongly). "over page" -> "on the previous slide".
+    6. Review lead-in "should be / recall" -> "should / recall"; items unchanged.
+  Quick checks avoid Sheet 6 Q1 (cos z about pi/2; 1/(1+z) about 1).
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 17: Taylor series of complex functions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Advanced Calculus</h1>
-		<h2>Lecture 17</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  
-	<!-- ################################################### -->
-    <!-- ################################################### -->				
-	<section align="left">
-		<h1>Advanced Calculus L17</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 					
-			<li>Taylor series of complex functions</li>
-			</span>																
-			<br>					
-			<li>Examples</li>										
-		</ul>
-	</section>				
-			
-		
-	<section>
-		<section  align="left">		
-			<h3>Taylor series revision</h3>
-			
-			<p>Recall that the Taylor series of a real-valued function $f(x)$ is given by</p>
-			
-			\[
-			\begin{align*}
-			f(x)&=\sum_{n=0}^\infty a_n(x-x_0)^n\\
-			&= \sum_{n=0}^\infty \frac{f^{(n)}(x_0)}{n!}(x-x_0)^n\\
-			&= f(x_0) + f'(x_0)(x-x_0) + \frac{f^{''}(x_0)}{2}(x-x_0)^2 + \cdots
-			\end{align*}
-			\]
-			<p>where $f^{(n)}(x_0)$ denotes the $n$th derivative of $f$ evaluated at $x_0$</p>
-			
-			<p class="fragment fade-in" style="color: #00FF00">The <em>Maclaurin series</em> is the expansion about $x_0=0$</p>
-		</section>
-				
-		<section  align="left">									
-			<p>Examples of well-known Taylor series:</p>
-			
-			<div align="center">			
-			<textBox touch-action="none">
-				<p>
-				\[
-				\begin{align*}
-					\sin(x) &=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots\\
-					e^x &= 1 + x +\frac{x^2}{2!}+\frac{x^3}{3!}+\frac{x^4}{4!}+\cdots\\
-					(1+x)^p &= 1 + px +\frac{p(p-1)}{2!}x^2+\frac{p(p-1)(p-2)}{3!}x^3+\cdots\\
-					\ln(1+x) &= x -\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots 			
-				\end{align*}
-				\]
-				</p>
-			</textBox>
-			</div>
-			
-		</section>
-								
-	</section>	
-			
-	<section>
-		<section  align="left">									
-			<h3>Example 17.1 </h3> 
-			<p>The Taylor series expansion of $f(x)=x^{-1}$ about $x_0=1$ is</p>
-			\[
-				\begin{align*}
-					 f(x) &= \frac{1}{x} = \sum_{n=1}^\infty \frac{f^{(n)}(1)}{n!}(x-1)^n\\
-						  &= 1-(x-1)+(x-1)^2-(x-1)^3+\cdots
-				\end{align*}
-			\]
-			<p>since $f^{(n)}(1)=(-1)^nn!$, $n=1,2,\ldots$</p>
-			
-			<span class="fragment fade-in">
-			<p>	Terms of the Taylor series are plotted in the figures below</p>
-			<img style="margin:0px;padding:0px;border: 3px solid white;position:absolute;top:450px;left:100px"				
-				height="200"		
-				src="figures/Ex17p1.png">
-			</span>
-		</section>
-				
-		<section  align="left">									
-		<p>Note that a closer inspection shows that the series only converges on $(0,2)$ or in other words that
-		the <em>interval of convergence</em> is given by $|x-1|<1$</p>
-		
-		<div align="center">
-		<img style="margin:0px;padding:0px;border: 3px solid white"				
-				height="300"						
-				src="figures/Ex17p1b.png">				
-		</div>
-		</span>
-		
-		<p class="fragment fade-in" style="color:#00FF00">This is because of the singularity at $x=0$</p>
-		</section>							
-				
-	</section>	
-			
-	<section  align="left">									
-		
-		<p>The range of $x$ for which the Taylor (or Maclaurin) series converges is called 
-		the <em>interval of convergence</em></p>
-		
-		<span class="fragment fade-in">
-		<p> For instance</p>
-		
-		<p>$\quad\bullet$ $\displaystyle\sin{x}$ and $\displaystyle e^x$ converge for <em>all</em> $x\in\mathbb{R}$</p>
-		</span>
-		<p class="fragment fade-in">$\quad\bullet$ $\displaystyle (1+x)^p$ and $\displaystyle \ln(1+x)$ converge for $|x|<1$ and</p>
-		<p class="fragment fade-in">$\quad\bullet$ the Taylor series of $\displaystyle \frac{1}{x}$ about $x_0=1$ converges for 
-		$\displaystyle |x-1|<1$ as we have seen</p>
-		
-		<p class="fragment fade-in" style="color:#00FF00">Typically, the series converges on an interval of radius the distance from $x_0$ to the nearest singularity</p>
-				
-	</section>
-			
-	<section>
-		<section  align="left">									
-			<h3>Taylor series for complex functions</h3>
-					
-			<p>Conveniently, the results from real variable calculus carry over to complex variable analysis</p>
-			
-			<p class="fragment fade-in">So if a complex valued function  $f(z)$ is analytic in some region then it can be represented 
-			by the power series</p>
-			
-			<div align="center" class="fragment fade-in">			
-			<textBox touch-action="none">
-				<p>
-				\[
-				f(z) = \sum_{n=0}^\infty a_n(z-z_0)^n = \sum_{n=0}^\infty \frac{f^{(n)}(z_0)}{n!}(z-z_0)^n
-				\]
-				</p>
-			</textBox>
-			</div>
-			
-			<span class="fragment fade-in">
-			 <h3>Note</h3>
-			 <p>$\bullet$ In the complex case we have a <em>region of convergence</em> given by 
-			  $$|z-z_0| < r$$ </p>
-			 
-			 
-			 <p class="fragment fade-in">$\bullet$ The <em>radius of convergence</em>, $r$, is the distance from $z_0$ 
-			 to the nearest singularity</p>
-			</span>		
-		</section>
-			
-		<section  align="left">												
-			<p> The function $f$ needs to be analytic for the derivatives to exist in the TS formula</p>
-			
-			<p class="fragment fade-in" style="color: #00FF00">Importantly, a TS can be differentiated (or integrated) term by term within its circle of convergence with the resulting expression valid within
-			the same circle</p>
-			
-			<span  class="fragment fade-in">
-			<p> Recalling Cauchy's derivative formula</p>
-			\[
-			 f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint \frac{f(z)}{(z-z_0)^{n+1}}\mathrm{d}z			 
-			\]
-			<p>we see that the Taylor series coefficients can be written as</p>
-			\[
-			\color{#00FF00}{\boxed{\color{white}{
-			 a_n = \frac{1}{2\pi i}\oint \frac{f(z)}{(z-z_0)^{n+1}}\mathrm{d}z			  }}}
-			\]
-			</span>
-		</section>
-			
-	</section>
-			
-	
-	<!-- ################################################### -->
-    <!-- ################################################### -->				
-	<section align="left">
-		<h1>Advanced Calculus L17</h1>
-		<br>
-		<ul>
-			
-			<li>Taylor series of complex functions</li>
-			<span style="color: #00FF00"> 					
-			<br>					
-			<li>Examples</li>								</span>		
-		</ul>
-	</section>	
-			
-	<section>
-		<section  align="left">													
-					
-		<h3>Example 17.2</h3> 
-		<p>Let $f(z)=1/(1-z)$ then since </p>
-			\[
-				f^{(n)}(z) = \frac{n!}{(1-z)^{n+1}} \quad\text{we have }\quad f^{(n)}(0)=n!
-			\]
-		<span class="fragment fade-in">	
-		<p>And so the Taylor series at $z_0$ (<em>i.e.</em> the Maclaurin series) is given by</p>
-		\[
-		 \frac{1}{1-z}=\sum_{n=0}^\infty z^n = 1+z+z^2+z^3+\cdots
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>The region of convergence for this TS is shown in the figure and is given mathematically as</p>
-		\[
-		 |z|<1 \quad \color{#00FF00}{\text{a circle of radius one centred at the origin}}
-		\]
-		<p>Note that $f$ has a singularity (a first order pole) at $z_0=1$</p>
-		
-		<img style="margin:0px;padding:0px;border: 3px solid white;position:absolute;top:0px;left:750px"				
-				height="150"		
-				src="figures/RoC.png">
-		</p>
-					
-		</section>
-			
-		<section  align="left">												
-		<p>Note we could have also used the Binomial series expansion to work out the TS of $1/(1-z)$ as follows:</p>
-		\[
-		 \begin{align*}
-		  \frac{1}{1-z} = \left(1+(-z)\right)^{-1} &= 1+(-1)(-z)+\frac{(-1)(-2)}{2!}(-z)^2+\frac{(-1)(-2)(-3)}{3!}(-z)^3+\cdots\\
-		  &= 1+z+z^2+z^3+\cdots
-		 \end{align*}
-		\]
-				
-		<span class="fragment fade-in">
-		<p> Recall that the Binomial series is given by</p>
-		\[
-		 \begin{align*}
-		 \left(1+z\right)^{p} &=\sum_{k=0}^\infty \binom{p}{k} z^k\\
-		 &= 1+pz+\frac{p(p-1)}{2!}z^2+\cdots
-		 \end{align*}
-		\]
-			
-		</p>In our example $p=-1$</p>
-		</span>
-		</section>
-			
-	</section>
-			
-				
-	<section  align="left">													
-		
-		<h3>Example 17.3</h3> 
-		<p>Let $f(z)=e^z$ then since $f^{(n)}(z)=e^z$ we have that</p>
-		\[
-			e^z = \sum_{n=0}^\infty \frac{z^n}{n!} = 1 + z+ \frac{z^2}{2!}+\frac{z^3}{3!}+\cdots
-		\]					
-		
-		<p class="fragment fade-in style="color:#00FF00">This series converges for all $z\in\mathbb{C}$</p>
-				
-	</section>
-	
-	<section>
-			
-		<section  align="left">												
-	
-			<h3>Example 17.4</h3> 
-			<p>Find the Maclaurin series of $f(z) = 1/(1+z^2)$</p>
-				
-			<h3>Solution</h3>
-			
-			<span class="fragment fade-in">
-			<p>We need to work out the first few derivatives of $f$:</p>
-			
-			\[
-			\begin{align*}
-			f'(z) &= \frac{-2z}{(1+z^2)^2}\\
-			f''(z) &= \frac{-2}{(1+z^2)^2}+\frac{8z^2}{(1+z^2)^3}\\
-			f'''(z)&=\frac{24z}{(1+z^2)^3}-\frac{48z^3}{(1+z^2)^4}\\
-			f^{(4)}(z)&= \frac{24}{(1+z^2)^3}-\frac{288z^2}{(1+z^2)^4}+\frac{384z^4}{(1+z^2)^5}
-			\end{align*}
-			\]
-			</span>
-			<span class="fragment fade-in">
-			Thus
-			\[
-			f(0) = 1, ~ f'(0) = f'''(0)=0,~ f''(0)=-2! \quad \text{and}\quad  f^{(4)}(0) = 4!
-			\]		 
-			</span>
-			
-		</section>
-		
-		<section  align="left">												
-		<p>Therefore</p>
-		\[
-		 \begin{align*}
-		  f(z) = \frac{1}{1+z^2}&= f(0) + f'(0)z + \frac{f''(0)z^2}{2!}+ \frac{f'''(0)z^3}{3!}+ \frac{f^{(4)}(0)z^4}{4!}+\cdots\\
-		  &= 1 -z^2+z^4-z^6+\cdots
-		 \end{align*}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>Alternatively, recall that</p>
-		\[
-		 \frac{1}{1-z} = 1+z+z^2+z^3+z^4+\cdots
-		\]
-		<p> and so</p>
-		\[
-		 \frac{1}{1-(-z^2)} = 1+(-z^2)+(-z^2)^2+(-z^2)^3+(-z^2)^4+\cdots = 1-z^2+z^4-\cdots
-		\]
-		</span>
-		</section>
-			
-	</section>
-	
-	<section  align="left">												
-		
-	<p>Other useful Taylor series include</p>
-	
-	<div align="center">
-		<textBox touch-action="none">
-			<p>
-			\[
-			\begin{align*}
-			 \cos(z) &= \sum_{n=0}^\infty (-1)^n\frac{z^{2n}}{(2n)!}= 1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots\\
-			 \sin(z) &=\sum_{n=0}^\infty (-1)^n\frac{z^{2n+1}}{(2n+1)!} = z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots\\
-			 \cosh(z) &=\sum_{n=0}^\infty \frac{z^{2n}}{(2n)!}=1+\frac{z^2}{2!}+\frac{z^4}{4!}+\cdots\\
-			 \sinh(z) &=\sum_{n=0}^\infty \frac{z^{2n+1}}{(2n+1)!} =z+\frac{z^3}{3!}+\frac{z^5}{5!}+\cdots\\
-			\end{align*}
-			\]
-				</p>
-		</textBox>
-	</div>
-				
-	</section>
-				
-	<section  align="left">												
-	
-		<h3>Example 17.5</h3> 
-		<p>Use the Taylor series over page to show that</p>
-		\[
-			\cosh(z) = \frac{1}{2}\left(e^z+e^{-z}\right)
-		\]
-				
-		<h3>Solution</h3>
-		
-		<span class="fragment fade-in">
-		\[
-		 \begin{align*}
-		 \frac{1}{2}\left(e^z+e^{-z}\right) &=\frac{1}{2}\left[\left(1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\cdots\right)+\left(1+(-z)+\frac{(-z)^2}{2!}+\frac{(-z)^3}{3!}+\cdots\right)\right]\\
-		 &=\frac{1}{2}\left[2+2\frac{z^2}{2!}+2\frac{z^4}{4!}+\cdots\right]\\
-		 &= 1 + \frac{z^2}{2!}+ \frac{4^2}{4!}+\cdots\\
-		 &=\cosh{z}
-		 \end{align*}
-		\]
-		<p>As required</p>
-		</span>
-		
-			
-	</section>
-	
-		<section>
-		<h2 style="color:#00FF00">Lecture 17 Review</h2>
-		<br>		
-		<ul>						
-					<li>In this lecture we covered</li>
-					<ul>
-						<li>Taylor series for complex functions</li>
-						<li>regions of convergence</li>						
-						<li>examples</li>						
-					</ul><br>
-					<li>After this lecture you should be </li>
-					<ul>
-						<li>recall how to compute the Taylor series for real-valued functions</li>
-						<li>be able to extend these ideas to complex-valued functions</li>						
-						<li>be able to determine the region of convergence in both the real and complex valued cases</li>						
-					</ul><br>					
-				</ul>			
-			
-			</section>
-			
-	
-			
-		</div>
-	</div>
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 17: Taylor series of complex functions</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (history, "why radius 1?", term-by-term, building series from known ones, quick checks, common mistakes)
+    can be skipped if time is short.
+  </aside>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 17</h2>
+  <ul class="agenda">
+    <li class="current">Taylor series of complex functions</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Revision (vertical stack) -->
+<section>
+  <section class="dense">
+    <span class="notes-ref">Notes II §5.0.1</span>
+    <h3>Taylor series revision</h3>
+    <p>Recall that the Taylor series of a real function $f(x)$ about $x_0$ is</p>
+    \[ \begin{align*} f(x) &=\sum_{n=0}^\infty a_n(x-x_0)^n = \sum_{n=0}^\infty \frac{f^{(n)}(x_0)}{n!}(x-x_0)^n\\
+       &= f(x_0) + f'(x_0)(x-x_0) + \frac{f''(x_0)}{2!}(x-x_0)^2 + \cdots \end{align*} \]
+    <p>where $f^{(n)}(x_0)$ is the $n$th derivative of $f$ at $x_0$.</p>
+    <p class="fragment accent">The <em>Maclaurin series</em> is the expansion about $x_0=0$.</p>
+    <div class="fragment box key">
+      <span class="box-title">Well-known series</span>
+      \[ \begin{align*}
+        \sin x &=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots &
+        e^x &= 1 + x +\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\\
+        (1+x)^p &= 1 + px +\frac{p(p-1)}{2!}x^2+\cdots &
+        \ln(1+x) &= x -\frac{x^2}{2}+\frac{x^3}{3}-\cdots
+      \end{align*} \]
+    </div>
+  </section>
+
+  <!-- NEW: history -->
+  <section class="dense">
+    <h3>Who were Taylor and Maclaurin?</h3>
+    <div class="cols even" style="align-items:start">
+      <div>
+        <div class="cols" style="grid-template-columns:minmax(0,1fr) 110px; gap:0.6em">
+          <p><strong>Brook Taylor (1685–1731)</strong></p>
+          <img src="figures/Taylor1720.jpg" style="max-height:135px;margin:0"
+               alt="Painted portrait of Brook Taylor in a long curled wig, around 1720.">
+        </div>
+        <ul class="timeline">
+          <li><b>1685</b> Born in Edmonton, Middlesex. His father gives him a love of music and painting.</li>
+          <li><b>1709</b> Graduates LL.B. from St John's College, Cambridge; elected FRS in 1712.</li>
+          <li><b>1715</b> <em>Methodus incrementorum</em> contains the series now named after him. Gregory, Newton, Leibniz and others had found versions independently.</li>
+          <li><b>1715</b> <em>Linear Perspective</em>: he coins the phrase.</li>
+          <li><b>1772</b> Lagrange calls Taylor's theorem the basic principle of the differential calculus.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="cols" style="grid-template-columns:minmax(0,1fr) 110px; gap:0.6em">
+          <p><strong>Colin Maclaurin (1698–1746)</strong></p>
+          <img src="figures/Maclaurin1795.jpg" style="max-height:135px;margin:0"
+               alt="Drawn portrait of Colin Maclaurin in profile.">
+        </div>
+        <ul class="timeline">
+          <li><b>1709</b> Enters Glasgow University aged 11; MA at 14.</li>
+          <li><b>1717</b> Professor of mathematics at Aberdeen, aged only 19.</li>
+          <li><b>1725</b> Moves to Edinburgh, with Newton's support.</li>
+          <li><b>1742</b> <em>Treatise of Fluxions</em> uses the special case $x_0=0$, now called the Maclaurin series. He credits Taylor.</li>
+          <li><b>1745–46</b> Helps defend Edinburgh in the Jacobite rising; dies the next year, aged 48.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted">Find out more:
+      <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Taylor/" target="_blank" rel="noopener">MacTutor: Taylor</a> ·
+      <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Maclaurin/" target="_blank" rel="noopener">MacTutor: Maclaurin</a> ·
+      <a href="https://en.wikipedia.org/wiki/Taylor_series" target="_blank" rel="noopener">Wikipedia: Taylor series</a></p>
+    <aside class="notes">Optional slide. Facts checked against MacTutor in December 2026. Portraits: Wikimedia Commons, public domain
+      (Taylor: Hans Hysing, c. 1720, Royal Society; Maclaurin: drawing by David Steuart Erskine, c. 1795).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 17.1 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 17.1</span>
+      <p>The Taylor series of $f(x)=x^{-1}$ about $x_0=1$ is</p>
+      \[ \frac{1}{x} = \sum_{n=0}^\infty \frac{f^{(n)}(1)}{n!}(x-1)^n = 1-(x-1)+(x-1)^2-(x-1)^3+\cdots \]
+      <p>since $f^{(n)}(1)=(-1)^n n!$ for $n=0,1,2,\ldots$</p>
+    </div>
+    <figure class="fragment">
+      <img src="figures/svg/L17-partialsums.svg" style="height:290px;width:auto;max-width:100%"
+           alt="The graph of 1/x with partial sums of its Taylor series about 1 using 2, 4, 7 and 13 terms. The partial sums hug the curve for 0 &lt; x &lt; 2 and fly away outside that interval.">
+    </figure>
+  </section>
+
+  <section>
+    <h3>Interval of convergence</h3>
+    <p>The series only converges on $(0,2)$: the <em>interval of convergence</em> is $|x-1|<1$. This is because of the singularity at $x=0$.</p>
+    <p class="fragment">In general, the range of $x$ for which a Taylor series converges is its <em>interval of convergence</em>. For instance:</p>
+    <ul>
+      <li class="fragment">$\sin x$ and $e^x$ converge for <em>all</em> $x\in\mathbb{R}$;</li>
+      <li class="fragment">$(1+x)^p$ (for $p$ not a non-negative integer) and $\ln(1+x)$ converge for $|x|<1$;</li>
+      <li class="fragment">the Taylor series of $1/x$ about $x_0=1$ converges for $|x-1|<1$, as we have seen.</li>
+    </ul>
+    <p class="fragment accent">Typically, the series converges on an interval whose radius is the distance from $x_0$ to the nearest singularity.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Complex Taylor series (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §5.0.2</span>
+    <h3>Taylor series for complex functions</h3>
+    <p>Conveniently, the results from real calculus carry over to complex functions.</p>
+    <div class="fragment box theorem">
+      <span class="box-title">Taylor's theorem (complex)</span>
+      <p>If $f(z)$ is analytic in the disc $|z-z_0| &lt; R$, then for every $z$ in that disc</p>
+      \[ f(z) = \sum_{n=0}^\infty a_n(z-z_0)^n, \qquad a_n = \frac{f^{(n)}(z_0)}{n!} \]
+    </div>
+    <ul>
+      <li class="fragment">In the complex case we have a <em>region</em> (disc) <em>of convergence</em>, $|z-z_0| < r$.</li>
+      <li class="fragment">The <em>radius of convergence</em> $r$ is the distance from $z_0$ to the nearest singularity of $f$.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Coefficients, and differentiating term by term</h3>
+    <p>$f$ must be analytic for the derivatives in the formula to exist, and by Lecture 15 it then has derivatives of every order.</p>
+    <div class="fragment">
+      <p>Cauchy's derivative formula, $\ f^{(n)}(z_0) = \dfrac{n!}{2\pi i}\displaystyle\oint \frac{f(z)}{(z-z_0)^{n+1}}\,\mathrm{d}z$, gives the coefficients as integrals:</p>
+      \[ \answer{a_n = \frac{1}{2\pi i}\oint_\mathcal{C} \frac{f(z)}{(z-z_0)^{n+1}}\,\mathrm{d}z} \]
+      <p class="small muted">for any positively oriented simple closed curve $\mathcal{C}$ round $z_0$ inside the disc. We meet this again for Laurent series (Lecture 18).</p>
+    </div>
+    <p class="fragment accent">A Taylor series can be differentiated (or integrated) term by term inside its circle of convergence, and the result is valid in the same circle.</p>
+  </section>
+
+  <!-- NEW: why radius 1 -->
+  <section class="dense">
+    <h3>Complex numbers explain a real puzzle</h3>
+    <p>$\dfrac{1}{1+x^2} = 1-x^2+x^4-\cdots$ is smooth on the whole real line, yet its Maclaurin series converges only for $|x|<1$. Why?</p>
+    <p class="small muted">Left: the function (black) and partial sums up to $x^4$, $x^{10}$, $x^{20}$, which agree only inside the shaded interval.</p>
+    <figure>
+      <img src="figures/svg/L17-whyradius.svg" style="height:300px;width:auto;max-width:100%"
+           alt="Left: the graph of 1/(1+x^2) with partial sums of its Maclaurin series, which agree for |x| &lt; 1 and diverge outside. Right: the complex plane with poles at i and -i and the unit disc of convergence touching them.">
+    </figure>
+    <p class="fragment"><strong>Answer:</strong> as a function of $z$, $\dfrac{1}{1+z^2}$ has poles at $z=\pm i$, a distance $1$ from $0$. The disc of convergence cannot reach past them, so on the real line it stops at $\pm1$.</p>
+    <aside class="notes">New slide. The full working of this series is Example 17.4.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 17</h2>
+  <ul class="agenda">
+    <li class="done">Taylor series of complex functions</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 17.2 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 17.2</span>
+      <p>Find the Maclaurin series of $f(z)=\dfrac{1}{1-z}$ and its region of convergence.</p>
+    </div>
+    <div class="cols" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+      <div>
+        <div class="fragment">
+          <span class="solution-label">Solution</span>
+          \[ f^{(n)}(z) = \frac{n!}{(1-z)^{n+1}} \quad\text{so}\quad f^{(n)}(0)=n! \]
+        </div>
+        <div class="fragment">
+          <p>So the Taylor series about $z_0=0$ (the Maclaurin series) is</p>
+          \[ \answer{\frac{1}{1-z}=\sum_{n=0}^\infty z^n = 1+z+z^2+z^3+\cdots} \]
+        </div>
+        <p class="fragment">$f$ has a simple pole at $z=1$, a distance $1$ from $0$, so the region of convergence is $|z|<1$: the disc of radius one centred at the origin.</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L17-disc.svg" style="height:280px;width:auto;max-width:100%"
+             alt="The unit disc |z| &lt; 1 shaded, centred at z0 = 0, with a pole marked at z = 1 on its edge.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 17.2 (ctd): via the binomial series</h3>
+    <p>We could also have used the binomial series with $p=-1$:</p>
+    \[ \begin{align*} \frac{1}{1-z} = \left(1+(-z)\right)^{-1} &= 1+(-1)(-z)+\frac{(-1)(-2)}{2!}(-z)^2+\frac{(-1)(-2)(-3)}{3!}(-z)^3+\cdots\\ &= 1+z+z^2+z^3+\cdots \end{align*} \]
+    <div class="fragment box key">
+      <span class="box-title">Binomial series</span>
+      \[ \left(1+z\right)^{p} =\sum_{k=0}^\infty \binom{p}{k} z^k = 1+pz+\frac{p(p-1)}{2!}z^2+\cdots, \qquad |z|<1 \]
+    </div>
+    <p class="fragment small">This is also the geometric series $\sum z^n$, which you know sums to $\dfrac{1}{1-z}$ when $|z|<1$.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 17.3 -->
+<section>
+  <div class="box example">
+    <span class="box-title">Example 17.3</span>
+    <p>Let $f(z)=e^z$. Since $f^{(n)}(z)=e^z$, every $f^{(n)}(0)=1$, and</p>
+    \[ \answer{e^z = \sum_{n=0}^\infty \frac{z^n}{n!} = 1 + z+ \frac{z^2}{2!}+\frac{z^3}{3!}+\cdots} \]
+  </div>
+  <p class="fragment accent">This series converges for all $z\in\mathbb{C}$: $e^z$ has no singularities, so the radius of convergence is infinite.</p>
+  <p class="fragment small muted">With $z=i\theta$ this gives Euler's formula $e^{i\theta}=\cos\theta+i\sin\theta$ (Lecture 11).</p>
+</section>
+
+<!-- ===================================================== Ex 17.4 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 17.4</span>
+      <p>Find the Maclaurin series of $f(z) = \dfrac{1}{1+z^2}$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>We need the first few derivatives of $f$:</p>
+      \[ \begin{align*}
+        f'(z) &= \frac{-2z}{(1+z^2)^2}, &
+        f''(z) &= \frac{-2}{(1+z^2)^2}+\frac{8z^2}{(1+z^2)^3},\\
+        f'''(z)&=\frac{24z}{(1+z^2)^3}-\frac{48z^3}{(1+z^2)^4}, &
+        f^{(4)}(z)&= \frac{24}{(1+z^2)^3}-\frac{288z^2}{(1+z^2)^4}+\frac{384z^4}{(1+z^2)^5}
+      \end{align*} \]
+    </div>
+    <p class="fragment">Thus $\ f(0) = 1,\quad f'(0) = f'''(0)=0,\quad f''(0)=-2!\quad\text{and}\quad f^{(4)}(0) = 4!$</p>
+  </section>
+
+  <section>
+    <h3>Example 17.4 (ctd)</h3>
+    <p>Therefore</p>
+    \[ \frac{1}{1+z^2} = f(0) + f'(0)z + \frac{f''(0)}{2!}z^2+ \frac{f'''(0)}{3!}z^3+ \frac{f^{(4)}(0)}{4!}z^4+\cdots = \answer{1 -z^2+z^4-z^6+\cdots} \]
+    <div class="fragment box key">
+      <span class="box-title">Much quicker: substitute into a known series</span>
+      <p>Replace $z$ by $-z^2$ in $\dfrac{1}{1-z} = 1+z+z^2+\cdots$:</p>
+      \[ \frac{1}{1-(-z^2)} = 1+(-z^2)+(-z^2)^2+(-z^2)^3+\cdots = 1-z^2+z^4-\cdots \]
+      <p>valid for $|-z^2|<1$, i.e. $|z|<1$, as the poles at $\pm i$ predict.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Other series + Ex 17.5 (vertical stack) -->
+<section>
+  <section>
+    <h3>Other useful Taylor series</h3>
+    <div class="box key">
+      <span class="box-title">Valid for all $z\in\mathbb{C}$</span>
+      \[ \begin{align*}
+        \cos z &= \sum_{n=0}^\infty (-1)^n\frac{z^{2n}}{(2n)!}= 1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots\\
+        \sin z &=\sum_{n=0}^\infty (-1)^n\frac{z^{2n+1}}{(2n+1)!} = z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots\\
+        \cosh z &=\sum_{n=0}^\infty \frac{z^{2n}}{(2n)!}=1+\frac{z^2}{2!}+\frac{z^4}{4!}+\cdots\\
+        \sinh z &=\sum_{n=0}^\infty \frac{z^{2n+1}}{(2n+1)!} =z+\frac{z^3}{3!}+\frac{z^5}{5!}+\cdots
+      \end{align*} \]
+    </div>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 17.5</span>
+      <p>Use the Taylor series on the previous slide to show that $\cosh z = \frac{1}{2}\left(e^z+e^{-z}\right)$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      \[ \begin{align*}
+        \frac{1}{2}\left(e^z+e^{-z}\right) &=\frac{1}{2}\left[\left(1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\cdots\right)+\left(1-z+\frac{z^2}{2!}-\frac{z^3}{3!}+\cdots\right)\right]\\
+        &=\frac{1}{2}\left[2+2\frac{z^2}{2!}+2\frac{z^4}{4!}+\cdots\right] = 1 + \frac{z^2}{2!}+ \frac{z^4}{4!}+\cdots = \answer{\cosh z}
+      \end{align*} \]
+      <p>as required: the odd powers cancel.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: building series -->
+<section class="dense">
+  <h3>Building new series from old ones</h3>
+  <p>Differentiating every time is slow (Example 17.4). Usually it is faster to start from a known series and:</p>
+  <table class="compare">
+    <thead><tr><th>Operation</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><strong>substitute</strong></td><td>$e^{-z^2} = 1 - z^2 + \dfrac{z^4}{2!} - \cdots$</td></tr>
+      <tr><td><strong>multiply</strong> by a power</td><td>$z\sin z = z^2 - \dfrac{z^4}{3!}+\cdots$</td></tr>
+      <tr><td><strong>differentiate</strong> term by term</td><td>$\dfrac{1}{(1-z)^2} = \dfrac{\mathrm{d}}{\mathrm{d}z}\dfrac{1}{1-z} = 1+2z+3z^2+\cdots$, &nbsp;$|z|<1$</td></tr>
+      <tr><td><strong>shift</strong> the centre</td><td>about $z_0$: write $\dfrac{1}{a-z} = \dfrac{1}{(a-z_0)-(z-z_0)} = \dfrac{1}{a-z_0}\cdot\dfrac{1}{1-\frac{z-z_0}{a-z_0}}$</td></tr>
+    </tbody>
+  </table>
+  <p class="fragment small"><span class="accent">Radius check:</span> whatever the method, the radius is the distance from the centre to the nearest singularity. The "shift" row converges for $|z-z_0|<|a-z_0|$.</p>
+  <aside class="notes">New slide. The shift trick is what Sheet 6 Q1(b) needs; the slide shows the general form only.</aside>
+</section>
+
+<!-- ===================================================== NEW: quick checks -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>(a) What is the radius of convergence of the Taylor series of $f(z)=\dfrac{1}{z-3}$ about $z_0=i$?</p>
+    <ol class="choices">
+      <li>$3$</li>
+      <li>$1$</li>
+      <li>$\sqrt{10}$</li>
+      <li>$\infty$</li>
+    </ol>
+    <p>(b) What is the coefficient of $z^3$ in the Maclaurin series of $e^{2z}$?</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answers.</strong> (a) <strong>C:</strong> the only singularity is $z=3$, and $|3-i| = \sqrt{9+1} = \sqrt{10}$.
+    (b) $\dfrac{2^3}{3!} = \dfrac{4}{3}$, by substituting $2z$ into $e^z$.</p>
+    <p class="muted">(a) A measures from $0$, not from $z_0=i$.</p>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Measuring the radius from $0$ instead of from the centre $z_0$.</li>
+        <li>Forgetting complex singularities: $1/(1+z^2)$ has radius $1$, not $\infty$.</li>
+        <li>Starting the sum at $n=1$ and losing the constant term.</li>
+        <li>Dropping the $n!$ in $a_n = f^{(n)}(z_0)/n!$.</li>
+        <li>Substituting $-z^2$ for $z$ but forgetting to square the sign: $(-z^2)^2 = +z^4$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Put $z=z_0$: the series should give $f(z_0)$.</li>
+        <li>Even functions ($\cos$, $\cosh$, $1/(1+z^2)$) have only even powers; odd functions only odd powers.</li>
+        <li>Mark the singularities; the disc of convergence touches the nearest one.</li>
+        <li>No singularities at all? The series converges everywhere.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 17 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Taylor series for complex functions</li>
+        <li>regions of convergence</li>
+        <li>examples</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>recall how to compute the Taylor series for real-valued functions</li>
+        <li>be able to extend these ideas to complex-valued functions</li>
+        <li>be able to determine the region of convergence in both the real and complex valued cases</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 6 (Term 2), Q1 · Read: Notes Part II §5.0.1–5.0.2</p>
+  <aside class="notes">Lead-in fixed ("you should be / recall" -> "you should / recall"); the three items are unchanged.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-

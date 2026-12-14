@@ -1,550 +1,465 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 13 (Term 2, Lecture 3: analytic functions and harmonic conjugates), December 2026.
+  Same format as the Term 1 decks. New teaching material is marked NEW. Original backed up; also in Dropbox version history.
+  No history slide: no main named theorem (the identity theorem is only mentioned in passing).
+
+  Corrections (please check):
+    1. Ex 13.1: the functions of integration were called f(x), g(y), clashing with f(z); now phi(x), psi(y).
+    2. Ex 13.2: "k" -> K.
+    3. "If f is analytic and f' = 0 then f is constant": needs a domain (connected open region); stated.
+    4. Ex 13.4: "show that f(z) = z^3 is harmonic" -> show that its real and imaginary parts are harmonic.
+    5. Ex 13.6: "Integrating wrt y we obtain two expressions" -> one integration in y, one in x.
+    6. Review slide: "you should be / know ... / be able to" -> "you should / know ... / be able to". Items unchanged.
+    7. "this work" -> "this works"; "wrt" written out.
+  Overlap: Term 2 Sheet 3 Q2 (u = 2x(1-y)) is twice Ex 13.6, so students have effectively seen it worked. Flagged in the notes.
+  No Sheet 3 question is reused in the quick checks.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 13: Analytic functions and harmonic conjugates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <section>
-        <h1>Advanced Calculus</h1>
-        <h2>Lecture 13</h2>
-        <p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-        <p style="color: #00FF00">Nottingham Trent University</p>
-      </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->			
-		<section align="left">
-		<h1>Advanced Calculus L13</h1>
-		<br>
-		
-		<ul>			
-			<li  style="color: #00FF00"><b>Analytic functions</b></li>
-			<br>	
-			<li>Examples</li>										
-		</ul>
-		
-			</section>			
-			
-			<section>
-				<section  align="left">					
-				<h2>Analytic functions</h2>					
-					
-					<p style="color: #00FF00">We can use the CR equations to determine an analytic function given either its real or imaginary part <em>i.e.</em> either $u$ or $v$</p>
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 13: Analytic functions and harmonic conjugates</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (recipe, "why u must be harmonic", orthogonal level curves, why y = 0 works and the z-bar test,
+    quick checks, common mistakes) can be skipped if time is short.
+  </aside>
+</section>
 
-					<span class="fragment fade-in">
-					<h3>Example 13.1</h3>					
-					
-					<p>Determine the analytic function \[f(z) = u(x,y)+iv(x,y)\] whose real part is given 
-					by \[u(x,y) = x^2-y^2\]</p>
-					</span>
-					
-					<span class="fragment fade-in">
-					<br> <p><b>Solution</b></p>
-					<p>By the CR equations we have that</p>
-					\[
-					 u_x = v_y = 2x \quad \text{and} \quad v_x = -u_y = 2y
-					\]
-					</span>
-					
-				</section>
-								
-				<section  align="left">	
-				
-				<p>And so we have that 
-				\[
-				 v(x,y) = \int 2x\mathrm{d}y =  2xy + f(x)
-				\]
-				<em>and </em>
-				\[
-				v(x,y) = \int 2y\mathrm{d}x = 2xy + g(y)
-				\]
-				</p>
-				
-				<span class="fragment fade-in">
-				<p>Equating these two expressions gives </p>
-				
-				\[
-				2xy+f(x) = 2xy + g(y) \implies f(x)=g(y)=\text{constant}
-				\]
-				
-				</span>
-				
-				<span class="fragment fade-in">
-				And so 
-				\[
-				 v(x,y) = 2xy + K
-				\]
-				</span>
-				
-				<span class="fragment fade-in">
-				<p>It follows that </p>
-				
-				\[\color{#00FF00}{\boxed{\color{white}{
-				 f(z) = u(x,y)+iv(x,y) = x^2-y^2 + i\left(2xy+K\right)}}}
-				\]				
-				</span>							
-				
-				</section>	
-				
-				
-			
-			</section>
-			 
-			<section>
-			
-				<section  align="left">						
-					<p>It is often convenient to write the complex function in terms of $z$</p>
-					
-					<span class="fragment fade-in">
-					<p> In the previous example it is fairly clear that </p>
-					
-					\[
-					x^2-y^2+i\left(2xy +K\right) = z^2+iK
-					\]
-					
-					<p>In general this can be a bit tricky</p>
-					</span>
-					
-					<span class="fragment fade-in">
-					<p> Fortunately the following algorithm frequently comes to the rescue:</p>
-					
-							<textBox touch-action="none" >
-							<br>
-					<ol type="1">				
-						<li>Set $y=0$ in the expression for $f$</li><br>
-						<li class="fragment fade-in">Replace $x$ with $z$ in the resulting expression &emsp;</li><br>						
-				</ol>
-				</textBox>
-				<p class="fragment fade-in" style="color:#00FF00">To understand why this work requires knowledge of the so-called <a href="https://en.wikipedia.org/wiki/Identity_theorem" style="color:#00FF00;"><em>identity theorem</em></a> 
-				which lies outside of the scope of the current course</p>
-					</span>
-					
-							
-					
-				</section>	
-				
-				<section  align="left">						
-					
-					<h3>Example 13.2</h3> 
-					
-					<p>Using the algorithm provided, write
-					\[
-					 f = x^2-y^2+i(2xy+k) 
-					\]
-					in terms of $z$</p>
-					
-					
-					<br> <p><b>Solution</b></p>
-					
-					<span class="fragment fade-in">
-					<p>Setting $y=0$ gives</p>
-					
-					\[
-					 f = x^2+iK
-					\]
-					
-					</span>
-					
-					<span class="fragment fade-in">
-					<p>which upon replacing $x$ by $z$ gives </p>
-					
-					\[
-					\color{#00FF00}{\boxed{\color{white}{
-					 f(z) = z^2+iK}}}
-					\]
-					</span>
-					
-					
-						
-					
-				</section>	
-				
-				<section  align="left">						
-					
-					<h3>Example 13.3</h3> 
-					
-					<p>Using the algorithm provided, write
-					\[
-					 f = x(1-y)+i\left(\frac{x^2-y^2}{2}+y\right)
-					\]
-					in terms of $z$</p>
-										
-					<br> <p><b>Solution</b></p>
-					
-					<span class="fragment fade-in">
-					
-					<p>Setting $y=0$ gives</p>
-					
-					\[
-					 f = x+i\frac{x^2}{2}
-					\]
-					</span>
-					
-					<span class="fragment fade-in">
-					<p>which upon replacing $x$ by $z$ gives</p>
-					
-					\[
-					f(z) = z+i\frac{z^2}{2}
-					\]
-					
-					<span class="fragment fade-up">
-					<p style="color:#00FF00"> <b>Exercise</b>: check the above by substituting $z=x+iy$ </p>
-					</span>
-					
-					</span>
-						
-						
-					
-				</section>	
-				
-			</section>		
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 13</h2>
+  <ul class="agenda">
+    <li class="current">Analytic functions</li>
+    <li>Examples</li>
+  </ul>
+</section>
 
-<section  align="left">						
-					
-					<h3>Two more important results</h3>					
-					<ol type="1">				
-						<li>
-						<p>If $f(z)$ is analytic and $f'(z)=0$ then $f(z)$ is constant </p>
-						</li>
-						<span class="fragment fade-in">
-						<p style="color:#00FF00">
-						<b>Proof</b> Exercise (hint: use the CR equations)</p>
-						</span>
-					</ol>	
-						
-					<ol type="1" start="2">					
-						<li class="fragment fade-in">
-						If $f(z)$ is analytic and <em>any</em> of $\mathrm{Re}(f), \mathrm{Im}(f)$ or $|f|$ are constant then $f(z)$ is constant
-						</li>
-					<span class="fragment fade-in">
-						<p style="color:#00FF00">
-						<b>Proof</b> ($\mathrm{Re}(f)=$constant)</p>
-						
-						<p> We have that </p>						
-						\[
-						\mathrm{Re}(f) = u(x,y) = K; \text{ clearly } u_x=u_y=0
-						\]
-					</span>
-						
-						<span class="fragment fade-in">
-						<p>Then, from the CR equations we have that 
-						\[
-						 u_x=v_y=0 ~~\text{and}~~ u_y=-v_x=0
-						\]
-						<p>and so clearly $v$ equals a constant </p>
-						</span>	
-
-					<span class="fragment fade-in">
-						<p style="color:#00FF00">See the online notes for proofs of the remaining two results</p>
-					</span>						
-					
-				</ol>
-						
-					
-				</section>				
-			
-			<section align="left">
-<h1>Advanced Calculus L13</h1>
-		<br>
-		
-		<ul>			
-			<li>Analytic functions</li>
-			<br>	
-			<li style="color: #00FF00"><b>Examples</b></li>										
-		</ul>
-		
-			</section>			
-			
-			<section>
-		
-				<section  align="left">												
-					
-					<h3>Example 13.4</h3> 
-					
-					<p>Show that the function $f(z)=z^3$ is harmonic 
-
-					</p>
-
-					<br> <p><b>Solution</b></p>
-					<span class="fragment fade-in">
-					<p>Recall that $f$ is harmonic if $\nabla^2u=\nabla^2v=0$</p>
-					</span>
-					
-					<span class="fragment fade-in">
-					Now 
-					\[
-					 \begin{align*}
-					  f = z^3 &= (x+iy)^3\\
-					  &= (x+iy)(x^2+2ixy-y^2)\\
-					  &= x^3+2ix^2y-xy^2+iyx^2-2xy^2-iy^3\\
-					  &= \left(x^3-3xy^2\right) + i\left(3yx^2-y^3\right)
-					 \end{align*}
-					\]
-					</span>
-				
-				<span class="fragment fade-in">
-				So that 
-				\[
-				\color{#00FF00}{\boxed{\color{white}{
-				 u(x,y) = x^3-3xy^2 ~~\text{and}~~  v(x,y) = 3yx^2-y^3}}}
-				\]
-				</span>
-				</section>
-				
-				<section  align="left">						
-				\[
-				\color{#00FF00}{\boxed{\color{white}{
-				 u(x,y) = x^3-3xy^2 ~~\text{and}~~  v(x,y) = 3yx^2-y^3}}}
-				\]
-				
-				<span class="fragment fade-in">
-				<p>Since</p> 
-				\[
-				u_x = 3x^2-3y^2\quad \color{#00FF00}{\boxed{\color{white}{u_{xx} = 6x}}}\quad u_y = -6xy\quad\text{and}\quad \color{#00FF00}{\boxed{\color{white}{u_{yy} = -6x}}}
-				\]
-				<p>and</p> 
-				
-				\[
-				v_x=6xy\quad \color{magenta}{\boxed{\color{white}{v_{xx}=6y}}}\quad v_y=3x^2-3y^2\quad\text{and}\quad \color{magenta}{\boxed{\color{white}{v_{yy}=-6y}}}
-				\]
-				</span>
-				
-				<span class="fragment fade-in">
-				<p> it is clear that </p>
-				\[
-				\nabla^2u = u_{xx}+u_{yy}=0 ~~\text{and}~~\nabla^2v = v_{xx}+v_{yy}=0
-				\]
-				<p> and so $f(z)=z^3$ <em>is</em> harmonic</p>
-				</span>
-				</section>	
-				
-				</section>
-				<section>
-								
-				<section  align="left">						
-				
-				<h3>Example 13.5</h3>  
-				
-				<p>Express the following functions in terms of $z$:</p>
-				
-
-				
-				<ol type="1">
-					<li>$\displaystyle f_1 = 2x+3+2iy+4i$</li><br>
-					<li>$\displaystyle f_2 = e^{-2x}\left(\cos(2y)-i\sin(2y)\right)$</li><br>
-					<li>$\displaystyle f_3 = x-iy$</li>
-				</ol>
-					
-					<br> <p><b>Solution</b></p>
-					<span class="fragment fade-in">
-					<ol type="1"><li>$\left(\displaystyle f_1 = 2x+3+2iy+4i\right)$</li></ol> 	
-					<p>Setting $y=0$ we have that</p>
-					\[
-					 f_1 = 2x+3+4i
-					\]
-					<p>and replacing $x$ by $z$ gives $\displaystyle f_1(z) = 2z+3+4i$</p>
-					</span>
-				
-				</section>	
-				
-				<section  align="left">	
-	
-					<ol type="1" start="2"><li>$\left(\displaystyle f_2 = e^{-2x}\left(\cos(2y)-i\sin(2y)\right)\right)$</li></ol> 	
-					<p>Setting $y=0$ we have that</p>
-					\[
-					 f_2 = e^{-2x}
-					\]
-					<p>and replacing $x$ by $z$ gives $\displaystyle f_2(z) = e^{-2z}$</p>
-					
-					<span class="fragment fade-in">
-					<ol type="1" start="3"><li>$\left(\displaystyle f_3 = x-iy\right)$</li></ol> 	
-					<p>Setting $y=0$ we have that</p>
-					\[
-					 f_3 = x
-					\]
-					<p>and replacing $x$ by $z$ gives $\displaystyle f_3(z) = z$</p>									
-					</span>
-					
-					<span class="fragment fade-in">
-					<p style="color:#00FF00">This is clearly wrong since $f_3=\bar{z}$</p>
-					<p style="color:#00FF00">In fact the method breaks down for functions of the form $f(z,\bar{z})$</p>
-					</span>
-	
-				
-				</section>	
-				
-				</section>
-				
-				
-				<section>
-				<section  align="left">											
-					<h3>Example 13.6</h3> 
-					
-					<p>If $u(x,y)=x(1-y)$, find $v(x,y)$</p>
-
-
-				<br> <p><b>Solution</b></p>
-				<span class="fragment fade-in">
-				<p> From the CR equations we know that </p>
-				
-				\[
-				 u_x = v_y = 1-y \quad\text{and}\quad -u_y=v_x=x
-				\]
-				</span>				
-				<span class="fragment fade-in">
-				<p>Integrating wrt to $y$ we obtain two expressions for $v$:</p>
-				\[
-				 v(x,y) = \int 1-y \mathrm{d}y = y-\frac{y^2}{2}+g(x)
-				\]
-				<p>and </p>
-				\[
-				v(x,y) = \int x \mathrm{d}x = \frac{x^2}{2} + h(y)
- 				\]
-				</section>	
-				
-				<section  align="left">		
-					<p>Equating these two expressions</p>
-					\[
-					 y-\frac{y^2}{2}+g(x) = \frac{x^2}{2} + h(y)
-					\]
-					
-					<span class="fragment fade-in">
-					<p>This $\implies$ that </p>
-					\[
-					 g(x) = \frac{x^2}{2}+c_1\quad \text{and} \quad h(y) = y-\frac{y^2}{2}+c_2
-					\]
-					
-					<p> and so</p>
-					\[
-					v(x,y) = \frac{x^2}{2}+y-\frac{y^2}{2}+K
-					\]
-					</span>
-					
-					<span class="fragment fade-in">
-					<p>The function </p>
-					\[\color{#00FF00}{\boxed{\color{white}{
-					\displaystyle f(z) = u(x,y)+iv(x,y) = x(1-y)+i\left(\frac{x^2}{2}+y-\frac{y^2}{2}+K\right)}}}
-					\]
-					</span>
-				</section>	
-				
-				<section  align="left">		
-				
-				<p>Using our algorithm we can rewrite this function in terms of $z$</p>
-				
-				\[\color{magenta}{\boxed{\color{white}{
-					\displaystyle f(z) = x(1-y)+i\left(\frac{x^2}{2}+y-\frac{y^2}{2}+K\right)}}}
-					\]
-					
-				
-				
-					<span class="fragment fade-in">
-				<p>Setting $y=0$ gives</p>
-				
-				\[
-				 f = x+i\left(\frac{x^2}{2}+K\right)
-				\]
-				</span>
-				
-				<span class="fragment fade-in">
-				<p>and replacing $x$ by $z$ gives</p>
-				
-				\[\color{#00FF00}{\boxed{\color{white}{
-				 f = z+i\left(\frac{z^2}{2}+K\right)}}}
-				\]
-				</span>
-				</section>
-				
-			</section>						
-
-			<section>
-				<h2 style="color:#00FF00">Lecture 13 Review</h2>
-										
-		<br>
-		
-		
-			<ul>						
-					<li>In this lecture we covered</li>
-					<ul>
-						<li>Analytic functions</li>
-						<li>Harmonic conjugates</li>						
-						<li>Examples</li>						
-					</ul><br>
-					<li>After this lecture you should be </li>
-					<ul>
-						<li>know what an analytic function is</li>
-						<li>be able to determine the harmonic conjugate of an analytic function</li>						
-					</ul><br>					
-				</ul>			
-		
-		
-			</section>
-			 <!-- ################################################### -->
- <!-- ################################################### -->
+<!-- ===================================================== Ex 13.1 (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §2</span>
+    <h3>Analytic functions: from $u$ to $f$</h3>
+    <p class="accent">We can use the CR equations to find an analytic function from either its real part $u$ or its imaginary part $v$.</p>
+    <div class="fragment box example">
+      <span class="box-title">Example 13.1</span>
+      <p>Determine the analytic function $f(z) = u(x,y)+iv(x,y)$ whose real part is $u(x,y) = x^2-y^2$</p>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>By the CR equations,</p>
+      \[ v_y = u_x = 2x \qquad \text{and} \qquad v_x = -u_y = 2y \]
+    </div>
+  </section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
-        </div>
-        </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+  <section>
+    <h3>Example 13.1 (ctd)</h3>
+    <p>Integrating each equation,</p>
+    \[ v(x,y) = \int 2x\,\mathrm{d}y = 2xy + \varphi(x) \qquad\text{and}\qquad v(x,y) = \int 2y\,\mathrm{d}x = 2xy + \psi(y) \]
+    <p class="small muted">The "constant" of integration may depend on the variable we did not integrate over.</p>
+    <div class="fragment">
+      <p>Equating the two expressions,</p>
+      \[ 2xy+\varphi(x) = 2xy + \psi(y) \implies \varphi(x)=\psi(y)=K, \text{ a constant} \]
+    </div>
+    <div class="fragment">
+      <p>so $v(x,y) = 2xy + K$, and</p>
+      \[ \answer{f(z) = u+iv = x^2-y^2 + i\left(2xy+K\right)} \]
+    </div>
+    <p class="fragment small">The function $v$ is called a <strong>harmonic conjugate</strong> of $u$. It is unique up to the added constant $K$.</p>
+  </section>
+
+  <!-- NEW: recipe -->
+  <section class="dense">
+    <h3>A recipe for the harmonic conjugate</h3>
+    <div class="cols even" style="align-items:start">
+      <div class="box key">
+        <span class="box-title">Given $u$, find $v$</span>
+        <ol>
+          <li><strong>Check</strong> that $u$ is harmonic: $u_{xx}+u_{yy}=0$. If not, <strong>no</strong> $v$ exists.</li>
+          <li>Integrate $v_y = u_x$ with respect to $y$: $\ v = \int u_x\,\mathrm{d}y + \varphi(x)$.</li>
+          <li>Differentiate this $v$ with respect to $x$ and set it equal to $-u_y$. This gives $\varphi'(x)$.</li>
+          <li>Integrate to get $\varphi$, add the constant $K$, and check both CR equations.</li>
+        </ol>
+      </div>
+      <div class="fragment box example">
+        <span class="box-title">Example 13.1 by the recipe</span>
+        <p>1. $u_{xx}+u_{yy} = 2-2 = 0$ ✓</p>
+        <p>2. $v = \int 2x\,\mathrm{d}y = 2xy+\varphi(x)$</p>
+        <p>3. $v_x = 2y+\varphi'(x) = -u_y = 2y$, so $\varphi'(x) = 0$</p>
+        <p>4. $\varphi = K$, so $v = 2xy+K$ ✓</p>
+        <p class="small muted">Steps 2–3 avoid having to compare two expressions, which is where most errors creep in.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: why u must be harmonic -->
+  <section class="dense">
+    <h3>Why $u$ must be harmonic</h3>
+    <p>Lecture 12: the real and imaginary parts of an analytic function are harmonic. So if $u$ is <strong>not</strong> harmonic, the method must fail. Watch how.</p>
+    <div class="box check">
+      <span class="box-title">Try $u = x^2+y^2$ (not harmonic: $u_{xx}+u_{yy}=4$)</span>
+      <p>$v_y = u_x = 2x$ gives $v = 2xy+\varphi(x)$. Then $v_x = 2y+\varphi'(x)$ must equal $-u_y = -2y$, so</p>
+      \[ \varphi'(x) = -4y \]
+      <p>impossible: the left side depends only on $x$. There is <strong>no</strong> analytic $f$ with real part $x^2+y^2$.</p>
+    </div>
+    <p class="fragment small"><span class="accent">Take-away:</span> step 1 of the recipe is not optional. If $\varphi'$ turns out to depend on $y$, either $u$ is not harmonic or there is an arithmetic slip.</p>
+  </section>
+
+  <!-- NEW: orthogonality -->
+  <section class="dense">
+    <h3>Seeing $u$ and $v$ together</h3>
+    <div class="cols">
+      <div>
+        <p>The level curves $u=\text{const}$ and $v=\text{const}$ of an analytic function cross at <strong>right angles</strong>:</p>
+        \[ \nabla u\cdot\nabla v = u_xv_x+u_yv_y = u_x(-u_y)+u_y(u_x) = 0 \]
+        <p>using the CR equations (and wherever $f'\neq0$).</p>
+        <p class="fragment"><strong>Physics:</strong> in 2D ideal flow or electrostatics, one family is the <em>equipotentials</em> and the other the <em>streamlines</em> or field lines.
+        The picture shows flow into a corner, from $f(z)=z^2$.</p>
+        <p class="fragment small">This is the right-angle grid you saw in Lecture 12's picture of $w=z^2$, viewed the other way round.</p>
+      </div>
+      <figure>
+        <img src="figures/svg/L13-orthogonal.svg" style="height:380px;width:auto;max-width:100%"
+             alt="Two families of hyperbolas: level curves of u = x squared minus y squared in blue and of v = 2xy in orange. Wherever they meet, they cross at right angles.">
+      </figure>
+    </div>
+    <aside class="notes">New slide. Gradients and level curves link back to Lectures 3-4.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>Which is a harmonic conjugate of $u = 2xy$?</p>
+    <ol class="choices">
+      <li>$v = y^2-x^2$</li>
+      <li>$v = x^2-y^2$</li>
+      <li>$v = 2xy$</li>
+      <li>$v = x^2+y^2$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> $v_y = u_x = 2y$ gives $v = y^2+\varphi(x)$; then $v_x = \varphi'(x) = -u_y = -2x$, so $\varphi = -x^2$.
+    So $f = 2xy+i(y^2-x^2) = -iz^2$.</p>
+    <p class="muted">B has the sign wrong: it satisfies $v_x = +u_y$. C is $u$ itself. D is not even harmonic.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Writing f in terms of z (vertical stack) -->
+<section>
+  <section>
+    <h3>Writing $f$ in terms of $z$</h3>
+    <p>It is often convenient to write the function in terms of $z$. In Example 13.1 it is fairly clear that</p>
+    \[ x^2-y^2+i\left(2xy +K\right) = z^2+iK \]
+    <p>In general this can be a bit tricky.</p>
+    <div class="fragment box key">
+      <span class="box-title">Algorithm (for an analytic $f$)</span>
+      <ol>
+        <li>Set $y=0$ in the expression for $f$</li>
+        <li>Replace $x$ with $z$ in the resulting expression</li>
+      </ol>
+    </div>
+    <p class="fragment small muted">Why this works needs the <a href="https://en.wikipedia.org/wiki/Identity_theorem" target="_blank" rel="noopener"><em>identity theorem</em></a>,
+    which lies outside the scope of this course. The next slide gives the idea.</p>
+  </section>
+
+  <!-- NEW: why y = 0 works, and the z-bar test -->
+  <section class="dense">
+    <h3>Why setting $y=0$ works, and when it does not</h3>
+    <ul>
+      <li><strong>The idea:</strong> on the real axis $z = x$, so $f(z)$ and $f(x)$ agree there. For an <strong>analytic</strong> $f$, its values on a line
+      fix it everywhere (the identity theorem). So the formula in $x$ must be the formula in $z$.</li>
+      <li class="fragment"><strong>The catch:</strong> if $f$ is <em>not</em> analytic, setting $y=0$ throws information away. Example 13.5(3) below shows the method giving a wrong answer.</li>
+      <li class="fragment"><strong>A check that always works:</strong> substitute $x = \dfrac{z+\bar z}{2}$, $y = \dfrac{z-\bar z}{2i}$. If every $\bar z$ cancels, $f$ is analytic and you have it in terms of $z$; if a $\bar z$ survives, $f$ is not analytic.</li>
+    </ul>
+    <p class="fragment small"><span class="accent">So:</span> check the CR equations <strong>before</strong> using the algorithm.</p>
+    <aside class="notes">New slide. The z-bar substitution is optional, but it explains Example 13.5(3) and Sheet 3 Q4(c), (d), which as printed are not analytic.</aside>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 13.2</span>
+      <p>Using the algorithm, write $f = x^2-y^2+i(2xy+K)$ in terms of $z$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Setting $y=0$ gives $\ f = x^2+iK$.</p>
+    </div>
+    <div class="fragment">
+      <p>Replacing $x$ by $z$ gives</p>
+      \[ \answer{f(z) = z^2+iK} \]
+    </div>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 13.3</span>
+      <p>Using the algorithm, write $f = x(1-y)+i\left(\dfrac{x^2-y^2}{2}+y\right)$ in terms of $z$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Setting $y=0$ gives $\ f = x+i\dfrac{x^2}{2}$, and replacing $x$ by $z$ gives</p>
+      \[ \answer{f(z) = z+i\frac{z^2}{2}} \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Check by substituting $z=x+iy$</span>
+      <p>$i\dfrac{z^2}{2} = i\dfrac{x^2-y^2}{2} - xy$, so $z + i\dfrac{z^2}{2} = (x - xy) + i\left(y+\dfrac{x^2-y^2}{2}\right)$ ✓</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 2 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>The function $f = e^{-y}(\cos x+i\sin x)$ is analytic. Write it in terms of $z$.</p>
+    <ol class="choices">
+      <li>$e^{iz}$</li>
+      <li>$e^{z}$</li>
+      <li>$e^{-iz}$</li>
+      <li>$e^{i\bar z}$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> Setting $y=0$ gives $\cos x+i\sin x = e^{ix}$; replacing $x$ by $z$ gives $e^{iz}$.
+    Check: $e^{iz} = e^{i(x+iy)} = e^{-y}e^{ix}$ ✓</p>
+    <p class="muted">B forgets the $i$. C has the wrong sign. D contains $\bar z$, so it cannot be analytic.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Two more results -->
+<section class="dense">
+  <h3>Two more important results</h3>
+  <p class="small">Throughout, $f$ is analytic on a <strong>domain</strong> $D$: an open region in one piece.</p>
+  <ol>
+    <li><p>If $f'(z)=0$ throughout $D$, then $f$ is constant.</p>
+      <p class="fragment small"><strong>Proof:</strong> exercise. Hint: $f' = u_x+iv_x$, so $u_x = v_x = 0$; now use the CR equations.</p></li>
+    <li class="fragment"><p>If <em>any</em> of $\mathrm{Re}(f)$, $\mathrm{Im}(f)$ or $|f|$ is constant on $D$, then $f$ is constant.</p>
+      <div class="fragment">
+        <p><strong>Proof</strong> for $\mathrm{Re}(f)$ constant: $u(x,y) = K$, so $u_x=u_y=0$. The CR equations then give</p>
+        \[ v_y = u_x=0 \quad\text{and}\quad v_x = -u_y=0 \]
+        <p>so $v$ is constant too, and hence so is $f$.</p>
+      </div>
+      <p class="fragment small muted">See the online notes for the proofs of the other two cases.</p>
+    </li>
+  </ol>
+  <p class="fragment small"><span class="accent">Why it matters:</span> an analytic function cannot be "partly constant". This rigidity is what makes Lectures 15–20 work.</p>
+  <aside class="notes">"Domain" added: on two separate pieces f could be a different constant on each.</aside>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 13</h2>
+  <ul class="agenda">
+    <li class="done">Analytic functions</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 13.4 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 13.4</span>
+      <p>Show that the real and imaginary parts of $f(z)=z^3$ are harmonic.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>We need $\nabla^2u=\nabla^2v=0$. Now</p>
+      \[ \begin{align*}
+        f = z^3 &= (x+iy)(x^2+2ixy-y^2)\\
+        &= x^3+2ix^2y-xy^2+ix^2y-2xy^2-iy^3\\
+        &= \left(x^3-3xy^2\right) + i\left(3x^2y-y^3\right)
+      \end{align*} \]
+    </div>
+    <p class="fragment">So $\ u(x,y) = x^3-3xy^2\ $ and $\ v(x,y) = 3x^2y-y^3$.</p>
+    <aside class="notes">Wording changed: the original said "show that f(z) = z^3 is harmonic"; it is u and v that are harmonic (also flagged in the Part II notes, p. 16).</aside>
+  </section>
+
+  <section>
+    <h3>Example 13.4 (ctd)</h3>
+    <p>With $u = x^3-3xy^2$ and $v = 3x^2y-y^3$:</p>
+    \[ u_x = 3x^2-3y^2,\quad u_{xx} = 6x,\qquad u_y = -6xy,\quad u_{yy} = -6x \]
+    \[ v_x=6xy,\quad v_{xx}=6y,\qquad v_y=3x^2-3y^2,\quad v_{yy}=-6y \]
+    <div class="fragment">
+      <p>so</p>
+      \[ \answer{\nabla^2u = 6x-6x=0 \quad\text{and}\quad \nabla^2v = 6y-6y=0} \]
+      <p>and both parts of $z^3$ are harmonic, as Lecture 12 predicts for any analytic function.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 13.5 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 13.5</span>
+      <p>Express the following functions in terms of $z$:</p>
+      <p>(1) $\ f_1 = 2x+3+2iy+4i$ &emsp; (2) $\ f_2 = e^{-2x}\left(\cos 2y-i\sin 2y\right)$ &emsp; (3) $\ f_3 = x-iy$</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p><strong>(1)</strong> Setting $y=0$: $\ f_1 = 2x+3+4i$. Replacing $x$ by $z$: $\ \answer{f_1(z) = 2z+3+4i}$</p>
+    </div>
+    <div class="fragment">
+      <p><strong>(2)</strong> Setting $y=0$: $\ f_2 = e^{-2x}$. Replacing $x$ by $z$: $\ \answer{f_2(z) = e^{-2z}}$</p>
+      <p class="small muted">Check: $e^{-2z} = e^{-2x}e^{-2iy} = e^{-2x}(\cos2y-i\sin2y)$ ✓</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 13.5 (ctd)</h3>
+    <p><strong>(3)</strong> $f_3 = x-iy$. Setting $y=0$ gives $f_3 = x$, and replacing $x$ by $z$ gives $f_3(z) = z$.</p>
+    <div class="fragment box check">
+      <span class="box-title">This is wrong!</span>
+      <p>$f_3 = x-iy = \bar{z}$, not $z$. The method breaks down because $\bar z$ is not analytic (Lecture 12, Example 12.2):
+      it fails the CR test, since $u_x = 1 \neq -1 = v_y$.</p>
+      <p>The $\bar z$ substitution shows it at once: $x - iy = \dfrac{z+\bar z}{2} - \dfrac{z-\bar z}{2} = \bar z$, and the $\bar z$ survives.</p>
+    </div>
+    <p class="fragment">In general the method breaks down for functions that involve $\bar z$, i.e. of the form $f(z,\bar z)$. <strong>Check analyticity first.</strong></p>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 13.6 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 13.6</span>
+      <p>If $u(x,y)=x(1-y)$, find $v(x,y)$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>First, $u_{xx}+u_{yy} = 0+0 = 0$, so $u$ is harmonic. From the CR equations,</p>
+      \[ v_y = u_x = 1-y \quad\text{and}\quad v_x = -u_y = x \]
+    </div>
+    <div class="fragment">
+      <p>Integrating the first with respect to $y$ and the second with respect to $x$ gives two expressions for $v$:</p>
+      \[ v = \int (1-y)\,\mathrm{d}y = y-\frac{y^2}{2}+\varphi(x) \qquad\text{and}\qquad v = \int x\,\mathrm{d}x = \frac{x^2}{2} + \psi(y) \]
+    </div>
+    <aside class="notes">Term 2 Sheet 3 Q2 (u = 2x(1-y)) is exactly twice this example, so students have in effect seen it worked. Consider changing the sheet question when the sheets are next revised.</aside>
+  </section>
+
+  <section>
+    <h3>Example 13.6 (ctd)</h3>
+    <p>Equating the two expressions,</p>
+    \[ y-\frac{y^2}{2}+\varphi(x) = \frac{x^2}{2} + \psi(y) \]
+    <div class="fragment">
+      <p>so $\varphi(x) = \dfrac{x^2}{2}+c_1$ and $\psi(y) = y-\dfrac{y^2}{2}+c_2$ (with $c_1 = c_2$), and</p>
+      \[ v(x,y) = \frac{x^2}{2}+y-\frac{y^2}{2}+K \]
+    </div>
+    <div class="fragment">
+      <p>The function is</p>
+      \[ \answer{f = u+iv = x(1-y)+i\left(\frac{x^2}{2}+y-\frac{y^2}{2}+K\right)} \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 13.6 (ctd)</h3>
+    <p>Using the algorithm we can rewrite this function in terms of $z$.</p>
+    <div class="fragment">
+      <p>Setting $y=0$ gives</p>
+      \[ f = x+i\left(\frac{x^2}{2}+K\right) \]
+    </div>
+    <div class="fragment">
+      <p>and replacing $x$ by $z$ gives</p>
+      \[ \answer{f(z) = z+i\left(\frac{z^2}{2}+K\right)} \]
+    </div>
+    <p class="fragment small">This is Example 13.3 again (with $K=0$): we have gone round the full loop, from $u$ to $f(z)$.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Skipping the harmonic check and "finding" a $v$ for a $u$ that has none.</li>
+        <li>Treating the constant of integration as a number: integrating in $y$ gives $+\varphi(x)$, not $+C$.</li>
+        <li>Sign slip in $v_x = -u_y$, which gives $-v$ instead of $v$.</li>
+        <li>Using "set $y=0$" on a function that is not analytic (Example 13.5(3)).</li>
+        <li>Saying "$f$ is harmonic": it is $u$ and $v$ that are harmonic.</li>
+        <li>Forgetting the constant: $v$ is only determined up to $+K$, so $f$ up to $+iK$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>$\varphi'(x)$ must not depend on $y$. If it does, recheck.</li>
+        <li>Check <strong>both</strong> CR equations with your final $u$ and $v$.</li>
+        <li>Expand your $f(z)$ with $z=x+iy$: the real part must give back $u$.</li>
+        <li>Your $v$ must be harmonic too.</li>
+        <li>Your final $f(z)$ should contain no $\bar z$, $|z|$ or $\mathrm{Re}\,z$.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 13 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Analytic functions</li>
+        <li>Harmonic conjugates</li>
+        <li>Examples</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>know what an analytic function is</li>
+        <li>be able to determine the harmonic conjugate of an analytic function</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 3 (Term 2), Q1–Q4 · Read: Notes Part II §2</p>
+  <aside class="notes">
+    Lead-in fixed ("you should be / know" -> "you should / know"); the two items are unchanged.
+    Sheet 3 Q4(c), (d) as printed are not analytic (1/z-bar and e^{2 z-bar}); see the open question in agent-notes.md.
+  </aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>

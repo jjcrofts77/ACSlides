@@ -1,461 +1,656 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 11 (Term 2, Lecture 1: module overview and revision of complex numbers), December 2026.
+  Same format as the Term 1 decks (ac-teaching.css, reveal.js 4, MathJax 3). New teaching material is marked NEW.
+  The original is backed up outside the module folder; Dropbox version history also keeps it.
+
+  History slides: Euler (Euler's formula) and de Moivre (de Moivre's theorem). Facts checked against MacTutor, December 2026.
+
+  Updates and corrections (please check):
+    1. Course information: office MAE 303 (was New Hall Block 233); lecture Thursday 14-15 and seminars Thursday 15-16 and 16-17
+       (the slide said lecture 11-12 and Tuesday seminars). Rooms and group letters left off, as in Lecture 1.
+    2. "Lecturer: 11-12" -> lecture; "Stoke's" -> Stokes'; "Pavillion"; heading "Advanced Calculus L1" -> Lecture 11.
+    3. Reading list: "Kent et al." -> Nagle, Saff and Snider (as in Lecture 1).
+    4. Euler's formula: the original "derived" it by writing cos and sin as exponentials, which assumes the result.
+       Now motivated from the power series of e^x.
+    5. De Moivre's theorem: the original stated z^n = e^{in theta} = cos(n theta) + i sin(n theta), true only when |z| = 1.
+       Now (cos theta + i sin theta)^n = cos n theta + i sin n theta, i.e. (r e^{i theta})^n = r^n e^{i n theta}.
+    6. theta = tan^{-1}(y/x) only gives the right angle in the right half-plane: quadrant warning added.
+    7. Ex 11.3(b): |z - 1| > 2 means (x-1)^2 + y^2 > 4 (the slide said > 2). The old region figure also used GeoGebra on a white background.
+    8. Ex 11.1 was a picture; now typed, with the check z z^{-1} = 1. All picture-of-text images replaced by typed maths.
+    9. "Akin to vectors" note on ordering reworded.
+   10. Review slide: items unchanged.
+  No Term 2 Sheet 1 question is reused in the quick checks.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 11: Module overview and revision of complex numbers</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <section>
-        <h1>Advanced Calculus</h1>
-        <h2>Lecture 11</h2>
-        <p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-        <p style="color: #00FF00">Nottingham Trent University</p>
-      </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-      <section align="left">
-		<h1>Advanced Calculus L11</h1>
-		<br>
-				
-		<ul>
-			<span style="color: #00FF00"> <li>Introductory slides</li></span>
-			<br>
-			<li>Revision of complex numbers</li>
-			<br>
-			<li>Examples</li>						
-		</ul>
-		
-	</section>
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-	<section>
-		<h3><b>Course Information</b></h3>
-	<font size="6">
-	<p style="border-width:2px; border-style:solid; border-color:white; padding: .5em;">
-	Lecturer: Dr Jonathan Crofts<br>
-	New Hall Block: Room 233<br>
-	Email: jonathan.crofts@ntu.ac.uk
-	</p>
-	
-	<h3><b>Timetable</b></h3>
-	<p style="border-width:2px; border-style:solid; border-color:white; padding: .5em;">
-	Lecturer: 11-12, Thursday ERD 161<br>	
-	Seminars: Group M1, P 1-2, Tuesday Pavillion  025<br>				
-	&emsp;&emsp;&emsp;&emsp;&emsp; Group M2 2-3, Tuesday TLB P08
-	</p>
-				
-	<h3><b>Office hours</b></h3>
-	<p style="border-width:2px; border-style:solid; border-color:white; padding: .5em;">
-	9:00-10:00 Monday
-	</p>
-	</font>
-	</section>
-			
-			<section>
-				<h3><b>Module content</b></h3>
-				<br>
-				<font size="6">
-				<ul>
-					<li><b>Vector Calculus (TERM 1)</b></li>
-					<ul>
-						<li>Scalar and vector fields</li>
-						<li>Line and surface integrals</li>
-						<li>Integral theorems:</li>
-						<ul>
-							<li>Green's theorem</li>
-							<li>The divergence theorem</li>
-							<li>Stoke's theorem</li>
-						</ul>
-					</ul><br>
-					
-					<span  class = "fragment fade-in"><li> <b>Complex analysis (TERM 2)</b></li>
-					<ul>
-						<li>Calculus of complex functions</li>
-						<li>Engineering applications</li>
-					</ul>
-				</ul></span>
-				</font>
-			</section>
-			<section>
-				<h3 ><b>Reading list</b></h3>
-								
-				<ul>
-					<li>You will probably not need to buy a book for this module as <a href="https://jjcrofts77.github.io/Advanced-Calculus-MATH20471/intro.html#" target="_blank" style="color: white"><b>notes</b></a> are provided, as well 
-					as supplementary material during seminars and via the <a href="https://now.ntu.ac.uk/" target="_blank" style="color: white"><b>University's virtual learning service</b></a></li>
-					<br><span  class = "fragment fade-in">
-					<li>However, the following books cover most of the material to be presented as well as providing a good basis for additional reading and learning</li>	<br>				
-					
-					<ul>
-						<li>Jordan and Smith (2008), <a href="https://www.amazon.co.uk/Mathematical-Techniques-Introduction-Engineering-Physical/dp/0199282013" target="_blank" style="color: #00FF00">Mathematical techniques: an introduction 
-						for the engineering, physical and mathematical sciences</a></li><br>
-						<li>Kent <em>et al.</em> (2012), <a href="https://www.amazon.co.uk/Fundamentals-Differential-Equations-Boundary-Problems/dp/0321977106" target="_blank" style="color: #00FF00">Fundamentals of differential equations and 
-						boundary value problems</a></li>						<br>
-						<li>Kwok (2010), <a href="https://www.amazon.co.uk/Applied-Complex-Variables-Scientists-Engineers/dp/0521701384" target="_blank" style="color: #00FF00">Applied complex variables for scientists and engineers</a></li>
-					</ul></span>
-				</ul>
-			
-			</section>
-			<section>
-				<h3><b>Assessment</b></h3>
-				
-				<ul>
-					<li>The module consists of two elements</li>
-					<ul>
-						<li>January Exam (E1): element 1 is worth 50% and covers the first half of the module (Vector calculus) </li>
-						<li>Summer Exam (E2): element 2 is worth 50% and covers the second half of the module (Complex Analysis)</li>
-					</ul>
-					<br>
-					<span  class = "fragment fade-in">
-					<li>See <a href="https://now.ntu.ac.uk/" target="_blank" style="color: red">NOW</a> for assessment details</li>			<br>		</span>
-					<span  class = "fragment fade-in"><li>Seminars are absolutely vital for high attainment in this course</li><br></span>
-					<span  class = "fragment fade-in"><li>GOOD LUCK!!!</li>					</span>
-				</ul>
-				
-			</section>
-			
-			<section align="left">
-				<h1>Advanced Calculus L11</h1>
-				<br>
-				<ul>
-					<li>Module overview/assessment</li>
-					<br>
-					<span style="color: #00FF00"> 
-					<li>Revision of complex numbers</li>					
-					</span><br>
-					<li>Examples</li>
-				</ul>
-			</section>
-			
-			<section>
-            
-			<section  align="left">
-				<h2>Revision of complex numbers</h2>					
-				
-					Let us recall some basic notations/definitions:<br>
-					
-					<ul>
-						<li>Complex numbers are denoted by the letter $z$ traditionally</li> <br>
-						<li>$z\in\mathbb{C}$ means $z$ is complex where $\mathbb{C}$ denotes the set of complex numbers</li><br>
-						<li>The imaginary unit $i=\sqrt{-1}$ or $i^2=-1$</li><br>
-						<li>There are a variety of ways to represent complex<br> numbers as can be seen from the figure</li>
-					</ul>
-				
-				<img data-src="figures/ComplexNumbers.png"style="position:absolute;top:150px;left:480px;scale: .5; border: 3px solid red;">													
-			</section>
-			<section  align="left">				
-				
-					<p>Referring to the figure, a complex number $z$</p>
-					
-					<p>can be written as </p>
-					
-					<br><br><br><br><br>
-					
-					<p class="fragment fade-in">Alternatively, the position $z$ in the <em>Argand diagram</em> can be expressed in <em>polar coordinates</em>
-					\[
-					\mathbf{r} = (x,y); \quad x=r\cos\theta, y=r\sin\theta; r = \sqrt{x^2+y^2}=|z|
-					\]
-					and $\theta=\tan^{-1}(y/x)$.
-					
-					<br><br>
-					
-					Here
-					\[
-					z = r\cos\theta +ir\sin\theta
-					\]</p>
-				
-				<img data-src="figures/ComplexNumberEqn.png"style="position:absolute;top:130px;left:150px;scale: 1; border: 3px solid green;">													
-				
-				<img data-src="figures/ComplexNumbers.png"style="position:absolute;top:-150px;left:450px;scale: .35; border: 5px solid red;">													
-			</section>
-			<section  align="left">				
-				
-				<p>	Adopting the Cartesian representation and setting
-				
-					\[
-					z_1 = x_1+iy_1 \quad\text{and}\quad z_2=x_2+iy_2
-					\]
-					
-					we have					</p>
-					<ul>
-						<li><b>Equality</b>: $z_1=z_2$ iff $x_1=x_2$ and $y_1=y_2$</li> <br>
-						<li class="fragment fade-in"><b>Addition/Subtraction</b>: $z_1\pm z_2 = (x_1\pm x_2)+i(y_1\pm y_2)$</li><br>
-						<span class="fragment fade-in">
-						<li><b>Multiplication</b>: </li>
-						<ul>
-								<li>$k\in\mathbb{R}: kz = kx+iky \qquad (\text{scalar multiplication})$</li>
-								<li>$$z_1z_2 = (x_1+iy_1)(x_2+iy_2) = (x_1x_2-y_1y_2)+i(x_1y_2+x_2y_1)$$								
-								</li>
-						</ul></span>
-					</ul>
-				
-			</section>
-			<section  align="left">				
-				
-				<p>Other important operations include</p><br>
-				
-				<p>
-				<ul>
-					<li><b>Modulus</b>$~|z|=|x+iy|=\sqrt{x^2+y^2}$</li><br>
-					<li><b>Conjugation</b> $$\begin{align*}						
-						 & \overline{z} = x-iy\quad z\overline{z}=x^2+y^2=|z|^2\\ &\overline{z_1z_2}=\overline{z_1}\cdot\overline{z_2}\quad |\overline{z}|=|z|\\&\overline{z_1+z_2} = \overline{z_1}+\overline{z_2}
-						 \end{align*}$$	</li>
-					<li><b>Inverse</b> $$z^{-1}=\frac{1}{x+iy}=\frac{x-iy}{x^2+y^2}$$</li>
-				</ul>
-				</p>
-			<img class="fragment fade-in" data-src="figures/Example11p1.png"style="position:absolute;top:265px;left:475px;scale: .75;">														
-			</section>
-			
-			<section  align="left">				
-				<p>
-				Related to the idea of computing an inverse ...<br></p>
-				
-				<p>
-				<ul>
-					<li><b>Division</b> &emsp;$\displaystyle \frac{z_1}{z_2} = z_1z_2^{-1}$, so using our previous result we have 
-					\[
-					 \begin{align*}
-					  \frac{z_1}{z_2} &= \frac{(x_1+iy_1)(x_2-iy_2)}{x_2^2+y_2^2}\\
-					  &= \frac{x_1x_2+y_1y_2+i(x_2y_1-x_1y_2)}{x_2^2+y_2^2}
-					 \end{align*}
-					\]
-					</li>
-				</ul></p>
-				
-		<br><span class="fragment fade-in">
-				<b>Note</b> Unlike real numbers complex numbers cannot be ordered, and so, for example, it makes no sense to say
-				\[
-				z_1>z_2
-				\]
-				Akin to vectors. &emsp; (Compare $|z_1|>|z_2|, \mathrm{Re}(z_1)>\mathrm{Re}(z_2)~etc.$)</span>
-				
-			</section>
-			
-			
-			
-			
-				<section  align="left">
-					<h2>Exponential form</h2>					
-					
-						<p>Employing our notation from earlier we can write </p>
-						\[
-						 z = |z|(\cos\theta +i\sin\theta)
-						\]
-						
-						<span class="fragment fade-in"><p>Now, expressing $\cos$ and $\sin$ in exponential form gives</p>
-						\[
-						z = |z|\left(\frac{e^{i\theta}+e^{-i\theta}}{2}+i\frac{e^{i\theta}-e^{-i\theta}}{2}\right) = |z|e^{i\theta}
-						\]
-						<p>From the above we immediately see</p>
-						\[
-						e^{i\theta} = \cos\theta +i\sin\theta,
-						\]
-						<p>which is <a style="color: red">Euler's formula</a></p></span>
-					
-				</section>
-								
-				<section  align="left">						
-					<p>
-					<b>The different representations of complex numbers are useful when considering different algebraic operations</b></p>
-					
-					<span class="fragment fade-in">
-					<p>
-					<ul>
-						<li>The algebraic form $x+iy$ is convenient for addition/subtraction</li>
-						<br>
-						<li>The polar form is more convenient for multiplication/division</li>
-					</ul>
-					</p></span>
-					<span class="fragment fade-in">
-					<p>For example, let </p>
-					\[
-					 z_1 = r_1(\cos\theta_1+i\sin\theta_1)\text{ and } z_2 = r_2(\cos\theta_2+i\sin\theta_2)
-					\]		
-					<p>then</p>
-					\[
-					z_1z_2 = r_1r_2\left(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\right)=r_1r_2e^{(\theta_1+\theta_2)i}
-					\]					
-					<img data-src="figures/DoubleAngles.png"style="position:absolute;top:450px;left:800px;scale: .75">														
-					</span>
-					
-					
-					<img class="fragment fade-in" data-src="figures/DeMoivre.png"style="position:absolute;top:500px;left:300px;scale: .75">														
-				</section>	
-			</section>
-			
-						<section align="left">
-				<h1>Advanced Calculus L1</h1>
-				<br>
-				<ul>
-					<li>Module overview/assessment</li>
-					<br>					
-					<li>Revision of complex numbers</li>					
-					<br>
-					<span style="color: #00FF00"> 
-					<li>Examples</li></span>
-				</ul>
-			</section>
-			
-			<section>
-				<section  align="left">					
-					
-						<p><h3>Example 11.2</h3> Compute the following number</p>
-						
-						\[
-						\left|\frac{(1-i)(1+i)^5}{(i+i^2+\dots +i^{21})^{10}}\right|
-						\]
-						
-						<br>
-												
-						<br> <p><b>Solution</b></p>
-						<span class="fragment fade-in">
-						To start note that
-						\[
-						(1-i)(1+i)=2 \quad\text{and}\quad (1+i)^2 = 2i
-						\]
-						therefore
-						\[
-						(1-i)(1+i)^5 = 2(2i)^2 = -8
-						\]
-						</span>												
-					
-				</section>
-								
-				<section  align="left">						
-					
-					
-					<p>To work out the denominator note that </p>
-					\[ 
-					 i^2=-1, ~i^3=-i, ~i^4=1, ~i^5=i,...
-					\]
-					<p>and so the sum in the brackets becomes</p>
-					\[
-					i+i^2+i^3+\cdots+i^{21} = i-1-i+1+i-\cdots + i = i
-					\]
-					<span class="fragment fade-in">
-					<p>And so</p>
-					\[
-					 \left|\frac{(1-i)(1+i)^5}{(i+i^2+\dots +i^{21})^{10}}\right| = \left|\frac{-8}{i^{10}}\right| = |8| = 8.
-					\]					
-					</span>
-				</section>				
-			</section>
-			
-			
-			<section>
-				<section  align="left">			
-					
-						<p><h3>Example 11.3</h3>  Sketch the following regions in the complex plane</p>
-						\[
-						 \text{(a) } \mathrm{Re}(z)>\mathrm{Im}(z), \quad \text{(b) } |z-1|>2
-						\]
-						
-						
-						
-						<br> <p><b>Solution</b></p>
-						<span class="fragment fade-in"> <p>(a) $\mathrm{Re}(z)>\mathrm{Im}(z) \implies x>y$ and so the region is given by</p>
-					
-					<img data-src="figures/RezGreaterImz.png"style="position:absolute;top:400px;left:250px; border: 3px solid green;"width="300px">	
-					</span>
-				</section>
-								
-				<section  align="left">						
-									
-					<p>(b) $|z-1|>2 \implies (x-1)^2+y^2>2$ and so the region is given by</p>
-					
-					<img data-src="figures/CircleRegion.png"style="border: 3px solid yellow;" width="400px">
-				</section>				
-			</section>
-			
-			<section>
-				<h2 style="color:#00FF00">Lecture 11 Review</h2>
-				<br>
-				
-				<ul>						
-					<li>In this lecture we covered</li>
-					<ul>
-						<li>Introductory slides</li>
-						<li>Revision of complex numbers</li>
-						<li>Examples</li>
-					</ul><br>
-					<li>After this lecture you should be able to</li>
-					<ul>
-						<li>Recall the basics of complex numbers</li>						
-					</ul>					
-				</ul>			
-				
-			</section>
-			 <!-- ################################################### -->
- <!-- ################################################### -->
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 11: Module overview and revision of complex numbers</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    First lecture of Term 2. The NEW slides (why complex numbers, quadrant warning, nth roots, regions toolkit,
+    quick checks, common mistakes) and the two history slides can be skipped if time is short.
+  </aside>
+</section>
+
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 11</h2>
+  <ul class="agenda">
+    <li class="current">Module overview and assessment</li>
+    <li>Revision of complex numbers</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Course info -->
+<section>
+  <h3>Course information</h3>
+  <div class="cols even">
+    <div>
+      <div class="box key">
+        <span class="box-title">Lecturer</span>
+        <p>Dr Jonathan Crofts<br>Office: Mary Anne Evans, room 303 (MAE 303)<br>Email: jonathan.crofts@ntu.ac.uk</p>
+      </div>
+      <div class="box key">
+        <span class="box-title">Office hour</span>
+        <p>Monday 9:00–10:00</p>
+      </div>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <div>
+      <div class="box key">
+        <span class="box-title">Timetable (Thursdays)</span>
+        <p>Lecture: 14:00–15:00<br>Seminars: 15:00–16:00 or 16:00–17:00 (one group each)</p>
+        <p class="small muted">Rooms and your seminar group: see your NTU timetable.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Updated from module-profile.md. The original slide gave the office as New Hall Block 233, the lecture as Thursday 11-12
+    and the seminars on Tuesday; all are out of date. Add rooms and group letters once confirmed.
+  </aside>
+</section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
-        </div>
-        </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+<section class="dense">
+  <h3>Term 2: Complex Analysis at a glance</h3>
+  <table class="compare">
+    <thead><tr><th>Lecture</th><th>Topic</th></tr></thead>
+    <tbody>
+      <tr><td>11</td><td>Revision of complex numbers (today)</td></tr>
+      <tr><td>12–13</td><td>Functions of a complex variable; differentiation; the Cauchy–Riemann equations; analytic functions</td></tr>
+      <tr><td>14</td><td>Zeros and singularities</td></tr>
+      <tr><td>15–16</td><td>Contour integration; Cauchy's integral theorem and formula; annulus theorems</td></tr>
+      <tr><td>17–18</td><td>Taylor and Laurent series</td></tr>
+      <tr><td>19–20</td><td>Residues, and using them to evaluate real integrals</td></tr>
+    </tbody>
+  </table>
+  <p class="fragment small"><span class="accent">Where Term 2 is heading:</span> by Lecture 20 you will evaluate real integrals such as
+  $\displaystyle\int_{-\infty}^{\infty}\frac{\mathrm{d}x}{1+x^2}=\pi$ by a detour through the complex plane.
+  Term 1 comes back too: Cauchy's theorem (Lecture 15) is proved with Green's theorem (Lecture 7).</p>
+</section>
+
+<section class="dense">
+  <h3>Reading list</h3>
+  <ul>
+    <li>You will probably not need to buy a book for this module, as
+    <a href="https://jjcrofts77.github.io/Advanced-Calculus-MATH20471/intro.html#" target="_blank" rel="noopener">notes</a> are provided, as well
+    as supplementary material during seminars and via the University's virtual learning service,
+    <a href="https://now.ntu.ac.uk/" target="_blank" rel="noopener">NOW</a></li>
+    <li>However, the following books cover most of the material, and are a good basis for further reading
+      <ul>
+        <li>Kwok (2010), <a href="https://www.amazon.co.uk/Applied-Complex-Variables-Scientists-Engineers/dp/0521701384" target="_blank" rel="noopener"><em>Applied Complex Variables for Scientists and Engineers</em></a>: the closest match to Term 2</li>
+        <li>Jordan and Smith (2008), <a href="https://www.amazon.co.uk/Mathematical-Techniques-Introduction-Engineering-Physical/dp/0199282013" target="_blank" rel="noopener"><em>Mathematical Techniques: An Introduction
+        for the Engineering, Physical and Mathematical Sciences</em></a></li>
+        <li>Nagle, Saff and Snider, <a href="https://www.amazon.co.uk/Fundamentals-Differential-Equations-Boundary-Problems/dp/0321977106" target="_blank" rel="noopener"><em>Fundamentals of Differential Equations and
+        Boundary Value Problems</em></a></li>
+      </ul>
+    </li>
+  </ul>
+  <aside class="notes">Kwok moved to the top because it is the complex-analysis text. "Kent et al." corrected to Nagle, Saff and Snider, as in Lecture 1.</aside>
+</section>
+
+<section>
+  <h3>Assessment</h3>
+  <table class="compare">
+    <thead><tr><th>Element</th><th>When</th><th>Weight</th><th>Covers</th></tr></thead>
+    <tbody>
+      <tr><td>E1: 2-hour exam</td><td>January</td><td>50%</td><td>Term 1: Vector Calculus</td></tr>
+      <tr><td><strong>E2: 2-hour exam</strong></td><td><strong>May</strong></td><td><strong>50%</strong></td><td><strong>Term 2: Complex Analysis</strong></td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>A formula sheet is provided. See <a href="https://now.ntu.ac.uk/" target="_blank" rel="noopener">NOW</a> for full assessment details</li>
+    <li>Unstarred problem-sheet questions are examinable</li>
+    <li class="fragment">Seminars are absolutely vital for high attainment in this course</li>
+    <li class="fragment">Good luck!</li>
+  </ul>
+</section>
+
+<!-- ===================================================== NEW: why complex numbers -->
+<section class="dense">
+  <h3>Why complex numbers?</h3>
+  <p>They started as a trick for solving cubic equations. Today they are the natural language for anything that oscillates or rotates.</p>
+  <div class="cols even" style="align-items:start">
+    <ul>
+      <li class="fragment"><strong>Electrical engineering:</strong> a resistor, inductor and capacitor combine into one complex
+      impedance $Z = R + i\left(\omega L - \tfrac{1}{\omega C}\right)$, so AC circuits obey Ohm's law $V = ZI$.</li>
+      <li class="fragment"><strong>Waves and signals:</strong> $e^{i\omega t}$ packages $\cos\omega t$ and $\sin\omega t$ together.
+      Fourier analysis, audio and image compression, and MRI all rely on it.</li>
+    </ul>
+    <ul>
+      <li class="fragment"><strong>Fluids and fields:</strong> 2D flow past an aerofoil, and electrostatics, are described by
+      analytic functions (Lectures 12–13), whose real and imaginary parts satisfy Laplace's equation.</li>
+      <li class="fragment"><strong>Physics:</strong> the wavefunctions of quantum mechanics are complex-valued.</li>
+      <li class="fragment"><strong>Mathematics:</strong> some real integrals are hard with real methods but quick with residues (Lecture 20).</li>
+    </ul>
+  </div>
+  <aside class="notes">New slide, about 2 minutes. The Physics students in the room will recognise the last two.</aside>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 11</h2>
+  <ul class="agenda">
+    <li class="done">Module overview and assessment</li>
+    <li class="current">Revision of complex numbers</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Revision (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §1.1</span>
+    <h3>Revision of complex numbers</h3>
+    <div class="cols">
+      <ul>
+        <li>Complex numbers are traditionally denoted by $z$</li>
+        <li>$z\in\mathbb{C}$ means that $z$ is complex, where $\mathbb{C}$ is the set of complex numbers</li>
+        <li>The imaginary unit $i$ satisfies $i^2=-1$</li>
+        <li class="fragment">Every $z$ can be written $z = x+iy$ with $x,y\in\mathbb{R}$:
+          <br>$\mathrm{Re}(z)=x$ is the <strong>real part</strong>, $\mathrm{Im}(z)=y$ the <strong>imaginary part</strong>.
+          <br><span class="small muted">Note: $\mathrm{Im}(z)$ is the real number $y$, not $iy$.</span></li>
+        <li class="fragment">We picture $z$ as the point $(x,y)$ in the <strong>Argand diagram</strong> (the complex plane)</li>
+      </ul>
+      <figure class="fragment" data-fragment-index="1">
+        <img src="figures/svg/L11-argand.svg" style="height:380px;width:auto;max-width:100%"
+             alt="Argand diagram: the point z = x + iy at horizontal distance x and height y, joined to the origin by a segment of length r = |z| at angle theta to the positive real axis. Its conjugate z-bar = x - iy is the reflection in the real axis.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Polar form</h3>
+    <div class="cols">
+      <div>
+        <p>In polar coordinates, $x=r\cos\theta$ and $y=r\sin\theta$, so</p>
+        \[ z = r\cos\theta + ir\sin\theta = r\left(\cos\theta+i\sin\theta\right),
+           \qquad r = \sqrt{x^2+y^2} = |z| \]
+        <p>The angle $\theta$ is an <strong>argument</strong> of $z$, written $\arg z$. Adding any multiple of $2\pi$ gives the same point;
+        the <strong>principal argument</strong> $\mathrm{Arg}\,z$ is the one in $(-\pi,\pi]$.</p>
+      </div>
+      <div class="fragment box check">
+        <span class="box-title">Watch the quadrant</span>
+        <p>$\tan\theta = y/x$, but a calculator's $\tan^{-1}(y/x)$ always lies in $(-\pi/2,\pi/2)$: right half-plane only.</p>
+        <p>$z=-1+i$: $\tan^{-1}(-1) = -\pi/4$, but $z$ is in the <strong>second</strong> quadrant, so $\mathrm{Arg}\,z = \pi-\pi/4 = 3\pi/4$.</p>
+        <p class="small">Always sketch $z$ first, then pick the angle that points there.</p>
+      </div>
+    </div>
+    <aside class="notes">The quadrant warning is new; the original gave theta = tan^{-1}(y/x) without it. Same pitfall as polar coordinates in Lecture 1.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Arithmetic in Cartesian form</h3>
+    <p>With $z_1 = x_1+iy_1$ and $z_2=x_2+iy_2$:</p>
+    <ul>
+      <li><strong>Equality:</strong> $z_1=z_2$ if and only if $x_1=x_2$ and $y_1=y_2$</li>
+      <li class="fragment"><strong>Addition and subtraction:</strong> $z_1\pm z_2 = (x_1\pm x_2)+i(y_1\pm y_2)$. In the Argand diagram this is vector addition.</li>
+      <li class="fragment"><strong>Multiplication:</strong>
+        <ul>
+          <li>by a real number $k$: $kz = kx+iky$</li>
+          <li>$z_1z_2 = (x_1+iy_1)(x_2+iy_2) = (x_1x_2-y_1y_2)+i(x_1y_2+x_2y_1)$</li>
+        </ul>
+        <p class="small muted">No formula to learn: expand the brackets and use $i^2=-1$.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="dense">
+    <h3>Modulus, conjugate and inverse</h3>
+    <div class="cols even" style="align-items:start">
+      <ul>
+        <li><strong>Modulus:</strong> $|z| = |x+iy| = \sqrt{x^2+y^2}$, the distance from $0$ to $z$</li>
+        <li><strong>Conjugate:</strong> $\bar z = x-iy$, the reflection in the real axis
+          \[ \begin{align*}
+            z\bar z &= x^2+y^2 = |z|^2, & |\bar z| &= |z|,\\
+            \overline{z_1z_2} &= \bar z_1\,\bar z_2, & \overline{z_1+z_2} &= \bar z_1+\bar z_2
+          \end{align*} \]</li>
+        <li><strong>Inverse:</strong> multiply top and bottom by $\bar z$:
+          \[ z^{-1} = \frac{1}{x+iy} = \frac{x-iy}{x^2+y^2} = \frac{\bar z}{|z|^2} \]</li>
+      </ul>
+      <div class="fragment box example">
+        <span class="box-title">Example 11.1</span>
+        <p>If $z = 2+i$, then</p>
+        \[ z^{-1} = \frac{1}{2+i}\cdot\frac{2-i}{2-i} = \frac{2-i}{5} \]
+        <p><strong>Check:</strong> $z\,z^{-1} = \dfrac{(2+i)(2-i)}{5} = \dfrac{4+1}{5} = 1$ ✓</p>
+      </div>
+    </div>
+    <aside class="notes">Example 11.1 was an image on a chalkboard background; now typed. The original said "it is easy to see the inverse is 2+i": that is, the inverse of z^{-1} is z. Shown here as the check.</aside>
+  </section>
+
+  <section>
+    <h3>Division</h3>
+    <p>$\dfrac{z_1}{z_2} = z_1z_2^{-1}$, so in practice: multiply top and bottom by the conjugate of the bottom.</p>
+    \[ \frac{z_1}{z_2} = \frac{(x_1+iy_1)(x_2-iy_2)}{x_2^2+y_2^2} = \frac{x_1x_2+y_1y_2+i(x_2y_1-x_1y_2)}{x_2^2+y_2^2} \]
+    <div class="fragment box key">
+      <span class="box-title">Note: no ordering</span>
+      <p>Unlike real numbers, complex numbers cannot be ordered: $z_1 \gt z_2$ makes no sense (just as for vectors).
+      Real quantities built from them <em>can</em> be compared, e.g. $|z_1|\gt|z_2|$ or $\mathrm{Re}(z_1)\gt\mathrm{Re}(z_2)$.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>Write $\dfrac{3+i}{1-i}$ in the form $x+iy$.</p>
+    <ol class="choices">
+      <li>$1+2i$</li>
+      <li>$2-i$</li>
+      <li>$2+4i$</li>
+      <li>$3-i$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> $\dfrac{(3+i)(1+i)}{(1-i)(1+i)} = \dfrac{3+3i+i-1}{2} = \dfrac{2+4i}{2} = 1+2i$.
+    Check: $(1+2i)(1-i) = 1-i+2i+2 = 3+i$ ✓</p>
+    <p class="muted">B multiplies by $1-i$ instead of the conjugate $1+i$. C forgets to divide by $2$. D divides the parts separately.</p>
+  </div>
+  <aside class="notes">New slide. Not a Sheet 1 question (Q1(b) is (1+i)/(1-i)).</aside>
+</section>
+
+<!-- ===================================================== Exponential form -->
+<section>
+  <section class="dense">
+    <span class="notes-ref">Notes II §1.1</span>
+    <h3>Exponential form and Euler's formula</h3>
+    <div class="box theorem">
+      <span class="box-title">Euler's formula</span>
+      \[ e^{i\theta} = \cos\theta + i\sin\theta \]
+      <p>so every complex number can be written $z = r\left(\cos\theta+i\sin\theta\right) = r\,e^{i\theta}$, with $r=|z|$.</p>
+    </div>
+    <div class="fragment">
+      <p><strong>Why?</strong> Put $x = i\theta$ in $e^x = 1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots$ and use $i^2=-1$, $i^3=-i$, $i^4=1$:</p>
+      \[ e^{i\theta} = \underbrace{\left(1-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\right)}_{\cos\theta}
+         + i\underbrace{\left(\theta-\frac{\theta^3}{3!}+\frac{\theta^5}{5!}-\cdots\right)}_{\sin\theta} \]
+    </div>
+    <p class="fragment">$|e^{i\theta}| = \sqrt{\cos^2\theta+\sin^2\theta}=1$: as $\theta$ grows, $e^{i\theta}$ runs anticlockwise round the <strong>unit circle</strong>.
+    At $\theta=\pi$: $\ e^{i\pi} = -1$, i.e. $e^{i\pi}+1=0$.</p>
+    <aside class="notes">
+      Changed from the original, which wrote cos and sin as (e^{i theta} +/- e^{-i theta})/2 and "deduced" Euler's formula: that assumes the result.
+      The power series argument is the honest reason (rearranging the series is justified by absolute convergence).
+    </aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: Euler history -->
+<section class="denser">
+  <h3>Who was Leonhard Euler? (1707–1783)</h3>
+  <div class="cols wide-left">
+    <div>
+      <ul class="timeline">
+        <li><b>1707</b> Born on 15 April in Basel, Switzerland. At university Johann Bernoulli spots his talent and gives him private guidance.</li>
+        <li><b>1727</b> Joins the new Academy of Sciences in St Petersburg, aged 20.</li>
+        <li><b>c. 1738</b> His eyesight begins to fail; by 1740 he has lost the sight of one eye.</li>
+        <li><b>1741</b> Moves to Frederick the Great's Academy in Berlin, where he writes about 380 articles in 25 years.</li>
+        <li><b>1748</b> <em>Introductio in analysin infinitorum</em> gives $e^{ix}=\cos x+i\sin x$.</li>
+        <li><b>1766</b> Returns to St Petersburg. Soon almost totally blind, he dictates to assistants and his output does not slow: almost half of his work dates from after 1766.</li>
+        <li><b>1783</b> Dies in St Petersburg on 18 September.</li>
+      </ul>
+      <p class="small muted">Notation we still use is his: $e$ (1727), $f(x)$ (1734), $\Sigma$ for sums (1755) and $i$ for $\sqrt{-1}$ (1777). He also made $\pi$ standard.
+      MacTutor calls him the most prolific writer of mathematics of all time.</p>
+    </div>
+    <div>
+      <figure>
+        <img src="figures/EulerHandmann1753.jpg" style="max-height:290px"
+             alt="Pastel portrait of Leonhard Euler by Jakob Emanuel Handmann, 1753: a man in a light turban-style cap and brown coat, looking to his left.">
+        <figcaption>Euler in 1753, pastel by Jakob Emanuel Handmann (Kunstmuseum Basel; public domain)</figcaption>
+      </figure>
+      <div class="box key links">
+        <span class="box-title">Find out more</span>
+        <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Euler/" target="_blank" rel="noopener">MacTutor biography of Leonhard Euler</a></p>
+        <p><a href="https://en.wikipedia.org/wiki/Euler%27s_formula" target="_blank" rel="noopener">Wikipedia: Euler's formula</a></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Optional slide (about 2 minutes). Facts checked against MacTutor in December 2026. MacTutor does not say which eye he lost
+    (sources differ), so the slide says "one eye". Portrait: Wikimedia Commons, public domain.
+  </aside>
+</section>
+
+<!-- ===================================================== Polar multiplication and de Moivre -->
+<section>
+  <section class="dense">
+    <h3>Multiplication and division in polar form</h3>
+    <div class="cols">
+      <div>
+        <p>Cartesian form suits addition and subtraction; <strong>polar form suits multiplication and division</strong>.</p>
+        <p>For $z_1 = r_1(\cos\theta_1+i\sin\theta_1)$ and $z_2 = r_2(\cos\theta_2+i\sin\theta_2)$, expanding and using the
+        double-angle (addition) formulae
+        $\cos(\theta_1+\theta_2)=\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2$,
+        $\sin(\theta_1+\theta_2)=\sin\theta_1\cos\theta_2+\cos\theta_1\sin\theta_2$ gives</p>
+        \[ z_1z_2 = r_1r_2\left(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\right) = r_1r_2\,e^{i(\theta_1+\theta_2)} \]
+        <p class="fragment"><strong>Multiply the moduli, add the arguments.</strong> Similarly
+        $\dfrac{z_1}{z_2} = \dfrac{r_1}{r_2}\,e^{i(\theta_1-\theta_2)}$: divide the moduli, subtract the arguments.</p>
+      </div>
+      <figure class="fragment" data-fragment-index="0">
+        <img src="figures/svg/L11-multiply.svg" style="height:340px;width:auto;max-width:100%"
+             alt="Argand diagram: z1 = 1 + i at 45 degrees with length root 2, z2 = root 3 + i at 30 degrees with length 2, and their product at 75 degrees with length 2 root 2.">
+        <figcaption>$|z_1z_2| = \sqrt2\cdot2$, $\ \arg(z_1z_2) = 45^\circ+30^\circ = 75^\circ$</figcaption>
+      </figure>
+    </div>
+    <aside class="notes">The double-angle formulae were an image in the original; now typed.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>De Moivre's theorem</h3>
+    <div class="box theorem">
+      <span class="box-title">De Moivre's theorem</span>
+      <p>For every integer $n$,</p>
+      \[ \left(\cos\theta+i\sin\theta\right)^n = \cos n\theta + i\sin n\theta,
+         \qquad\text{equivalently}\qquad \left(r\,e^{i\theta}\right)^n = r^n e^{in\theta} \]
+    </div>
+    <p>It is the multiplication rule applied $n$ times: the modulus is raised to the power $n$, the argument is multiplied by $n$.</p>
+    <div class="fragment box example">
+      <span class="box-title">Using it: a trigonometric identity</span>
+      <p>Write $c=\cos\theta$, $s=\sin\theta$. Then $\cos3\theta+i\sin3\theta = (c+is)^3 = c^3+3ic^2s-3cs^2-is^3$. Real parts:</p>
+      \[ \cos 3\theta = c^3-3cs^2 = c^3-3c(1-c^2) = \answer{4\cos^3\theta-3\cos\theta} \]
+    </div>
+    <aside class="notes">
+      Corrected: the original stated z^n = e^{in theta} = cos(n theta) + i sin(n theta), which holds only when |z| = 1. The identity example is new.
+    </aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: de Moivre history -->
+<section class="denser">
+  <h3>Who was Abraham de Moivre? (1667–1754)</h3>
+  <div class="cols wide-left">
+    <div>
+      <ul class="timeline">
+        <li><b>1667</b> Born on 26 May in Vitry-le-François, France, to a Protestant (Huguenot) family.</li>
+        <li><b>1685</b> Protestantism is outlawed in France; de Moivre is imprisoned for his religion. On release (sources say 1688) he leaves for London.</li>
+        <li><b>1690s</b> Earns his living as a private mathematics tutor and becomes a close friend of Isaac Newton. Elected a Fellow of the Royal Society in 1697.</li>
+        <li><b>1707, 1722</b> Papers containing the formula that now bears his name (the 1722 paper gives it in the form we use).</li>
+        <li><b>1718</b> <em>The Doctrine of Chances</em>, one of the first textbooks on probability.</li>
+        <li><b>1733</b> Shows that the binomial distribution is approximated by what we now call the normal distribution.</li>
+        <li><b>1754</b> Dies in London on 27 November, never having obtained a university post.</li>
+      </ul>
+      <p class="small muted">A famous story: noticing he slept 15 minutes longer each night, he predicted he would die on the day he slept for 24 hours, and he did.</p>
+    </div>
+    <div>
+      <figure>
+        <img src="figures/DeMoivre1736.jpg" style="max-height:290px"
+             alt="Portrait of Abraham de Moivre in 1736: an elderly man in a long curled wig and dark coat.">
+        <figcaption>De Moivre in 1736 (artist unknown; public domain)</figcaption>
+      </figure>
+      <div class="box key links">
+        <span class="box-title">Find out more</span>
+        <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/" target="_blank" rel="noopener">MacTutor biography of Abraham de Moivre</a></p>
+        <p><a href="https://en.wikipedia.org/wiki/De_Moivre%27s_formula" target="_blank" rel="noopener">Wikipedia: de Moivre's formula</a></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    Optional slide. Facts checked against MacTutor in December 2026. The normal-approximation link is a nice
+    bridge for students taking statistics. Portrait: Wikimedia Commons, public domain.
+  </aside>
+</section>
+
+<!-- ===================================================== NEW: nth roots -->
+<section class="dense">
+  <h3>Roots: solving $z^n = w$</h3>
+  <div class="cols">
+    <div>
+      <p>Write $w = \rho\,e^{i\phi}$ and look for $z = r\,e^{i\theta}$. De Moivre gives $r^ne^{in\theta} = \rho\,e^{i\phi}$, so
+      $r = \rho^{1/n}$ and $n\theta = \phi + 2\pi k$:</p>
+      \[ z_k = \rho^{1/n}\,e^{i(\phi+2\pi k)/n},\qquad k = 0,1,\dots,n-1 \]
+      <p>There are exactly $n$ roots, equally spaced round a circle of radius $\rho^{1/n}$.</p>
+      <div class="fragment box example">
+        <span class="box-title">Example: $z^3 = 8$</span>
+        <p>$8 = 8e^{i0}$, so $z_k = 2e^{2\pi ik/3}$: $\ z = 2,\ -1+i\sqrt3,\ -1-i\sqrt3$.
+        <br>Check: $|{-1+i\sqrt3}| = 2$ and $3\cdot\tfrac{2\pi}{3} = 2\pi$, so $(-1+i\sqrt3)^3 = 8e^{2\pi i} = 8$ ✓</p>
+      </div>
+    </div>
+    <figure class="fragment" data-fragment-index="0">
+      <img src="figures/svg/L11-roots.svg" style="height:320px;width:auto;max-width:100%"
+           alt="The three cube roots of 8 drawn as arrows from the origin to the circle of radius 2, at angles 0, 2 pi over 3 and 4 pi over 3.">
+    </figure>
+  </div>
+  <aside class="notes">New slide. The 2 pi k ambiguity here is the first sight of multi-valued functions (roots, logarithms) later in Term 2.</aside>
+</section>
+
+<!-- ===================================================== NEW: quick checks 2 and 3 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>What is the principal argument $\mathrm{Arg}\,z \in(-\pi,\pi]$ of $z = -\sqrt3 - i$?</p>
+    <ol class="choices">
+      <li>$\pi/6$</li>
+      <li>$-5\pi/6$</li>
+      <li>$5\pi/6$</li>
+      <li>$-\pi/6$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: B.</strong> $z$ is in the third quadrant (both parts negative). The reference angle is $\tan^{-1}(1/\sqrt3)=\pi/6$, so $\mathrm{Arg}\,z = -\pi+\pi/6 = -5\pi/6$.</p>
+    <p class="muted">A is the calculator's $\tan^{-1}(y/x)$, which points into the first quadrant. C is in the second quadrant; D in the fourth.</p>
+  </div>
+</section>
+
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>Use de Moivre's theorem to find $(1+i)^8$.</p>
+    <ol class="choices">
+      <li>$16$</li>
+      <li>$16i$</li>
+      <li>$256$</li>
+      <li>$-16$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> $1+i = \sqrt2\,e^{i\pi/4}$, so $(1+i)^8 = (\sqrt2)^8e^{8i\pi/4} = 16\,e^{2\pi i} = 16$.</p>
+    <p class="muted">C uses modulus $2$ instead of $\sqrt2$. B and D get the angle wrong: $8\times\pi/4$ is a whole turn.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 11</h2>
+  <ul class="agenda">
+    <li class="done">Module overview and assessment</li>
+    <li class="done">Revision of complex numbers</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Example 11.2 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 11.2</span>
+      <p>Compute</p>
+      \[ \left|\frac{(1-i)(1+i)^5}{(i+i^2+\dots +i^{21})^{10}}\right| \]
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p><strong>Numerator.</strong> Note that $(1-i)(1+i)=2$ and $(1+i)^2 = 2i$, so</p>
+      \[ (1-i)(1+i)^5 = (1-i)(1+i)\cdot\left((1+i)^2\right)^2 = 2\,(2i)^2 = -8 \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 11.2 (ctd)</h3>
+    <p><strong>Denominator.</strong> The powers of $i$ repeat every four: $i,\,-1,\,-i,\,1,\,i,\,\dots$, and each block of four sums to $0$.
+    The first $20$ terms therefore cancel, leaving</p>
+    \[ i+i^2+\cdots+i^{21} = i^{21} = (i^4)^5\,i = i \]
+    <div class="fragment">
+      <p>So</p>
+      \[ \left|\frac{(1-i)(1+i)^5}{(i+i^2+\dots +i^{21})^{10}}\right| = \left|\frac{-8}{i^{10}}\right| = \left|\frac{-8}{-1}\right| = \answer{8} \]
+    </div>
+    <p class="fragment small"><span class="accent">Shortcut:</span> $|z_1z_2| = |z_1||z_2|$ and $|z_1/z_2| = |z_1|/|z_2|$, so the answer is
+    $\dfrac{|1-i|\,|1+i|^5}{|i|^{10}} = \dfrac{\sqrt2\cdot(\sqrt2)^5}{1} = 8$, without simplifying anything.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Example 11.3 -->
+<section class="dense">
+  <div class="box example">
+    <span class="box-title">Example 11.3</span>
+    <p>Sketch the following regions in the complex plane: &nbsp; (a) $\mathrm{Re}(z)\gt\mathrm{Im}(z)$, &nbsp; (b) $|z-1|\gt2$</p>
+  </div>
+  <div class="cols" style="grid-template-columns:minmax(0,0.62fr) minmax(0,1.38fr)">
+    <div>
+      <span class="solution-label">Solution</span>
+      <p class="fragment" data-fragment-index="0">(a) $\mathrm{Re}(z)\gt\mathrm{Im}(z)$ means $x\gt y$: the half-plane <strong>below</strong> the line $y=x$</p>
+      <p class="fragment" data-fragment-index="1">(b) $|z-1| = \sqrt{(x-1)^2+y^2}\gt2$, i.e. $(x-1)^2+y^2\gt4$: everything <strong>outside</strong> the circle with centre $1$ and radius $2$.</p>
+      <p class="fragment small" data-fragment-index="2">Both inequalities are strict, so the boundaries are <strong>not</strong> included: draw them dashed.</p>
+    </div>
+    <figure class="fragment" data-fragment-index="0">
+      <img src="figures/svg/L11-regions.svg" style="height:370px;width:auto;max-width:100%"
+           alt="Left: the half-plane below the dashed line y = x shaded. Right: everything outside the dashed circle of centre 1 and radius 2 shaded.">
+    </figure>
+  </div>
+  <aside class="notes">Corrected: the original wrote (x-1)^2 + y^2 > 2 in part (b); squaring both sides gives > 4. The GeoGebra screenshots are replaced by one figure.</aside>
+</section>
+
+<!-- ===================================================== NEW: regions toolkit -->
+<section class="dense">
+  <h3>Reading regions: think distance first</h3>
+  <p>$|z-a|$ is the <strong>distance</strong> from $z$ to the point $a$. Read the condition geometrically before squaring anything.</p>
+  <table class="compare">
+    <thead><tr><th>Condition</th><th>Set of points</th></tr></thead>
+    <tbody>
+      <tr><td>$|z-a| = r$</td><td>circle with centre $a$, radius $r$</td></tr>
+      <tr><td>$|z-a| \lt r$ &nbsp;/&nbsp; $|z-a|\gt r$</td><td>inside / outside that circle (boundary dashed)</td></tr>
+      <tr><td>$|z-a| = |z-b|$</td><td>points equally far from $a$ and $b$: the perpendicular bisector of $a$ and $b$</td></tr>
+      <tr><td>$\mathrm{Re}(z) \gt c$</td><td>half-plane to the right of the vertical line $x=c$</td></tr>
+      <tr><td>$\mathrm{Arg}\,z = \alpha$</td><td>a ray from the origin at angle $\alpha$ (the origin itself excluded)</td></tr>
+    </tbody>
+  </table>
+  <p class="fragment small"><span class="accent">Why it matters:</span> from Lecture 15 on, contours are circles like $|z-a|=r$ and you must decide which points lie inside them.</p>
+</section>
+
+<!-- ===================================================== NEW: quick check 4 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>Which set is described by $|z-1| = |z+1|$?</p>
+    <ol class="choices">
+      <li>The imaginary axis</li>
+      <li>The real axis</li>
+      <li>The unit circle $|z|=1$</li>
+      <li>The single point $z=0$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> $|z+1| = |z-(-1)|$, so these are the points equally far from $1$ and $-1$: the perpendicular bisector, which is the imaginary axis.
+    Check: $(x-1)^2+y^2 = (x+1)^2+y^2 \iff x = 0$ ✓</p>
+    <p class="muted">D is only one such point. C and B have points, such as $z = 1$, that are closer to $1$ than to $-1$.</p>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Taking $\arg z = \tan^{-1}(y/x)$ without checking the quadrant.</li>
+        <li>Writing $|z|^2 = z^2$. In fact $|z|^2 = z\bar z$; for $z=i$, $z^2=-1$ but $|z|^2=1$.</li>
+        <li>Dividing without the conjugate, or splitting $\dfrac{a+ib}{c+id}$ into $\dfrac ac + i\dfrac bd$.</li>
+        <li>Saying $\mathrm{Im}(x+iy) = iy$ (it is $y$).</li>
+        <li>Squaring one side of $|z-a|\gt r$ but not the other: $(x-1)^2+y^2\gt 4$, not $\gt2$.</li>
+        <li>Writing $z^n = \cos n\theta+i\sin n\theta$ when $|z|\neq1$: the modulus becomes $r^n$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Sketch $z$ in the Argand diagram before writing down its argument.</li>
+        <li>After dividing, multiply back: $(x+iy)\,z_2$ should give $z_1$.</li>
+        <li>$|z_1z_2| = |z_1||z_2|$: check the modulus of your answer.</li>
+        <li>For roots of $z^n=w$: there should be $n$ of them, equally spaced.</li>
+        <li>Test one point in each region you sketch (e.g. $z=0$ in Example 11.3(b): $|0-1| = 1 \not\gt 2$, so $0$ is not in it ✓).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 11 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Introductory slides</li>
+        <li>Revision of complex numbers</li>
+        <li>Examples</li>
+      </ul>
+    </li>
+    <li>After this lecture you should be able to
+      <ul>
+        <li>Recall the basics of complex numbers</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 1 (Term 2), all questions · Read: Notes Part II §1.1</p>
+  <aside class="notes">The "you should be able to" item is unchanged from the original.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
-
 </html>
-
-
-
-
-

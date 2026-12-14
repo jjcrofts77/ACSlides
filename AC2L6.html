@@ -1,469 +1,386 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 16 (Term 2, Lecture 6: integration examples and the annulus theorems), December 2026.
+  Same format as the Term 1 decks. New teaching material is marked NEW. Original backed up; also in Dropbox version history.
+  No history slide: no main named theorem.
+  Also fixes: the original called Reveal.initialize twice and used KaTeX; now MathJax 3 like the other decks.
+
+  Corrections (please check):
+    1. Annulus proof: the fourth term was \int_{gamma_1}; now \int_{gamma_2}.
+    2. Theorem 16.1: both curves must be traversed in the same direction (Theorem 16.2 already said so); C2 lies inside C1.
+    3. Ex 16.1(3): "order n pole" only for n >= 1; cases now n = 1, n >= 2, n <= 0.
+    4. Ex 16.1(2): t in [0, 2pi) -> [0, 2pi].
+    5. Ex 16.2: "independent of z0" -> "for any positively oriented simple closed curve enclosing z0".
+    6. Review lead-in "should be / be able" -> "should / be able"; items unchanged. Spellings: intergal, cirlces.
+  No problem sheet question uses the annulus theorems (see agent-notes); quick checks are new and avoid Sheet 5.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 16: Integration examples and the annulus theorems</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Advanced Calculus</h1>
-		<h2>Lecture 16</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  
-	<!-- ################################################### -->
-    <!-- ################################################### -->				
-	<section align="left">
-		<h1>Advanced Calculus L16</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 					
-			<li>Examples (integration)</li>
-			</span>							
-				<br>
-			<li>Annulus (deformation) theorem</li>		
-			<br>					
-			<li>Multiple annulus theorem</li>										
-		</ul>
-	</section>				
-			
-			
-	<section>
-		<section  align="left">												
-				<h3>Example 16.1</h3>		 
-				<p>Evaluate the intergal $\oint_\mathcal{C} f(z)\mathrm{d}z$ on the unit circle when $f(z)$ is defined as</p>
-				
-				<ol style="1">									
-					<li>$f(z)=z$</li>
-					<li>$f(z)=\bar{z}$</li>						
-					<li>$f(z) = z^{-n}$ for integer $n$</li>
-				</ol>	
-				
-				<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:150px;left:750px"				
-				height="200"		
-				src="figures/UnitCircle.png">
-				
-				<br><br>
-				
-				<h3>Solution</h3>
-				
-				<span class=fragment fade-in>
-				<p>1. Since the function $f(z)=z$ is analytic on and within the unit circle we have by Cauchy's theorem that
-				\[
-				 \oint_\mathcal{C} z\,\mathrm{d}z = 0
-				\]
-				</span>
-				
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 16: Integration examples and the annulus theorems</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (the z^n table, "the rubber band", partial fractions first, quick checks, common mistakes) can be skipped if time is short.
+  </aside>
+</section>
 
-		</section>
-				
-		<section  align="left">		
-			
-			
-			<p>2. The function $f(z)=\bar{z}$ is nowhere analytic on the complex plane and so we must integrate it using contour integration.</p>
-			
-				<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:150px;left:750px"				
-				height="200"		
-				src="figures/UnitCircle.png">
-					
-			<span class="fragment fade-in">					
-			<p>The unit circle is parameterised as </p>
-			\[
-			 z(t) = e^{it}\quad t\in[0,2\pi)
-			\]
-			<p> and so </p>
-			\[
-			 f(z(t)) = e^{-it}\quad \text{ and }\quad z'(t) = ie^{it} 
-			\]
-			</span>
-			<span class="fragment fade-in">
-			<p>Thus </p>
-			\[
-			 \begin{align*}
-			 \oint_\mathcal{C} \bar{z}\,\mathrm{d}z =  \int_a^b f(z(t)) z'(t)\,\mathrm{d}t
-			 &= \int_0^{2\pi} e^{-it}ie^{it}\mathrm{d}t\\
-			 &= \int_0^{2\pi} i\mathrm{d}t = \Bigg[it\Bigg]_0^{2\pi} = \color{red}{\boxed{\color{white}{2\pi i}}}
-			 \end{align*}
-			\]
-			</span>			
-					
-		</section>
-				
-		<section  align="left">												
-								
-			<p>3. Firstly note that the function $f$ has an order $n$ pole at $z=0$</p>
-			
-			<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:150px;left:750px"				
-				height="200"		
-				src="figures/UnitCircle.png">
-			
-			<p class="fragment fade-in">There are two cases to look at</p>
-			
-			<span class="fragment fade-in">
-			<p>$n=1$: &emsp; in this case we have that </p>
-			\[
-			\oint_\mathcal{C}\frac{1}{z}\mathrm{d}z = 2\pi i
-			\]
-			
-			<p> This follows since</p>
-			\[
-			 \frac{1}{z} = \frac{\bar{z}}{z\bar{z}} = \bar{z}
-			\]
-			</span>
-			
-			<p class="fragment fade-in" style="color:#00FF00">Recall that $z\bar{z}=|z|^2=1$ for points on the unit circle</p>
-			
-					
-		</section>
-				
-		<section  align="left">													
-			<p>$n>1$: &emsp; in this case we have that </p>	
-			\[
-			\begin{align*}
-			\oint_\mathcal{C}z^{-n}\,\mathrm{d}z &= \int_0^{2\pi}e^{-int}ie^{it}\mathrm{d}t\\
-			&= i\int_0^{2\pi}e^{(1-n)it}\mathrm{d}t\\
-			&= i\left[\frac{1}{(1-n)i}e^{(1-n)it}\right]_0^{2\pi} = \frac{1}{1-n}\left(e^{(1-n)2\pi i}-1\right) = 0
-			\end{align*}			
-			\]
-			
-		<span class="fragment fade-in">	
-		<p > The last step follows since</p> 
-		\[\displaystyle e^{2\pi mi}= \cos{2m\pi}+i\sin{2m\pi}=1\quad \forall m\in\mathbb{Z}
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>Thus</p>
-		\[
-		\color{red}{\boxed{\color{white}{
-		\oint_\mathcal{C} z^{-n}\mathrm{d}z=
-		\begin{cases}
-		 2\pi i & n=1\\ 0& n>1
-		\end{cases}
-		}}}
-		\]
-		</span>
-		<p class="fragment fade-in" style="color:#00FF00">For $n<1$, $\oint_\mathcal{C}z^{-n}\mathrm{d}z=0$ by Cauchy's integral theorem since $f$ is analytic</p>
-		</section>		
-	</section>	
-			
-	<!-- ################################################### -->
-    <!-- ################################################### -->				
-	<section align="left">
-		<h1>Advanced Calculus L16</h1>
-		<br>
-		<ul>
-			
-			<li>Examples (integration)</li>			
-				<br>
-				<span style="color: #00FF00"> 					
-			<li>Annulus (deformation) theorem</li>		</span>
-			<br>					
-			<li>Multiple annulus theorem</li>										
-		</ul>
-	</section>	
-	
-	<section>
-		<section  align="left">			
-			<textBox touch-action="none" >
-			<boxTitle>
-				<h3>Theorem 16.1 &emsp;(Annulus Theorem)</h3>
-			</boxTitle>			
-			<p>If $f(z)$ is analytic on the closed annulus determined by two simple closed paths $\mathcal{C_1}$ and $\mathcal{C}_2$ then</p>
-			\[
-			 \oint_{\mathcal{C}_1} f(z)\,\mathrm{d}z = \oint_{\mathcal{C}_2} f(z)\,\mathrm{d}z
-			\]
-			&emsp;
-			</textBox>
-			
-			<br><br>
-			
-			<span class="fragment fade-in">
-			<div class="column">
-			<p> $\bullet$ Examples of closed annuli are given in the figure</p>
-			<p>$\bullet$ This result will enable us to compute integrals around complicated paths</p>
-			</div>
-			
-			<div class="column" align="right">
-				<img style="margin:0px;padding:0px;border: 3px solid #00FF00"				
-				height="250"		
-				src="figures/annuli.png">
-			</div>
-			
-			</span>
-		</section>
-			
-		<section  align="left">							
-		<h3>Proof</h3>	
-		
-		<div class="column">
-		<p>Start by splitting the annulus into two parts by adding two additional paths $\gamma_1, \gamma_2$ (see figure)</p>
-		
-		<p class="fragment fade-in">This cutting results in two new paths $C^*_1, C^*_2$</p>
-		
-		<span class="fragment fade-in">
-		<p>Now consider the integral around this shape as indicated by the arrows</p>
-		
-		\[
-		\color{red}{\boxed{\color{white}{
-		\begin{align*}		
-		I &= \int_{\mathcal{C}^*_1} f(z)\,\mathrm{d}z+\int_{\gamma_1} f(z)\,\mathrm{d}z-\int_{\mathcal{C}^*_2} f(z)\,\mathrm{d}z+\int_{\gamma_1} f(z)\,\mathrm{d}z\\
-		&=0 \quad \text{due to Cauchy's theorem}
-		\end{align*}
-		}}}
-		\]
-		</span>
-		</div>
-		
-		<div class="column" align="right">
-				<img style="margin:0px;padding:0px;border: 3px solid #00FF00"				
-				height="250"		
-				src="figures/proof.png">
-		</div>					
-		
-		</section>
-		<section  align="left">									
-		<p>In the limit $\epsilon\to 0$, $\gamma_1\to-\gamma_2$ and</p>
-		\[
-		 \int_{\gamma_1} f(z)\,\mathrm{d}z = -\int_{\gamma_2} f(z)\,\mathrm{d}z
-		\]
-		<p>thus these two integrals cancel in $I$</p>
-		
-		<p class="fragment fade-in" style="color:#00FF00"> In other words $\gamma_2$ is the opposite path of $\gamma_1$</p>
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:0px;left:750px"				
-				height="200"		
-				src="figures/proof.png">
-		
-		<span class="fragment fade-in">
-		<p>Also, since in this limit $\mathcal{C}^*_1\to\mathcal{C}_1$ and $\mathcal{C}^*_2\to\mathcal{C}_2$ we have</p>
-		\[
-		\int_\mathcal{C^*_1} f(z)\,\mathrm{d}z\to \oint_\mathcal{C_1} f(z)\,\mathrm{d}z \quad\text{ and }\quad
-		\int_\mathcal{C^*_2} f(z)\,\mathrm{d}z\to \oint_\mathcal{C_2} f(z)\,\mathrm{d}z
-		\]
-		</span>
-		<span class="fragment fade-in">
-		<p>so that</p>
-		 \[
-		  I = \oint_\mathcal{C_1} f(z)\,\mathrm{d}z -\oint_\mathcal{C_2} f(z)\,\mathrm{d}z = 0 
-		 \]
-		 <p>as required</p>
-		 </span>
-		
-		</section>
-	</section>
-			
-	<section align="left">
-		<h1>Advanced Calculus L16</h1>
-		<br>
-		<ul>			
-			<li>Examples (integration)</li>			
-			<br>			
-			<li>Annulus (deformation) theorem</li>		
-			<br>					
-			<span style="color: #00FF00"> 					
-			<li>Multiple annulus theorem</li>					
-			</span>					
-		</ul>
-	</section>
-			
-	<section>
-	
-		<section  align="left">												
-		<h3>Multiple annulus theorem</h3>
-		
-		<div class="column">
-			<p> $\bullet$ The annuli in the figure are examples of <em style="color:#00FF00">doubly connected domains</em></p>		
-		</div>
-			
-		<div class="column" align="right">
-				<img style="margin:0px;padding:0px;border: 3px solid #00FF00"				
-				height="150"		
-				src="figures/annuli.png">
-		</div>
-			
-		
-		<span class="fragment fade-in">
-		<div class="column" align="left">			
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00"				
-				height="200"		
-				src="figures/triplyconnecteddomain.png">
-			
-		</div>
-			
-		<div class="column" >
-			<p>$\bullet$ We can also consider domains with <em>higher connectivity</em></p>			
-			<p class="fragment fade-in">$\bullet$  For example the figure to the left shows a <em style="color:#00FF00">triply connected domain</em></p>	
-			<span class="fragment fade-in">
-			<p>$\bullet$ For a triply connected domain</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			\oint_\mathcal{C} f(z)\,\mathrm{d}z = \oint_{\mathcal{C}_1} f(z)\,\mathrm{d}z +\oint_{\mathcal{C}_2} f(z)\,\mathrm{d}z}}}
-			\]
-			</span>
-		</div>
-		</span>
-			
-			
-		</section>
-		
-		<section  align="left">							
-		
-		<textBox touch-action="none" >
-		<boxTitle>
-			<h3>Theorem 16.2 &emsp;(Multiple Annulus Theorem)</h3>
-		</boxTitle>			
-		<p>If $f(z)$ is analytic on the closed domain $\mathcal{D}$ which is bounded by the curve $\mathcal{C}$ and contains $n$ holes,
-		each bounded by the curves $\mathcal{C}_1, \mathcal{C}_2,\ldots, \mathcal{C}_n$, then the integral over $\mathcal{C}$ is given by</p>
-		\[
-		 \oint_{\mathcal{C}} f(z)\,\mathrm{d}z = \oint_{\mathcal{C}_1} f(z)\,\mathrm{d}z +\oint_{\mathcal{C}_2} f(z)\,\mathrm{d}z+\cdots +\oint_{\mathcal{C_n}} f(z)\,\mathrm{d}z
-		\]
-		<p> provided the paths are traversed in the same direction</p>
-		</textBox>
-		
-		<p class="fragment fade-in" style="color:#00FF00">The proof of this result is like that for the Annulus Theorem - <em>i.e.</em> introduce cuts and use Cauchy's Theorem</p>
-		</section>
-		
-		
-	</section>
-			
-	<section>
-		<section  align="left">												
-					
-		<h3>Example 16.2</h3> 
-					
-		<p>Compute the integral </p>
-		\[
-		 \oint_\mathcal{C}\frac{3}{z+1}+\frac{4}{z-2i}\mathrm{d}z
-		\]
-		<p>where the path $\mathcal{C}$ is the circle given by $|z|=4$ in the anticlockwise direction.</p>					
-		
-		<h3>Solution</h3>
-					
-		<span class="fragment fade-in">
-		<p> By the multiple annulus theorem we can perform the integral around $\mathcal{C}$ as follows</p>
-		\[
-		 \oint_\mathcal{C} f(z)\,\mathrm{d}z = \oint_\mathcal{C_1} f(z)\,\mathrm{d}z + \oint_\mathcal{C_2} f(z)\,\mathrm{d}z
-		\]
-		<p> where $\mathcal{C}_1$ and $\mathcal{C}_2$ are unit cirlces enclosing the two singularities $z_1=-1$ and $z_2=2i$, respectively</p>
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:0px;left:850px"				
-				height="200"		
-				src="figures/Ex16p2.png">
-		</span>
-		</section>
-				
-		<section  align="left">									
-			<p>Thus</p>
-			\[
-			\begin{align*}
-			 \oint_\mathcal{C} f\,\mathrm{d}z &= \oint_\mathcal{C_1} \frac{3}{z+1}+\frac{4}{z-2i}\,\mathrm{d}z + \oint_\mathcal{C_2} \frac{3}{z+1}+\frac{4}{z-2i}\,\mathrm{d}z\\
-			 &= \color{red}{\boxed{\color{white}{\oint_\mathcal{C_1} \frac{3}{z+1}\,\mathrm{d}z + \oint_\mathcal{C_2}\frac{4}{z-2i}\,\mathrm{d}z}}}
-			 \end{align*}
-			\]
-			<span class="fragment fade-in">
-			<p> This last line follows since the functions</p>
-			\[
-			 g = \frac{4}{z-2i}\quad \text{and} \quad h = \frac{3}{z+1}
-			\]
-			<p>are analytic on and within the curves $\mathcal{C}_1$ and $\mathcal{C}_2$, respectively, and so Cauchy's theorem applies, <em>i.e. </em></p>
-			\[
-			 \oint_\mathcal{C_1} g\,\mathrm{d}z = \oint_\mathcal{C_2} h\,\mathrm{d}z = 0 
-			\]
-			</span>
-		</section>
-		
-		<section  align="left">		
-		<p> We have seen these type of integrals before</p>
-		
-		\[
-		\color{red}{\boxed{\color{white}{
-		\oint_\mathcal{C} f\,\mathrm{d}z = \oint_\mathcal{C_1} \frac{3}{z+1}\,\mathrm{d}z + \oint_\mathcal{C_2}\frac{4}{z-2i}\,\mathrm{d}z}}}
-		\]
-		
-		<span class="fragment fade-in">
-		<p> Recall that </p>
-		\[
-		\oint_\mathcal{C} \frac{1}{z-z_0}\,\mathrm{d}z = 2\pi i
-		\]
-		<p>independent of $z_0$</p>
-		
-		<p style="color:#00FF00"> See Example 15.2</p>
-		</span>
-		
-		<span class="fragment fade-in">
-		<p> Thus </p>
-		\[
-		\begin{align*}
-		\oint_\mathcal{C} f\,\mathrm{d}z &= \oint_\mathcal{C_1} \frac{3}{z+1}\,\mathrm{d}z + \oint_\mathcal{C_2}\frac{4}{z-2i}\,\mathrm{d}z\\
-		&= 3\cdot 2\pi i+ 4\cdot 2\pi i = \color{red}{\boxed{\color{white}{14\pi i}}}
-		\end{align*}
-		\]
-		</span>
-		</section>
-	</section>
-			
-	<section>
-		<h2 style="color:#00FF00">Lecture 16 Review</h2>
-		<br>		
-		<ul>						
-					<li>In this lecture we covered</li>
-					<ul>
-						<li>annulus theorem</li>
-						<li>multiple annulus theorem</li>						
-						<li>examples</li>						
-					</ul><br>
-					<li>After this lecture you should be </li>
-					<ul>
-						<li>be able to apply the annulus theorem to compute integrals</li>
-						<li>extend these ideas to more complicated domains using the multiple annulus theorem</li>						
-					</ul><br>					
-		</ul>			
-			
-	</section>
-		</div>
-	</div>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 16</h2>
+  <ul class="agenda">
+    <li class="current">Examples (integration)</li>
+    <li>Annulus (deformation) theorem</li>
+    <li>Multiple annulus theorem</li>
+  </ul>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Ex 16.1 (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §4.0.6</span>
+    <div class="box example">
+      <span class="box-title">Example 16.1</span>
+      <p>Evaluate $\oint_\mathcal{C} f(z)\,\mathrm{d}z$ on the unit circle $|z|=1$ (anticlockwise) when</p>
+      <p>(1) $\ f(z)=z$ &emsp; (2) $\ f(z)=\bar{z}$ &emsp; (3) $\ f(z) = z^{-n}$ for integer $n$</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p><strong>(1)</strong> $f(z)=z$ is analytic on and inside the unit circle, so by Cauchy's theorem</p>
+      \[ \oint_\mathcal{C} z\,\mathrm{d}z = \answer{0} \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 16.1 (ctd)</h3>
+    <p><strong>(2)</strong> $f(z)=\bar{z}$ is nowhere analytic (Lecture 12), so Cauchy's theorem is no help: we parametrise.</p>
+    <div class="fragment">
+      <p>On the unit circle $z(t) = e^{it}$, $t\in[0,2\pi]$, so</p>
+      \[ f(z(t)) = \overline{e^{it}} = e^{-it}\quad \text{and}\quad z'(t) = ie^{it} \]
+    </div>
+    <div class="fragment">
+      <p>Thus</p>
+      \[ \oint_\mathcal{C} \bar{z}\,\mathrm{d}z = \int_0^{2\pi} e^{-it}\,ie^{it}\,\mathrm{d}t = \int_0^{2\pi} i\,\mathrm{d}t = \answer{2\pi i} \]
+    </div>
+    <p class="fragment small muted">Not zero, as expected for a non-analytic function. (On the unit circle $\bar z = 1/z$, which explains the same answer as $\oint\mathrm{d}z/z$.)</p>
+  </section>
+
+  <section class="dense">
+    <h3>Example 16.1 (ctd)</h3>
+    <p><strong>(3)</strong> For $n\geq1$, $f(z)=z^{-n}$ has a pole of order $n$ at $z=0$, inside $\mathcal{C}$.</p>
+    <div class="fragment">
+      <p><strong>$n=1$:</strong> $\displaystyle\oint_\mathcal{C}\frac{\mathrm{d}z}{z} = 2\pi i$ (Example 15.2). On the unit circle $z\bar z = |z|^2 = 1$, so $\dfrac1z = \bar z$, and this is part (2) again.</p>
+    </div>
+    <div class="fragment">
+      <p><strong>$n\geq2$:</strong></p>
+      \[ \oint_\mathcal{C}z^{-n}\,\mathrm{d}z = \int_0^{2\pi}e^{-int}\,ie^{it}\,\mathrm{d}t = i\int_0^{2\pi}e^{(1-n)it}\,\mathrm{d}t
+         = \frac{1}{1-n}\left(e^{2\pi(1-n)i}-1\right) = 0 \]
+      <p>since $e^{2\pi mi}= \cos 2m\pi+i\sin 2m\pi=1$ for every integer $m$.</p>
+    </div>
+    <p class="fragment"><strong>$n\leq0$:</strong> $z^{-n} = z^{|n|}$ is analytic, so the integral is $0$ by Cauchy's theorem.</p>
+  </section>
+
+  <!-- NEW: the key table -->
+  <section>
+    <h3>The one integral to remember</h3>
+    <div class="box key">
+      <span class="box-title">Powers of $z$ round the unit circle (or any simple closed curve round $0$)</span>
+      \[ \answer{\oint_\mathcal{C} z^{m}\,\mathrm{d}z = \begin{cases} 2\pi i & m=-1\\[1mm] 0 & m\neq-1 \end{cases}} \]
+    </div>
+    <ul>
+      <li class="fragment">Every power except $z^{-1}$ has an antiderivative $z^{m+1}/(m+1)$ on $\mathbb{C}\setminus\{0\}$, so its closed integral is $0$ (Lecture 15).</li>
+      <li class="fragment">$z^{-1}$ is the only power without one, and the only one that survives.</li>
+    </ul>
+    <p class="fragment accent">So if $f$ can be written as a sum of powers of $z$, only the coefficient of $1/z$ matters. This is the idea behind residues (Lecture 19).</p>
+    <aside class="notes">New slide; it foreshadows Laurent series (L18) and residues (L19).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>Evaluate $\displaystyle\oint_{|z|=1}\left(z^2 + \frac{3}{z} + \frac{1}{z^2}\right)\mathrm{d}z$, anticlockwise.</p>
+    <ol class="choices">
+      <li>$0$</li>
+      <li>$6\pi i$</li>
+      <li>$8\pi i$</li>
+      <li>$2\pi i$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: B.</strong> Only the $z^{-1}$ term survives: $3\cdot 2\pi i = 6\pi i$.</p>
+    <p class="muted">C also counts $1/z^2$, which integrates to $0$. D forgets the coefficient $3$.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 16</h2>
+  <ul class="agenda">
+    <li class="done">Examples (integration)</li>
+    <li class="current">Annulus (deformation) theorem</li>
+    <li>Multiple annulus theorem</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Annulus theorem (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §4.0.7</span>
+    <div class="box theorem">
+      <span class="box-title">Theorem 16.1 (Annulus theorem)</span>
+      <p>Let $\mathcal{C}_2$ lie inside $\mathcal{C}_1$, both simple closed paths traversed in the <strong>same direction</strong>.
+      If $f(z)$ is analytic on the closed annulus between them (including both curves), then</p>
+      \[ \oint_{\mathcal{C}_1} f(z)\,\mathrm{d}z = \oint_{\mathcal{C}_2} f(z)\,\mathrm{d}z \]
+    </div>
+    <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+      <ul class="fragment">
+        <li>$f$ may have singularities <strong>inside</strong> $\mathcal{C}_2$: they are not part of the annulus.</li>
+        <li>This result lets us replace a complicated path by a simple one, such as a circle.</li>
+      </ul>
+      <figure class="fragment">
+        <img src="figures/svg/L16-annulus.svg" style="height:230px;width:auto;max-width:100%"
+             alt="Left: a shaded annulus between an outer curve C1 and an inner curve C2, both anticlockwise, with a singularity marked inside C2. Right: the same annulus cut along a short segment; the boundary runs round C1 star, along the cut gamma 1, back round C2 star in the opposite direction, and out along gamma 2.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Proof</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)">
+      <div>
+        <p>Cut the annulus with two paths $\gamma_1$, $\gamma_2$ a distance $\epsilon$ apart (right-hand figure). This leaves arcs $\mathcal{C}^*_1$ and $\mathcal{C}^*_2$.</p>
+        <div class="fragment">
+          <p>Go round the boundary of the cut region once, as the arrows show. $f$ is analytic on and inside it, so by Cauchy's theorem</p>
+          \[ I = \int_{\mathcal{C}^*_1} f\,\mathrm{d}z+\int_{\gamma_1} f\,\mathrm{d}z-\int_{\mathcal{C}^*_2} f\,\mathrm{d}z+\int_{\gamma_2} f\,\mathrm{d}z = 0 \]
+        </div>
+      </div>
+      <figure>
+        <img src="figures/svg/L16-annulus.svg" style="height:250px;width:auto;max-width:100%"
+             alt="The annulus figure again: uncut on the left, cut on the right.">
+      </figure>
+    </div>
+    <div class="fragment">
+      <p>As $\epsilon\to 0$: $\gamma_2$ becomes the opposite path of $\gamma_1$, so $\int_{\gamma_1} f\,\mathrm{d}z + \int_{\gamma_2} f\,\mathrm{d}z \to 0$;
+      and $\mathcal{C}^*_1\to\mathcal{C}_1$, $\mathcal{C}^*_2\to\mathcal{C}_2$. Hence</p>
+      \[ I = \oint_{\mathcal{C}_1} f\,\mathrm{d}z -\oint_{\mathcal{C}_2} f\,\mathrm{d}z = 0 \]
+      <p>as required.</p>
+    </div>
+    <aside class="notes">Corrected: the fourth term was written as an integral over gamma_1.</aside>
+  </section>
+
+  <!-- NEW: rubber band -->
+  <section>
+    <h3>The rubber-band picture</h3>
+    <ul>
+      <li>Think of $\mathcal{C}$ as a rubber band. You may <strong>stretch, shrink and slide</strong> it however you like:
+      the integral does not change, <strong>as long as the band never passes over a singularity</strong>.</li>
+      <li class="fragment">That is why the theorem is also called the <strong>deformation theorem</strong>, and why the wavy curve of Lecture 15 could be shrunk to a circle.</li>
+      <li class="fragment">If $f$ has no singularities inside $\mathcal{C}$, the band shrinks to a point and the integral is $0$: Cauchy's theorem again.</li>
+    </ul>
+    <p class="fragment accent">The strategy for the rest of the course: shrink the contour onto small circles round each singularity.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 16</h2>
+  <ul class="agenda">
+    <li class="done">Examples (integration)</li>
+    <li class="done">Annulus (deformation) theorem</li>
+    <li class="current">Multiple annulus theorem</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Multiple annulus (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §4.0.8</span>
+    <h3>Multiple annulus theorem</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+      <div>
+        <ul>
+          <li>An annulus is a <span class="accent">doubly connected domain</span>: a region with one hole.</li>
+          <li class="fragment">We can also consider domains of <em>higher connectivity</em>. The shaded region on the right, with two holes, is <span class="accent">triply connected</span>.</li>
+        </ul>
+        <div class="fragment">
+          <p>For a triply connected domain,</p>
+          \[ \oint_\mathcal{C} f\,\mathrm{d}z = \oint_{\mathcal{C}_1} f\,\mathrm{d}z +\oint_{\mathcal{C}_2} f\,\mathrm{d}z \]
+        </div>
+      </div>
+      <figure>
+        <img src="figures/svg/L16-multiple.svg" style="height:380px;width:auto;max-width:100%"
+             alt="A large circle C, |z| = 4, with two small circles C1 and C2 cut out around the points -1 and 2i. The region between them is shaded; all three circles run anticlockwise.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="box theorem">
+      <span class="box-title">Theorem 16.2 (Multiple annulus theorem)</span>
+      <p>If $f(z)$ is analytic on the closed domain $\mathcal{D}$, which is bounded by the curve $\mathcal{C}$ and contains $n$ holes bounded by the curves $\mathcal{C}_1, \mathcal{C}_2,\ldots, \mathcal{C}_n$, then</p>
+      \[ \oint_{\mathcal{C}} f\,\mathrm{d}z = \oint_{\mathcal{C}_1} f\,\mathrm{d}z +\oint_{\mathcal{C}_2} f\,\mathrm{d}z+\cdots +\oint_{\mathcal{C}_n} f\,\mathrm{d}z \]
+      <p>provided all the paths are traversed in the same direction.</p>
+    </div>
+    <p class="fragment">The proof is like that for the annulus theorem: introduce cuts joining $\mathcal{C}$ to each hole, and use Cauchy's theorem.</p>
+    <p class="fragment small"><span class="accent">In practice:</span> put a small circle round each singularity inside $\mathcal{C}$ and add up the integrals round the small circles.</p>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 16.2 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 16.2</span>
+      <p>Compute $\displaystyle\oint_\mathcal{C}\left(\frac{3}{z+1}+\frac{4}{z-2i}\right)\mathrm{d}z$, where $\mathcal{C}$ is the circle $|z|=4$, anticlockwise.</p>
+    </div>
+    <div class="cols" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+      <div class="fragment">
+        <span class="solution-label">Solution</span>
+        <p>The singularities $z_1=-1$ and $z_2=2i$ both lie inside $|z|=4$. Let $\mathcal{C}_1$, $\mathcal{C}_2$ be unit circles about them (they do not overlap, and both lie inside $\mathcal{C}$).
+        By the multiple annulus theorem,</p>
+        \[ \oint_\mathcal{C} f\,\mathrm{d}z = \oint_{\mathcal{C}_1} f\,\mathrm{d}z + \oint_{\mathcal{C}_2} f\,\mathrm{d}z \]
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L16-multiple.svg" style="height:300px;width:auto;max-width:100%"
+             alt="The circle |z| = 4 with unit circles C1 about -1 and C2 about 2i.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 16.2 (ctd)</h3>
+    \[ \oint_\mathcal{C} f\,\mathrm{d}z = \oint_{\mathcal{C}_1} \left(\frac{3}{z+1}+\frac{4}{z-2i}\right)\mathrm{d}z + \oint_{\mathcal{C}_2} \left(\frac{3}{z+1}+\frac{4}{z-2i}\right)\mathrm{d}z \]
+    <div class="fragment">
+      <p>Now $\dfrac{4}{z-2i}$ is analytic on and inside $\mathcal{C}_1$, and $\dfrac{3}{z+1}$ is analytic on and inside $\mathcal{C}_2$, so by Cauchy's theorem those two pieces are $0$:</p>
+      \[ \oint_\mathcal{C} f\,\mathrm{d}z = \oint_{\mathcal{C}_1} \frac{3}{z+1}\,\mathrm{d}z + \oint_{\mathcal{C}_2}\frac{4}{z-2i}\,\mathrm{d}z \]
+    </div>
+    <div class="fragment">
+      <p>Recall that $\oint \frac{\mathrm{d}z}{z-z_0} = 2\pi i$ for any positively oriented simple closed curve enclosing $z_0$ (Example 15.2). Thus</p>
+      \[ \oint_\mathcal{C} f\,\mathrm{d}z = 3\cdot 2\pi i+ 4\cdot 2\pi i = \answer{14\pi i} \]
+    </div>
+  </section>
+
+  <!-- NEW: partial fractions -->
+  <section>
+    <h3>What if the function is not already split?</h3>
+    <p>Suppose instead we were asked for $\displaystyle\oint_{|z|=4}\frac{7z+4-6i}{(z+1)(z-2i)}\,\mathrm{d}z$.</p>
+    <ol>
+      <li class="fragment"><strong>Partial fractions:</strong> $\dfrac{7z+4-6i}{(z+1)(z-2i)} = \dfrac{A}{z+1}+\dfrac{B}{z-2i}$.
+        By cover-up,
+        \[ A = \frac{-7+4-6i}{-1-2i} = 3, \qquad B = \frac{14i+4-6i}{2i+1} = 4 \]</li>
+      <li class="fragment"><strong>Locate the singularities</strong> relative to $\mathcal{C}$: both inside.</li>
+      <li class="fragment"><strong>Add</strong> $2\pi i\times$ (coefficient) for each one inside: $\ 2\pi i(3+4) = 14\pi i$, as before.</li>
+    </ol>
+    <p class="fragment small muted">A singularity outside $\mathcal{C}$ contributes nothing. Cauchy's integral formula (Lecture 15) gives the same answer without partial fractions.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 2 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>Evaluate $\displaystyle\oint_{\mathcal{C}}\left(\frac{1}{z-1}+\frac{5}{z-2}\right)\mathrm{d}z$, where $\mathcal{C}$ is the circle $|z|=\tfrac32$, anticlockwise.</p>
+    <ol class="choices">
+      <li>$12\pi i$</li>
+      <li>$2\pi i$</li>
+      <li>$10\pi i$</li>
+      <li>$0$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: B.</strong> $z=1$ is inside $|z|=\tfrac32$ and contributes $2\pi i$; $z=2$ is outside, so $5/(z-2)$ is analytic on and inside $\mathcal{C}$ and contributes $0$.</p>
+    <p class="muted">A counts both singularities. Always draw the contour and mark the singularities first.</p>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Counting a singularity that lies <strong>outside</strong> $\mathcal{C}$.</li>
+        <li>Small circles that overlap each other or cross $\mathcal{C}$: choose radii small enough.</li>
+        <li>Traversing the inner curves the opposite way to $\mathcal{C}$: the theorems need the <strong>same direction</strong>.</li>
+        <li>Thinking $\oint z^{-2}\,\mathrm{d}z = 2\pi i$: only $z^{-1}$ survives.</li>
+        <li>Forgetting the coefficient: $\oint \frac{3}{z+1}\,\mathrm{d}z = 3\cdot2\pi i$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Sketch $\mathcal{C}$ and every singularity before you start.</li>
+        <li>No singularities inside $\mathcal{C}$? The answer is $0$.</li>
+        <li>Answers built from $\oint\frac{\mathrm{d}z}{z-z_0}$ are $2\pi i\times$ a sum of coefficients.</li>
+        <li>Reverse the direction of $\mathcal{C}$ and the answer changes sign.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 16 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>annulus theorem</li>
+        <li>multiple annulus theorem</li>
+        <li>examples</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to apply the annulus theorem to compute integrals</li>
+        <li>extend these ideas to more complicated domains using the multiple annulus theorem</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Read: Notes Part II §4.0.6–4.0.8</p>
+  <aside class="notes">Lead-in fixed; the two items are unchanged. No problem sheet question uses the annulus theorems yet (see agent-notes.md).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-

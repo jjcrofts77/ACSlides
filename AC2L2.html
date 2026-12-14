@@ -1,501 +1,573 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 12 (Term 2, Lecture 2: complex functions, curves and regions, differentiation), December 2026.
+  Same format as the Term 1 decks. New teaching material is marked NEW. Original backed up; also in Dropbox version history.
+
+  History slide: Cauchy and Riemann (one joint slide for the Cauchy-Riemann equations). Facts checked against MacTutor,
+  December 2026. Lecture 15 (Cauchy's theorem) can point back here.
+
+  Corrections (please check):
+    1. Ex 12.1(1): "(x-1)^2 + (y-i)^2 = 4 ... the circle of radius 4 centred at (1, i)" -> (x-1)^2 + (y-1)^2 = 4,
+       radius 2, centre 1 + i. (The boxed parametrisation was right.)
+    2. Ex 12.1(2): "(3+2)-(2-i)" -> (3+2i)-(2-i).
+    3. CR derivation, approach 2: the third term "u(x0, y)" -> u(x0, y0).
+    4. Ex 12.3: "u_xx + u_xx" -> u_xx + u_yy; stray </p>.
+    5. CR converse stated precisely: continuous first partial derivatives AND the CR equations => differentiable, with f' = u_x + i v_x.
+    6. "centered", "Parameterise" -> British spelling; agenda "Cauchy-Riemann" with an en dash.
+    7. Review slide has no "you should be able to" items in the original; left as it was.
+  Note: Term 2 Sheet 3 Q1 (u = 3xy^2 - 2xy - x^3) is almost Ex 12.3, so the harmonic conjugate of Ex 12.3 is deliberately NOT shown.
+  No Sheet 2 or 3 question is reused in the quick checks.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 12: Complex functions, curves and regions, and differentiation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <!-- ################################################### -->
-      <section>
-        <h1>Advanced Calculus</h1>
-        <h2>Lecture 12</h2>
-        <p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-        <p style="color: #00FF00">Nottingham Trent University</p>
-      </section>
-	  <!-- ################################################### -->
-      <!-- ################################################### -->
-      <section>
-		<h1>Advanced Calculus L12</h1>
-		<br>
-		
-		<ul>			
-			<li  style="color: #00FF00"><b>Functions of a complex variable</b></li>
-			<br>
-			<li>Curves and regions in the complex plane</li>
-			<br>
-			<li>Differentiation: definition, Cauchy-Riemann equations and harmonic functions</li>											
-			<br>
-			<li>Examples</li>										
-		</ul>
-		
-	</section>
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-    <section>
-		<section  align="left">					
-			<h2>Functions of a complex variable</h2>					
-			<p>Functions of a complex variable work in an analogous way to functions which operate on real numbers</p>
-			
-			<textBox touch-action="none">
-            <boxTitle>
-              <h3>Definition 12.1</h3>
-            </boxTitle>
-			<p>	
-			A function of a complex variable $f(z)$ (where $z=x+iy$) maps $z$ onto another variable $w=u+iv$. In general, we write
-            </p>
-              \[w = f(z)=u(x,y)+iv(x,y)\]
-            <p></p>
-          </textBox>
-		  <span class="fragment fade-in">
-			<p>Examples include</p>
-					
-			\[
-			 f(z) = z^2 = (x+iy)^2 = (x^2-y^2)+i2xy \implies u=x^2-y^2 \text{ and } v=2xy
-			\]	
-						
-			
-			<p>And 			
-			\[
-			f(z) = \bar{z} = x-iy \implies u=x \text{ and } v=-y
-			\]</p>
-			</span>
-		</section>
-						
-		
-		<section align="left">
-		 <p>Note that all the standard theorems of continuity of functions apply in the complex case</p>
-		 
-		 <p>For example, if two functions $f_1$ and $f_2$ are continuous on a complex domain $X$ then</p>
-		 
-		 \[
-		  f_1+f_2, \quad f_1f_2, \quad \frac{f_1}{f_2}
-		 \]
-		 <p>are continuous in $X$ whenever they are well defined.</p>
-		 
-		 <textBox touch-action="none">
-            <boxTitle>
-              <h3>Note</h3>
-            </boxTitle>
-			<p>This means that familiar functions such as</p>
-			\[
-			\quad\sin{z}, ~\cos{z}, ~e^z, ~\cosh{z}, ~z^n+z^{n-1}+\cdots+z+c, ~~etc.\quad
-			\]
-			<p>(plus composite functions) are continuous</p>
-            </p>
-          </textBox>
-		  
-		</section>
-	</section>
-	 <!-- ################################################### -->
-      <!-- ################################################### -->
-      <section>
-		<h1>Advanced Calculus L12</h1>
-		<br>
-		
-		<ul>			
-			<li>Functions of a complex variable</li>
-			<br>
-			<li style="color: #00FF00"><b>Curves and regions in the complex plane</b></li>
-			<br>
-			<li>Differentiation: definition, Cauchy-Riemann equations and harmonic functions</li>											
-			<br>
-			<li>Examples</li>										
-		</ul>
-		
-	</section>
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-	<section>
-	<section align=left>
-	<h2>Curves and regions in the complex plane</h2>
-	
-	<p>The equation of a circle of radius $r$ centered at $z_0=(x_0,y_0)$ in the complex plane
-	is given by
-	\[
-	|z-z_0|=r
-	\]
-	</p>
-	
-	<p>To see this note </p>
-	\[
-	|z-z_0|^2=(x-x_0)^2+(y-y_0)^2=r^2
-	\]
-	<p>which is the familiar formula for a circle in Cartesian coordinates</p>
-	
-	<p>Employing the exponential form of a complex number the above may be written as 
-	\[
-	 z = z_0 + re^{i\theta}, \theta\in[0,2\pi)
-	\]
-	</p>
-	<p>
-	<p>By a simple extension annular regions can be written:	</p>
-	\[
-	a \leq |z-z_0| \leq b
-	\]
-	</p>
-	</section>
-	<section align=left>
-	<p><h3>Example 12.1</h3> Parameterise the following curves:</p>
-	
-	<p><b>1.</b> The circle given by
-	\[
-	|z-(1+i)|=2
-	\]
-	</p>
-	
-	<br> <p><b>Solution</b></p>
-	
-	<p class="fragment">We can rewrite the above equation as
-	
-	<br><br>
-	
-	\[
-	 (x-1)^2+(y-i)^2 = 4
-	\]
-	
-	<br>
-	
-	from which it should be clear that the curve C is the circle of radius 4 centered at $(1,i)$	
-	</p>
-			
-	<img
-                style="margin:0px;padding:0px;border: 3px solid black;position:absolute;top:0px;left:750px"				
-                height="300"
-                src="figures/Circle12p1.png" 
-				class="fragment">
-				
-	<p class="fragment fade-in">Or in exponential form: $\displaystyle ~~\color{red}{\boxed{\color{white}{z(t) = 1+i +2e^{it}, \quad t\in[0,2\pi)}}}$</p>
-	</section>
-	<section align=left>
-	<p><b>2.</b> The straight line passing through the points $2-i$ and $3+2i$</p>
-	
-	<p class="fragment"> The equation for the straight line is found as follows
-	
-	<br><br>
-	
-	\[
-	 \begin{align*}
-	 z(t) &=2-i + t\left((3+2)-(2-i)\right)\\
-	 &= 2-i + t(1+3i)
-	 \end{align*}
-	\]
-	
-	Here $t\in [0, 1]$
-	</p>
-	
-	<span class="fragment fade-in" style=" color:#00FF00">This is akin to finding the vector equation of a line (see the figure)</span>
-	
-		<img
-                style="margin:0px;padding:0px;border: 3px solid black;position:absolute;top:200px;left:850px"				
-                height="350"
-                src="figures/Line12p1.png" 
-				class="fragment">
-				
-	<p class="fragment fade-in">More generally, the straight line passing through the points <br>$z_1$ and $z_2$ is given by
-	\[
-	 z(t) = z_1+t(z_2-z_1)\quad t \in [0,1]
-	\]
-	</p>
-	</section>
-	
-	</section>
-	</section>
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	      <section>
-		<h1>Advanced Calculus L12</h1>
-		<br>
-		
-		<ul>			
-			<li>Functions of a complex variable</li>
-			<br>
-			<li>Curves and regions in the complex plane</li>
-			<br>
-			<li style="color: #00FF00"><b>Differentiation: definition, Cauchy-Riemann equations and harmonic functions</b></li>											
-			<br>
-			<li>Examples</li>										
-		</ul>
-		
-	</section>
-    <!-- ################################################### -->
-    <!-- ################################################### -->
-	<section>
-				<section  align="left">					
-				<h2>Differentiation</h2>					
-					<textBox touch-action="none">
-            <boxTitle>
-            <h3>Definition 12.2</h3>
-            </boxTitle>
-			<p>If $f(z)$ is a complex function, then $f$ is said to be differentiable at the point $z$ if</p>            
-              \[\lim_{\Delta z\to 0}\frac{f(z+\Delta z)-f(z)}{\Delta z}\]
-            <p>
-			exists and is <em>independent</em> of the manner that $\Delta z$ approaches zero</p>
-            </textBox>
-			<font size="6">		
-		  <span class="fragment fade-in">
-		  <p> Alternatively</p>
-		  \[
-		   \left.\frac{\mathrm{d}f}{\mathrm{d}z}\right|_{z=z_0} = \lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0}
-		  \]		  		  
-		  <p style="color:#00FF00">These definitions are equivalent</p>
-		  <p>Note that it is important to stress that $f'$ does not depend on the path of approach</p>
-		  </span></font>
-		  </section>
-								
-				<section  align="left">						
-					<p>Let us consider two possible approaches</p>
-					
-					<p><b>1.</b> $z\to z_0$ along the line $z=x+iy_0$:</p>
-					
-					<br>
-					
-					<p class="fragment fade-in">
-					\[
-					\begin{align*}
-					\left.\frac{\mathrm{d}f}{\mathrm{d}z}\right|_{z=z_0}&=\lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0}\\
-					&=\lim_{x\to x_0}\frac{u(x,y_0)+iv(x,y_0)-u(x_0,y_0)-iv(x_0,y_0)}{x-x_0}\\
-					&=\lim_{x\to x_0}\left\{\frac{u(x,y_0)-u(x_0,y_0)}{x-x_0} +i\frac{v(x,y_0)-v(x_0,y_0)}{x-x_0}\right\}\\
-					&= \color{red}{\boxed{\color{white}{\frac{\partial u}{\partial x}+i\frac{\partial v}{\partial x}}}}
-					\end{align*}
-					\]
-					</p>
-				</section>	
-				
-				<section  align="left">						
-					<p><b>1.</b> $z\to z_0$ along the line $z=x+iy_0 \implies$ $\color{red}{\boxed{\color{white}{\frac{\partial u}{\partial x}+i\frac{\partial v}{\partial x}}}}$</p>
-					
-					<p class="fragment fade-in"><b>2.</b> $z\to z_0$ along the line $z=x_0+iy$:</p>
-					
-					<br>
-					
-					<p class="fragment fade-in">
-					\[
-					\begin{align*}
-					\left.\frac{\mathrm{d}f}{\mathrm{d}z}\right|_{z=z_0}&=\lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0}\\
-					&=\lim_{y\to y_0}\frac{u(x_0,y)+iv(x_0,y)-u(x_0,y)-iv(x_0,y_0)}{i(y-y_0)}\\
-					&=\lim_{y\to y_0}\left\{-i\frac{u(x_0,y)-u(x_0,y_0)}{y-y_0} +\frac{v(x_0,y)-v(x_0,y_0)}{y-y_0}\right\}\\
-					&= \color{red}{\boxed{\color{white}{\frac{\partial v}{\partial y}-i\frac{\partial u}{\partial y}}}}
-					\end{align*}
-					\]
-					</p>
-					
-					<p class="fragment fade-in" style=color:#00FF00>Importantly these two expressions are equivalent</p>
-				</section>	
-				
-				<section  align="left">						
-					<h2>Cauchy-Riemann equations</h2>
-					<p> Equating the two expressions from the previous slide gives</p>
-					
-					\[
-					 \left.\frac{\mathrm{d}f}{\mathrm{d}z}\right|_{z=z_0} = \frac{\partial u}{\partial x}+i\frac{\partial v}{\partial x} = \frac{\partial v}{\partial y}-i\frac{\partial u}{\partial y}
-					\]
-					
-					<span class="fragment fade-in">
-					<p>which upon equating real and imaginary parts give the famed <em>Cauchy-Riemann equations</em></p>
-					
-					\[\color{red}{\boxed{\color{white}{
-					\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y}, \quad \frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y}
-					}}}
-					\]
-					
-					</span>
-					<br>
-					
-					<span class="fragment fade-in">
-					<textBox touch-action="none">
-            <boxTitle>
-              <h3>Note</h3>
-            </boxTitle>
-			<ul>
-			 <li>If a function is complex differentiable then it satisfies the CR equations</li>
-			 <li>In the case that the functions $u, v$ have continuous derivatives the converse is true</li>
-			</ul>
-          </textBox></span>
-				</section>	
-				
-				<section  align="left">						
-			<h2>Additional definitions/nomenclature</h2>
-			<textBox touch-action="none">
-            <boxTitle>
-              <h3>Definition 12.3</h3>
-            </boxTitle>
-			<p>A complex function $f$ is said to be <em>analytic</em> (a.k.a. <em>holomorphic</em>) on a region $R$
-			if it is differentiable at every point in $R$. If $f(z)$ is analytic at every point in $\mathbb{C}$ then it is called <em>entire</em></p>
-          </textBox>
-		  
-		  <p style="color:#00FF00" class="fragment fade-in"> Note that if a function is holomorphic then it can be represented (locally at least) as a Taylor series</p>
-		  
-		  <span class="fragment fade-in">
-		  <textBox touch-action="none">
-            <boxTitle>
-              <h3>Definition 12.4</h3>
-            </boxTitle>
-			<p>A function $\phi(x,y)$ is said to be <em>harmonic</em> if it satisfies Laplace's equation</p>
-			\[
-			 \nabla^2\phi = 0; \quad \nabla^2 \equiv \frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}
-			\]
-          </textBox></span>
-				</section>	
-				
-			</section>	
-			<!-- ################################################### -->
-    <!-- ################################################### -->
-	      <section>
-		<h1>Advanced Calculus L12</h1>
-		<br>
-		
-		<ul>			
-			<li>Functions of a complex variable</li>
-			<br>
-			<li>Curves and regions in the complex plane</li>
-			<br>
-			<li>Differentiation: definition, Cauchy-Riemann equations and harmonic functions</li>											
-			<br>
-			<li style="color: #00FF00"><b>Examples</b></li>										
-		</ul>
-		
-	</section>
-	<!-- ################################################### -->
- <!-- ################################################### -->
-	<section>
-		<section align="left">
-		<h3>Example 12.2</h3>
-		<p>Show that the function $f(z) = \bar{z} = x-iy$ is nowhere analytic in the complex plane</p>
-		
-		<br> <p><b>Solution</b></p>
-		
-		<p class="fragment fade-in">
-		By the CR equations we have 
-		
-		\[
-		 u_x=v_y \implies 1=-1
-		\]
-		
-		and
-		\[
-		v_x=-u_y\implies 0=0
-		\]
-		
-		Clearly these conditions are not satisfied anywhere on $\mathbb{C}$ so the function $f$ is nowhere differentiable
-		</p>
-		</section>
-		<section align="left">
-		<h3>Example 12.3</h3> 
-		
-		<p>Show that the following function is harmonic:</p>
-		
-		\[
-		 u(x,y) = 3xy^2+2xy-x^3
-		\]
-		
-		</p> We need to show that it satisfies Laplace's equation, <em>i.e.</em> $u_{xx}+u_{yy}=0$</p>
-		
-		<br> <p><b>Solution</b></p>
-		
-		<p class="fragment fade-in">This follows since
-		
-		\[
-		 u_x = 3y^2+2y-3x^2 \quad \text{and} \quad u_{xx} = -6x
-		\]
-		
-		and 
-		
-		\[
-		u_y = 6xy + 2x \quad \text{and} \quad u_{yy} = 6x
-		\]
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 12: Complex functions, curves and regions, and differentiation</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (picturing a function, curves toolkit, path independence, CR recipe, why analytic implies harmonic,
+    quick checks, common mistakes) and the history slide can be skipped if time is short.
+  </aside>
+</section>
 
-		which sum to zero, <em>i.e.</em>
-		\[
-		 u_{xx}+u_{xx} = -6x + 6x = 0
-		\]
-		</p>
-		
-		</section>
-	</section>
-				<!-- ################################################### -->
-    <!-- ################################################### -->
-	      <section>
-		<h2 style="color:#00FF00">Lecture 12 Review</h2>
-		<br>
-		
-		<ul>			
-			<li>Functions of a complex variable</li>
-			<br>
-			<li>Curves and regions in the complex plane</li>
-			<br>
-			<li>Differentiation: definition, Cauchy-Riemann equations and harmonic functions</li>											
-			<br>
-			<li>Examples</li>										
-		</ul>
-		
-	</section>
-			 <!-- ################################################### -->
- <!-- ################################################### -->
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 12</h2>
+  <ul class="agenda">
+    <li class="current">Functions of a complex variable</li>
+    <li>Curves and regions in the complex plane</li>
+    <li>Differentiation: definition, Cauchy–Riemann equations and harmonic functions</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Functions (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §1.1.4</span>
+    <h3>Functions of a complex variable</h3>
+    <p>Functions of a complex variable work in an analogous way to functions of a real variable.</p>
+    <div class="box definition">
+      <span class="box-title">Definition 12.1</span>
+      <p>A function of a complex variable $f(z)$, where $z=x+iy$, maps $z$ to another complex number $w=u+iv$. In general we write</p>
+      \[ w = f(z)=u(x,y)+iv(x,y) \]
+      <p>where $u$ and $v$ are <strong>real</strong> functions of two real variables.</p>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <div class="fragment">
+      <p>Examples include</p>
+      \[ f(z) = z^2 = (x+iy)^2 = (x^2-y^2)+i\,2xy \implies u=x^2-y^2 \text{ and } v=2xy \]
+      \[ f(z) = \bar{z} = x-iy \implies u=x \text{ and } v=-y \]
+    </div>
+  </section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
+  <!-- NEW: picturing a function -->
+  <section class="dense">
+    <h3>Picturing a complex function</h3>
+    <p>A graph of $w=f(z)$ would need four real dimensions ($x,y,u,v$). Instead we draw <strong>two planes</strong> and watch where shapes go.</p>
+    <figure>
+      <img src="figures/svg/L12-map.svg" style="height:330px;width:auto;max-width:100%"
+           alt="Left: a square grid in the first quadrant of the z-plane, vertical lines in blue and horizontal lines in orange. Right: its image under w = z squared; the lines become two families of parabolas filling the upper half of the w-plane.">
+    </figure>
+    <p class="fragment small">In polar form $z^2 = r^2e^{2i\theta}$ (Lecture 11): squaring squares the modulus and <strong>doubles the angle</strong>,
+    so the quarter-plane opens out to a half-plane. The blue and orange curves still cross at right angles, a feature of analytic functions (see later today).</p>
+    <aside class="notes">New slide. Same idea as the Jacobian picture in Lecture 2: mappings of the plane.</aside>
+  </section>
+
+  <section>
+    <h3>Continuity</h3>
+    <p>All the standard theorems on continuity carry over to the complex case. For example, if $f_1$ and $f_2$ are continuous on a domain $X\subseteq\mathbb C$ then</p>
+    \[ f_1+f_2, \quad f_1f_2, \quad \frac{f_1}{f_2} \]
+    <p>are continuous on $X$ wherever they are defined (for $f_1/f_2$: wherever $f_2\neq0$).</p>
+    <div class="box key">
+      <span class="box-title">Note</span>
+      <p>So familiar functions such as $\ \sin z,\ \cos z,\ e^z,\ \cosh z,\ z^n+z^{n-1}+\cdots+z+c\ $, and compositions of them, are continuous.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>What is the real part $u(x,y)$ of $f(z) = z^3$?</p>
+    <ol class="choices">
+      <li>$x^3-3xy^2$</li>
+      <li>$x^3-y^3$</li>
+      <li>$x^3+3xy^2$</li>
+      <li>$3x^2y-y^3$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> $(x+iy)^3 = x^3+3x^2(iy)+3x(iy)^2+(iy)^3 = (x^3-3xy^2)+i(3x^2y-y^3)$.</p>
+    <p class="muted">B cubes the parts separately. C forgets $i^2=-1$. D is the imaginary part $v$.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 12</h2>
+  <ul class="agenda">
+    <li class="done">Functions of a complex variable</li>
+    <li class="current">Curves and regions in the complex plane</li>
+    <li>Differentiation: definition, Cauchy–Riemann equations and harmonic functions</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Curves (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §1.1.4</span>
+    <h3>Curves and regions in the complex plane</h3>
+    <p>The circle of radius $r$ centred at $z_0=x_0+iy_0$ is</p>
+    \[ |z-z_0|=r \]
+    <p>To see this, square both sides: $|z-z_0|^2=(x-x_0)^2+(y-y_0)^2=r^2$, the familiar Cartesian circle.</p>
+    <p class="fragment">Using the exponential form, the same circle is traced (anticlockwise) by
+    \[ z = z_0 + re^{i\theta}, \qquad \theta\in[0,2\pi) \]</p>
+    <p class="fragment">By a simple extension, an <strong>annulus</strong> (ring) is $\ a \leq |z-z_0| \leq b$.</p>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 12.1</span>
+      <p>Parametrise the following curves: (1) the circle $|z-(1+i)|=2$; (2) the straight line through $2-i$ and $3+2i$.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <span class="solution-label">Solution</span>
+        <p class="fragment" data-fragment-index="0"><strong>(1)</strong> Squaring gives $(x-1)^2+(y-1)^2 = 4$: the circle of radius $2$ centred at $1+i$, i.e. the point $(1,1)$.</p>
+        <p class="fragment" data-fragment-index="1">In exponential form:</p>
+        <p class="fragment" data-fragment-index="1">\[ \answer{z(t) = 1+i+2e^{it}, \quad t\in[0,2\pi)} \]</p>
+        <p class="fragment small muted" data-fragment-index="1">Check: $|z(t)-(1+i)| = |2e^{it}| = 2$ ✓</p>
+      </div>
+      <figure class="fragment" data-fragment-index="0">
+        <img src="figures/svg/L12-circle.svg" style="height:330px;width:auto;max-width:100%"
+             alt="The circle of radius 2 centred at 1 + i, traversed anticlockwise from the point 3 + i at t = 0.">
+      </figure>
+    </div>
+    <aside class="notes">Corrected: the original wrote (y - i)^2 and "radius 4 centred at (1, i)". The boxed answer was right.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Example 12.1 (ctd)</h3>
+    <div class="cols">
+      <div>
+        <p><strong>(2)</strong> The line through $2-i$ and $3+2i$. Start at $z_1=2-i$ and move along $z_2-z_1$:</p>
+        \[ \begin{align*}
+           z(t) &= 2-i + t\big((3+2i)-(2-i)\big)\\
+                &= \answer{2-i + t(1+3i)}, \qquad t\in[0,1]
+           \end{align*} \]
+        <p class="fragment">This is just the vector equation of a line (Lecture 2). In general, the segment from $z_1$ to $z_2$ is</p>
+        <p class="fragment">\[ z(t) = z_1+t(z_2-z_1), \qquad t\in[0,1] \]</p>
+      </div>
+      <figure>
+        <img src="figures/svg/L12-segment.svg" style="height:330px;width:auto;max-width:100%"
+             alt="The segment from 2 - i at t = 0 to 3 + 2i at t = 1, with direction vector 1 + 3i.">
+      </figure>
+    </div>
+    <aside class="notes">Corrected: the original had (3+2) - (2-i) in the first line. The figure replaces Line12p1.png.</aside>
+  </section>
+
+  <!-- NEW: toolkit -->
+  <section class="dense">
+    <h3>A toolkit for curves in $\mathbb C$</h3>
+    <table class="compare">
+      <thead><tr><th>Curve</th><th>Parametrisation $z(t)$</th><th>Range of $t$</th></tr></thead>
+      <tbody>
+        <tr><td>Circle, centre $z_0$, radius $r$, <strong>anticlockwise</strong></td><td>$z_0+re^{it}$</td><td>$0\le t\le 2\pi$</td></tr>
+        <tr><td>The same circle, clockwise</td><td>$z_0+re^{-it}$</td><td>$0\le t\le 2\pi$</td></tr>
+        <tr><td>Arc of that circle from angle $\alpha$ to $\beta$</td><td>$z_0+re^{it}$</td><td>$\alpha\le t\le\beta$</td></tr>
+        <tr><td>Segment from $z_1$ to $z_2$</td><td>$z_1+t(z_2-z_1)$</td><td>$0\le t\le 1$</td></tr>
+        <tr><td>Graph $y=g(x)$, $a\le x\le b$</td><td>$t+i\,g(t)$</td><td>$a\le t\le b$</td></tr>
+      </tbody>
+    </table>
+    <p class="fragment small"><span class="accent">Why it matters:</span> these are the <strong>contours</strong> you will integrate along from Lecture 15.
+    It is the Lecture 2 toolkit again, with one complex coordinate instead of two real ones.</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 2 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>Which parametrises the circle $|z-i| = 3$, anticlockwise?</p>
+    <ol class="choices">
+      <li>$z(t) = i+3e^{it}$</li>
+      <li>$z(t) = 3+ie^{it}$</li>
+      <li>$z(t) = i+9e^{it}$</li>
+      <li>$z(t) = 3i+e^{it}$</li>
+    </ol>
+    <p class="small">($0\le t\le 2\pi$ throughout.)</p>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: A.</strong> Centre $z_0=i$, radius $3$. Check: $|z(t)-i| = |3e^{it}| = 3$ ✓</p>
+    <p class="muted">B swaps the centre and the radius. C uses $r^2$ (from squaring). D has centre $3i$ and radius $1$.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 12</h2>
+  <ul class="agenda">
+    <li class="done">Functions of a complex variable</li>
+    <li class="done">Curves and regions in the complex plane</li>
+    <li class="current">Differentiation: definition, Cauchy–Riemann equations and harmonic functions</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Differentiation (vertical stack) -->
+<section>
+  <section class="dense">
+    <span class="notes-ref">Notes II §2</span>
+    <h3>Differentiation</h3>
+    <div class="box definition">
+      <span class="box-title">Definition 12.2</span>
+      <p>A complex function $f$ is <strong>differentiable</strong> at the point $z$ if</p>
+      \[ f'(z) = \lim_{\Delta z\to 0}\frac{f(z+\Delta z)-f(z)}{\Delta z} \]
+      <p>exists and is <em>independent</em> of the way in which $\Delta z$ approaches zero.</p>
+    </div>
+    <div class="fragment">
+      <p>Equivalently,</p>
+      \[ \left.\frac{\mathrm{d}f}{\mathrm{d}z}\right|_{z=z_0} = \lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0} \]
+      <p>The key point: $f'$ must <strong>not depend on the path of approach</strong>.</p>
+    </div>
+  </section>
+
+  <!-- NEW: path independence -->
+  <section class="denser">
+    <h3>Why "independent of the path" is a strong condition</h3>
+    <div class="cols">
+      <div>
+        <p>In $\mathbb R$, $\Delta x\to0$ from the left or right. In $\mathbb C$, $\Delta z\to 0$ from <strong>every direction</strong>, and along spirals too.</p>
+        <div class="fragment box example">
+          <span class="box-title">$f(z)=z^2$: works</span>
+          <p>$\dfrac{(z+\Delta z)^2-z^2}{\Delta z} = \dfrac{2z\,\Delta z+(\Delta z)^2}{\Delta z} = 2z+\Delta z \to 2z$, whatever the direction.</p>
         </div>
+        <div class="fragment box check">
+          <span class="box-title">$f(z)=\bar z$: fails</span>
+          \[ \frac{\overline{z+\Delta z}-\bar z}{\Delta z} = \frac{\overline{\Delta z}}{\Delta z} =
+             \begin{cases} \dfrac{\Delta x}{\Delta x} = 1 & \text{real direction}\\[2mm] \dfrac{-i\Delta y}{i\Delta y}=-1 & \text{imaginary direction} \end{cases} \]
+          <p>No single limit.</p>
         </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+      </div>
+      <figure>
+        <img src="figures/svg/L12-approach.svg" style="height:300px;width:auto;max-width:100%"
+             alt="A point z0 approached horizontally (Delta z real), vertically (Delta z imaginary), and along a spiral.">
+      </figure>
+    </div>
+    <p class="fragment small">Compare Lecture 2: a limit of $f(x,y)$ exists only if every path gives the same value. The same idea, applied to a difference quotient.</p>
+    <aside class="notes">New slide. The z-bar calculation previews Example 12.2.</aside>
+  </section>
+
+  <section class="dense">
+    <h3>Two particular paths</h3>
+    <p><strong>1.</strong> $z\to z_0$ along the horizontal line $z=x+iy_0$, so $z-z_0 = x-x_0$ is real:</p>
+    \[ \begin{align*}
+      \left.\frac{\mathrm{d}f}{\mathrm{d}z}\right|_{z=z_0}
+      &=\lim_{x\to x_0}\frac{u(x,y_0)+iv(x,y_0)-u(x_0,y_0)-iv(x_0,y_0)}{x-x_0}\\
+      &=\lim_{x\to x_0}\left\{\frac{u(x,y_0)-u(x_0,y_0)}{x-x_0} +i\,\frac{v(x,y_0)-v(x_0,y_0)}{x-x_0}\right\}
+      = \answer{\frac{\partial u}{\partial x}+i\frac{\partial v}{\partial x}}
+    \end{align*} \]
+    <div class="fragment">
+      <p><strong>2.</strong> $z\to z_0$ along the vertical line $z=x_0+iy$, so $z-z_0 = i(y-y_0)$ and $\tfrac1i=-i$:</p>
+      \[ \begin{align*}
+        \left.\frac{\mathrm{d}f}{\mathrm{d}z}\right|_{z=z_0}
+        &=\lim_{y\to y_0}\frac{u(x_0,y)+iv(x_0,y)-u(x_0,y_0)-iv(x_0,y_0)}{i(y-y_0)}\\
+        &=\lim_{y\to y_0}\left\{-i\,\frac{u(x_0,y)-u(x_0,y_0)}{y-y_0} +\frac{v(x_0,y)-v(x_0,y_0)}{y-y_0}\right\}
+        = \answer{\frac{\partial v}{\partial y}-i\frac{\partial u}{\partial y}}
+      \end{align*} \]
+    </div>
+    <p class="fragment">If $f$ is differentiable, these two expressions must be <strong>equal</strong>.</p>
+    <aside class="notes">Corrected: in path 2 the original subtracted u(x0, y) instead of u(x0, y0).</aside>
+  </section>
+
+  <section>
+    <h3>The Cauchy–Riemann equations</h3>
+    <p>Equating the two expressions,</p>
+    \[ f'(z_0) = \frac{\partial u}{\partial x}+i\frac{\partial v}{\partial x} = \frac{\partial v}{\partial y}-i\frac{\partial u}{\partial y} \]
+    <div class="fragment">
+      <p>and comparing real and imaginary parts gives the <em>Cauchy–Riemann (CR) equations</em>:</p>
+      \[ \answer{\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y}, \qquad \frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y}} \]
+    </div>
+    <div class="fragment box key">
+      <span class="box-title">Note</span>
+      <ul>
+        <li>If $f$ is differentiable at $z_0$, then the CR equations hold there.</li>
+        <li>Conversely, if $u$ and $v$ have <strong>continuous</strong> first partial derivatives near $z_0$ <strong>and</strong> satisfy the CR equations at $z_0$,
+        then $f$ is differentiable at $z_0$, with $f'(z_0) = u_x+iv_x$.</li>
+      </ul>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: Cauchy and Riemann history -->
+<section class="denser">
+  <h3>Who were Cauchy and Riemann?</h3>
+  <div class="cols even" style="align-items:start">
+    <div>
+      <div class="cols" style="grid-template-columns:minmax(0,1fr) 120px; gap:0.6em">
+        <p><strong>Augustin-Louis Cauchy (1789–1857)</strong></p>
+        <img src="figures/Cauchy1901.jpg" style="max-height:150px;margin:0"
+             alt="Engraved portrait of Augustin-Louis Cauchy, a man with short hair and a high collar.">
+      </div>
+      <ul class="timeline">
+        <li><b>1789</b> Born in Paris on 21 August, weeks after the storming of the Bastille.</li>
+        <li><b>1810</b> Trained as a civil engineer; works on the harbour at Cherbourg for Napoleon's fleet.</li>
+        <li><b>1814</b> A memoir on definite integrals: the start of his theory of complex functions.</li>
+        <li><b>1821</b> <em>Cours d'analyse</em> sets out calculus as rigorously as possible.</li>
+        <li><b>1830–38</b> Refuses the oath to the new king; exile in Turin and Prague.</li>
+        <li><b>1857</b> Dies at Sceaux. He wrote 789 papers (27 volumes of collected works).</li>
+      </ul>
+    </div>
+    <div>
+      <div class="cols" style="grid-template-columns:minmax(0,1fr) 120px; gap:0.6em">
+        <p><strong>Bernhard Riemann (1826–1866)</strong></p>
+        <img src="figures/Riemann1863.jpg" style="max-height:150px;margin:0"
+             alt="Photograph of Bernhard Riemann in 1863: a bearded man with dark hair.">
+      </div>
+      <ul class="timeline">
+        <li><b>1826</b> Born in Breselenz, Hanover, on 17 September, the son of a pastor.</li>
+        <li><b>1846–51</b> Studies at Göttingen (with Gauss) and Berlin (with Dirichlet and Jacobi).</li>
+        <li><b>1851</b> Doctoral thesis on functions of a complex variable, building on Cauchy; introduces Riemann surfaces.</li>
+        <li><b>1854</b> Lecture on the foundations of geometry: later the mathematics of general relativity.</li>
+        <li><b>1859</b> Takes Dirichlet's chair at Göttingen; a paper on prime numbers poses the Riemann hypothesis, still unsolved.</li>
+        <li><b>1866</b> Dies of tuberculosis in Selasca, Italy, aged 39.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted">The equations are older than either: d'Alembert wrote them in 1752 and Euler (Lecture 11) linked them to analytic functions.
+  Find out more: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Cauchy/" target="_blank" rel="noopener">MacTutor: Cauchy</a> ·
+  <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Riemann/" target="_blank" rel="noopener">MacTutor: Riemann</a> ·
+  <a href="https://en.wikipedia.org/wiki/Cauchy%E2%80%93Riemann_equations" target="_blank" rel="noopener">Wikipedia: Cauchy–Riemann equations</a></p>
+  <aside class="notes">
+    Optional slide. Facts checked against MacTutor (and Wikipedia for the d'Alembert/Euler history) in December 2026.
+    Euler's paper was published posthumously in 1797. Portraits: Wikimedia Commons, public domain (Cauchy: 1901 print, Library of Congress; Riemann: 1863 photograph).
+    Cauchy returns in Lecture 15 (Cauchy's integral theorem and formula).
+  </aside>
+</section>
+
+<!-- ===================================================== CR recipe, analytic, harmonic (vertical stack) -->
+<section>
+  <!-- NEW: CR recipe -->
+  <section class="dense">
+    <h3>Testing a function with the CR equations</h3>
+    <div class="cols even" style="align-items:start">
+      <div class="box key">
+        <span class="box-title">Recipe</span>
+        <ol>
+          <li>Write $f = u+iv$: find $u(x,y)$ and $v(x,y)$.</li>
+          <li>Compute $u_x$, $u_y$, $v_x$, $v_y$.</li>
+          <li>Find where $u_x=v_y$ <strong>and</strong> $v_x=-u_y$.</li>
+          <li>Where they hold (and the partials are continuous), $f'(z) = u_x+iv_x$.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="fragment box example">
+          <span class="box-title">$f(z)=z^2$</span>
+          <p>$u=x^2-y^2$, $v=2xy$: $\ u_x = 2x = v_y$ ✓ and $v_x = 2y = -u_y$ ✓ everywhere.
+          <br>$f'(z) = u_x+iv_x = 2x+2iy = 2z$ ✓</p>
+        </div>
+        <div class="fragment box check">
+          <span class="box-title">$f(z)=|z|^2$</span>
+          <p>$u=x^2+y^2$, $v=0$: $\ u_x=v_y$ needs $2x=0$ and $v_x=-u_y$ needs $0=-2y$.
+          <br>The CR equations hold <strong>only at $z=0$</strong>: $f$ is differentiable there and nowhere else.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Analytic and harmonic functions</h3>
+    <div class="box definition">
+      <span class="box-title">Definition 12.3</span>
+      <p>A complex function $f$ is <em>analytic</em> (also called <em>holomorphic</em>) on an open region $R$ if it is differentiable at every point of $R$.
+      If $f$ is analytic on the whole of $\mathbb{C}$ it is called <em>entire</em>.</p>
+    </div>
+    <p class="fragment small">So $z^2$ is entire, but $|z|^2$ is analytic <strong>nowhere</strong>: being differentiable at the single point $0$ is not enough,
+    since analytic means differentiable on a whole open region around each point.
+    An analytic function can (locally) be written as a Taylor series: Lecture 17.</p>
+    <div class="fragment box definition">
+      <span class="box-title">Definition 12.4</span>
+      <p>A function $\phi(x,y)$ is <em>harmonic</em> if it satisfies Laplace's equation</p>
+      \[ \nabla^2\phi = 0, \qquad \nabla^2 \equiv \frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2} \]
+    </div>
+  </section>
+
+  <!-- NEW: analytic implies harmonic -->
+  <section>
+    <h3>Why harmonic functions belong here</h3>
+    <p>Let $f=u+iv$ be analytic, with $u$, $v$ twice continuously differentiable. Differentiate the CR equations:</p>
+    \[ u_x = v_y \;\Rightarrow\; u_{xx} = v_{yx}, \qquad\qquad u_y = -v_x \;\Rightarrow\; u_{yy} = -v_{xy} \]
+    <div class="fragment">
+      <p>Adding, and using $v_{xy}=v_{yx}$ (Lecture 2, Theorem 2.1):</p>
+      \[ \answer{u_{xx}+u_{yy} = 0} \qquad\text{and in the same way}\qquad v_{xx}+v_{yy}=0 \]
+    </div>
+    <p class="fragment"><strong>The real and imaginary parts of an analytic function are harmonic.</strong> In Lecture 13 we reverse this: given a harmonic $u$, find $v$
+    (its <em>harmonic conjugate</em>) so that $u+iv$ is analytic.</p>
+    <aside class="notes">New slide. Laplace's equation governs steady temperature, electrostatic potential and ideal 2D flow, which is why analytic functions solve physics problems (Lecture 11, "Why complex numbers?").</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 3 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>Which of these functions is analytic on the whole complex plane?</p>
+    <ol class="choices">
+      <li>$\bar z$</li>
+      <li>$|z|^2$</li>
+      <li>$\mathrm{Re}(z)$</li>
+      <li>$z^2+3z$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: D.</strong> $u = x^2-y^2+3x$, $v = 2xy+3y$: $\ u_x = 2x+3 = v_y$ and $v_x = 2y = -u_y$ everywhere.</p>
+    <p class="muted">A and B fail as shown today. C: $u=x$, $v=0$ gives $u_x = 1 \neq 0 = v_y$. A useful rule of thumb: functions built from $\bar z$, $|z|$ or $\mathrm{Re}(z)$ alone are usually not analytic.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Agenda 4 -->
+<section class="agenda-slide">
+  <h2>Lecture 12</h2>
+  <ul class="agenda">
+    <li class="done">Functions of a complex variable</li>
+    <li class="done">Curves and regions in the complex plane</li>
+    <li class="done">Differentiation: definition, Cauchy–Riemann equations and harmonic functions</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Examples (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 12.2</span>
+      <p>Show that the function $f(z) = \bar{z} = x-iy$ is nowhere analytic in the complex plane.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Here $u=x$ and $v=-y$. The CR equations need</p>
+      \[ u_x=v_y \implies 1=-1 \qquad\text{and}\qquad v_x=-u_y\implies 0=0 \]
+      <p>The first fails at <strong>every</strong> point of $\mathbb{C}$, so $f$ is nowhere differentiable, and hence nowhere analytic.</p>
+      <p class="small muted">This matches the direct calculation earlier: the difference quotient is $1$ along the real direction and $-1$ along the imaginary direction.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 12.3</span>
+      <p>Show that $u(x,y) = 3xy^2+2xy-x^3$ is harmonic.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>We need to show that it satisfies Laplace's equation, $u_{xx}+u_{yy}=0$.</p>
+      \[ u_x = 3y^2+2y-3x^2, \quad u_{xx} = -6x, \qquad\quad u_y = 6xy + 2x, \quad u_{yy} = 6x \]
+      <p>so</p>
+      \[ u_{xx}+u_{yy} = -6x + 6x = \answer{0} \]
+    </div>
+    <aside class="notes">Corrected: the original's last line read u_xx + u_xx. Do not find the harmonic conjugate here: Term 2 Sheet 3 Q1 is almost the same function.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 4 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>Which of these functions is harmonic?</p>
+    <ol class="choices">
+      <li>$x^2+y^2$</li>
+      <li>$x^2-y^2+3y$</li>
+      <li>$x^3-y^3$</li>
+      <li>$xy^2$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: B.</strong> $u_{xx}+u_{yy} = 2+(-2) = 0$. In fact it is the real part of the analytic function $z^2-3iz$.</p>
+    <p class="muted">A gives $2+2=4$. C gives $6x-6y$. D gives $0+2x=2x$. None of these is zero everywhere.</p>
+  </div>
+  <aside class="notes">Check: z^2 - 3iz = (x^2 - y^2 + 3y) + i(2xy - 3x).</aside>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes, and how to catch them</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Getting the minus sign in the wrong CR equation: it is $v_x = -u_y$.</li>
+        <li>Checking only one CR equation. Both must hold.</li>
+        <li>Concluding "analytic" because the CR equations hold at a single point (as for $|z|^2$ at $0$).</li>
+        <li>Including the $i$ in $v$: for $f = x+i\,2y$, $v = 2y$, not $2iy$.</li>
+        <li>Mixing up radius and radius squared: $|z-z_0|=3$ has radius $3$.</li>
+        <li>Testing harmonicity with $u_{xx}+u_{xx}$ or $u_x+u_y$.</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>If $f$ is a polynomial in $z$ (no $\bar z$), it should pass the CR test everywhere.</li>
+        <li>Compute $f'$ two ways: $u_x+iv_x$ and $v_y-iu_y$ must agree.</li>
+        <li>Your $f'$ should match the real-calculus rule, e.g. $(z^3)' = 3z^2$.</li>
+        <li>For a parametrised circle, check $|z(t)-z_0| = r$.</li>
+        <li>Real and imaginary parts of an analytic function must both be harmonic.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 12 Review</h2>
+  <ul>
+    <li>Functions of a complex variable</li>
+    <li>Curves and regions in the complex plane</li>
+    <li>Differentiation: definition, Cauchy–Riemann equations and harmonic functions</li>
+    <li>Examples</li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 2 (Term 2), Q1–Q3 · Read: Notes Part II §1.1.4–2</p>
+  <aside class="notes">Review list unchanged from the original (it has no "you should be able to" items).</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
-
 </html>
-

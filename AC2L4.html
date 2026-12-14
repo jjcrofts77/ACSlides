@@ -1,504 +1,468 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 14 (Term 2, Lecture 4: zeros and singularities), December 2026.
+  Same format as the Term 1 decks. New teaching material is marked NEW. Original backed up; also in Dropbox version history.
+  No history slide: no main named theorem.
+
+  Module leader's decision (2026-12-11): keep Def 14.6 ("an essential singularity cannot be isolated") because Laurent
+  series have not been met yet. A forward note points to the Laurent-series classification in Lecture 18.
+
+  Corrections (please check):
+    1. Two slides were both "Example 14.3"; the pole example is now "Example 14.3(b)" so later numbers are unchanged.
+    2. Def 14.4 (removable): f must be defined on a *deleted* neighbourhood of z0.
+    3. Pole equivalent form: "(z-z0)^n f(z) is analytic but (z-z0)^(n-1) f(z) is not" kept; "is not" moved into the sentence.
+    4. Review slide title "Lecture 13 Review" -> "Lecture 14 Review"; lead-in "should be / be able" -> "should / be able". Items unchanged.
+    5. Spellings: singuarities, singularlty, centered; "Where as" -> "whereas"; "off of" -> "off".
+  Quick checks avoid Sheet 4 Q1-Q3.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 14: Zeros and singularities</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Advanced Calculus</h1>
-		<h2>Lecture 14</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  
-	<!-- ################################################### -->
-    <!-- ################################################### -->			
-	<section align="left">
-		<h1>Advanced Calculus L14</h1>
-		<br>
-		
-		<ul>			
-			<li  style="color: #00FF00"><b>Zeros</b></li>
-			<br>	
-			<li>Singularities: poles, removable and essential</li>										
-		</ul>
-		
-	</section>			
-			
-	<section>
-		<section  align="left">					
-			<h2>Zeros</h2>					
-					
-			<p style="color:#00FF00">A <em>zero</em> of an analytic function $f(z)$ in a domain $D$ is a 
-			point $z=z_0$ such that $f(z_0)=0$</p>
-			
-			<span class="fragment fade-in">
-			<textBox touch-action="none" >
-			<boxTitle>
-              <h3>Definition 14.1 (order of a zero)</h3>
-            </boxTitle>
-			
-			<p>A <em>zero has order $n$</em> if not only $f$ but also the derivatives $f', f'',\ldots f^{(n-1)}$ are all zero 
-			at $z=z_0$ but $f^{(n)}\neq 0$</p>
-			</textBox>
-			</span>
-			
-			<p class="fragment fade-in">A first order zero is called a <em>simple zero</em></p>
-			
-			<p class="fragment fade-in">For a second order zero we have 
-			
-			\[
-			 f(z_0) = f'(z_0) = 0\quad \text{but}\quad f''(z_0)\neq 0
-			\]
-			
-			
-			etc.</p>
-					
-		</section>
-								
-		<section  align="left">	
-				
-			<h3>Example 14.1</h3>					
-					
-			<p>The function $1+z^2$ has simple zeros at $\pm i$</p>
-					
-			<span class="fragment fade-in">					
-			<p>The function $\left(1-z^4\right)^2$ has second order zeros at $\pm 1$ and $\pm i$</p>
-			
-			<p class="fragment fade-in">Note, for example, that 
-			\[
-			\left.\frac{\mathrm{d}f}{\mathrm{d}z}\right|_{z_0=i} = \left. -8z^3(1-z^4)\right|_{z_0=i} = 0
-			\]
-			</p>
-			<p class="fragment fade-in">But 
-			\[
-			\left.\frac{\mathrm{d}^2f}{\mathrm{d}z^2}\right|_{z_0=i} = \left. 8z^2(7z^4-3)\right|_{z_0=i} \neq 0
-			\]
-			</p>
-			</span>
-					
-			<span class="fragment fade-in">					
-			<p>The function $e^{z}$ has <em>no</em> zeros</p>
-			</span>
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 14: Zeros and singularities</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (factor test, the |f| picture of poles, the quotient rule for pole order, the classification table,
+    quick checks, common mistakes) can be skipped if time is short.
+  </aside>
+</section>
 
-			<span class="fragment fade-in">					
-			<p>The function $\sin{z}$ has simple zeros at $0, \pm\pi, \pm 2\pi,\ldots$ whilst the function $\sin^2(z)$ 
-			has second order zeros at the same points</p>
-			</span>							
-				
-		</section>	
-		
-		<section  align="left">	
-				
-			<h3>Example 14.2</h3>					
-			<p>Consider the function $f(z) = \sin^2(z)$.</p>
-			
-			<p class="fragment fade-in">Differentiating gives			
-			\[
-			\begin{align*}
-			 f'(z) &= 2\sin(z)\cos(z)\\
-			 f''(z)&= 2\left(\cos^2(z)-\sin^2(z)\right)\\
-			\end{align*}					
-			\]
-			</p>
-			
-			<p class="fragment fade-in">and so clearly			
-			\[
-			f(\pm n\pi) = f'(\pm n\pi) = 0 \quad n\in\mathbb{Z}
-			\]
-			 since $\sin(\pm n\pi)=0$
-			</p>
-			
-			<p class="fragment fade-in">Also, since
-			\[
-			 f''(\pm n\pi) \neq 0 \quad n\in\mathbb{Z}
-			\]
-			
-			<br>
-			we have that $\pm n\pi$ are <span style="color:#00FF00">second order zeros</span> of $\sin^2(z)$ for each $n\in\mathbb{Z}$ </p>
-											
-		</section>	
-	</section>			 					
-	
-	<!-- ################################################### -->
-    <!-- ################################################### -->			
-	<section align="left">
-		<h1>Advanced Calculus L14</h1>
-		<br>
-		
-		<ul>			
-			<li><b>Zeros</b></li>
-			<br>	
-			<li   style="color: #00FF00">Singularities: poles, removable and essential</li>										
-		</ul>
-		
-	</section>	
-	
-	<section>
-		<section align="left">
-			<h2>Singularities</h2>			
-			
-			<p>Before moving onto complex integration we need to consider <span style="color: #00FF00"> singularities</span> of complex valued functions</p>
-			
-			<p> Recall that a function is analytic at the point $z_0$ if it is differentiable in a neighbourhood of $z_0$</p>
-			
-			<span class="fragment fade-in">
-			<textBox touch-action="none" >
-			<boxTitle>
-              <h3>Definition 14.2 (neighbourhood)</h3>
-            </boxTitle>			
-			<p>A <em>neighbourhood</em> (or $\epsilon$-neighbourhood) of a complex number $z_0$ is defined as a disc in the complex plane 
-			obeying $\displaystyle |z-z_0|<\epsilon$ for some small positive number $\epsilon$</p>
-			</textBox>
-			</span>
-			
-			<span class="fragment fade-in">
-			<p> The picture is as follows</p>
-			
-			<img
-            style="margin:0px;padding:0px;border: 3px solid white;position:absolute;top:550px;left:400px"				
-            height="100"
-            src="figures/EpsNH.png">
-			</span>
-		</section>
-		
-		<section align="left">
-		<h3>Example 14.3</h3>					
-		<p>Show that the function $\displaystyle f(z)= u(x,y)+iv(x,y)=x^2-iy^2$ is nowhere analytic in the complex plane</p>
-		
-		<span class="fragment fade-in">
-		<br> <p><b>Solution</b></p>
-		<p>We begin by computing the CR equations:</p>
-		
-		\[
-		\begin{align*}
-		u_x&=v_y \implies 2x=-2y\\
-		v_x&=-u_y \implies 0=0
-		\end{align*}
-		\]
-		
-		<p class="fragment fade-in">Thus the function $f$ is only differentiable at points lying on the line $x=-y$
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:150px;left:800px"				
-		height="250"		
-		src="figures/Ex14p3.png">
-		
-		</p>
-		
-		<p class="fragment fade-in">However, to be analytic at a point $z_0$, there must exist a neighbourhood of $z_0$ at all points
-		of which $f'(z)$ exists.</p>
-		
-		<span class="fragment fade-in">
-		<p>Clearly <em>any</em> neighbourhood of a point on the line $x=-y$ will contain points off of that line, for which $f'(z)$ does not exist</p>
-		</span>
-		</span>
-		</section>
-	</section>
-	
-	<section>
-		<section align="left">
-		<h2>Poles</h2>
-		
-		<p>Consider the function</p>
-		\[
-		 f(z) = \frac{2z+1}{z^2+3z+2}
-		\]		
-		<p> The denominator can be written as $(z+1)(z+2)$ and so the function is <em>not</em> defined at these points</p>
-		
-		<p style="color:#00FF00">In particular, it is <em>not</em> analytic at these points</p>
-		
-		<span class="fragment fade-in">
-			<textBox touch-action="none" >
-			<boxTitle>
-              <h3>Definition 14.3 (pole)</h3>
-            </boxTitle>			
-			<p>A function $f(z)$ has an order $n$ pole if $z_0$ is a zero of order $n$ for the function $1/f(z)$</p>
-			</textBox>
-		</span>
-				
-		</section>
-		
-		<section align="left">
-			
-			
-			<p>Another way of thinking about this is that $z_0$ is an order $n$ pole if </p>
-			\[
-			\left(z-z_0\right)^n f(z)~ \text{ is analytic, but } ~\left(z-z_0\right)^{n-1} f(z)				
-			\]		
-			<p>is not</p>
-			
-			<br>
-			
-			<span class="fragment fade-in">
-			<h3>Example 14.3</h3>	
-			<p>Consider the previous example</p>
-			\[
-			f(z) = \frac{2z+1}{z^2+3z+2}
-			\]
-			<p>Then </p>
-			\[
-			F(z) = 1/f(z) = \frac{(z+1)(z+2)}{2z+1}
-			\]
-			<span>
-		
-			<p> has zeros at $z_{1,2}=-1,-2$, that is $F(-1)=F(-2)=0$</p>
-		
-			<p style="color:#00FF00" class="fragment fade-in">What are the order of these poles?</p>
-		</section>
-		
-		<section align="left">
-			<p>To determine the order of the poles we could determine the order of the zeros of $F(z)=1/f(z)$</p>
-			
-			<p class="fragment fade-in"> Alternatively, we can use the second method</p>
-			
-			<span class="fragment fade-in">
-			<p>Firstly, note that</p>
-			\[
-			 (z+1)^1f(z) = \frac{2z+1}{z+2}
-			\]
-			<p>is analytic (well-defined <em>and</em> differentiable) at $z_1=-1$</p>
-			
-			<p class="fragment fade-in">Where as 
-			<br>
-			\[
-			(z+1)^0f(z) = \frac{2z+1}{(z+1)(z+2)}
-			\]
-			<br>
-			is not.  
-			</p>
-			</span>
-			
-			<p class="fragment fade-in"> Thus $z_1=-1$ is an <span style="color:#00FF00"><b>order 1 pole</b></span></p>
-			
-			<p class="fragment fade-in">A similar analysis shows that $z_2=-2$ is also an order 1 pole</p>
-		</section>
-	</section>
-	
-	
-	<section align="left">
-		<h2>Removable singularities</h2>
-		
-		<textBox touch-action="none" >
-			<boxTitle>
-        <h3>Definition 14.4 (removable)</h3>
-        </boxTitle>			
-		<p>If $f(z)$ is not defined at $z_0$ then $f(z)$ is not analytic there. However, if $f(z)$ is defined at every point in a 
-		neighbourhood of $z_0$ and 
-		\[
-		\lim_{z\to z_0} f(z)
-		\]
-		exists, then $z_0$ is a <em>removable singularity</em></p>
-		</textBox>
-			
-		<br>
-		<span class="fragment fade-in">
-		<h3>Example 14.4</h3>	
-		<p>The function $\displaystyle f(z) = \frac{\sin(z)}{z}$ has a removable singularity at $z_0=0$.</p>
-			
-		<span class="fragment fade-in">
-		<p>This follows as $f$ exists $\forall z\neq 0$ and </p>	
-		\[
-		\lim_{z\to 0} f(z) = \lim_{z\to 0}\left[\frac{1}{z}\left(z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots\right)\right] = 1
-		\]
-				
-		</span>
-		</span>
-	</section>		
-	
-	
-	<section>
-		<section align="left">
-		<h2>Essential singularities</h2>
-		
-		<p> Both of the previous singuarities are known as <em>isolated singularities</em></p>
-		
-		<textBox touch-action="none" >
-			<boxTitle>
-              <h3>Definition 14.5 (isolated)</h3>
-            </boxTitle>					
-			<p>We say that $z_0$ is an <em>isolated singularity</em> if a <em>deleted $\epsilon$-neighbourhood</em>&emsp;
-			\[
-			0<|z-z_0|<\epsilon
-			\]
-			can be drawn enclosing no other singular points.</p>
-		</textBox>				
-									
-		<br>	
-		<span class="fragment fade-in">
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:450px;left:775px"				
-			height="250"		
-			src="figures/isolatedsing.png">
-		
-		<h3>Example 14.5</h3>	
-		Suppose $\displaystyle f(z) = \frac{3z+2}{(z-i)(z+2)^2}$
-		
-		<p class="fragment fade-in">$\bullet ~f$ has poles at $z=i, -2~$ (order 1 and 2, respectively)</p>
-		
-		<p class="fragment fade-in">$\bullet ~$ These singularities are clearly isolated</p>
-		</span>
-			
-		</section>
-		
-		<section align="left">
-		
-		</textBox>			
-			<textBox touch-action="none" >
-			<boxTitle>
-              <h3>Definition 14.6 (essential)</h3>			  
-            </boxTitle>						
-			<p>If a singular point can not be isolated it is called an <em>essential singularity</em>&emsp;</p>
-		</textBox>
-		
-		<br>
-		<span class="fragment fade-in">
-		<font size="4.5">	
-		<h3>Example 14.6</h3>	
-		<p>Show that the function $\displaystyle f(z) = \frac{1}{\sin\left(z^{-1}\right)}$ has an essential singularity at $z=0$ </p>
-		
-		<span class="fragment fade-in">			
-		<b>Solution</b>
-		<p>This function has two types of singularities: isolated singularities whenever the denominator equals zero, <em>i.e.</em></p>
-		\[\color{red}{\boxed{\color{white}{
-		\sin\left(z^{-1}\right) = 0 \implies z^{-1} = n\pi \quad n\in\mathbb{Z}}}}
-		\]
-		<p>and an essential singularity at $z=0$.</p>
-		
-		<p class="fragment fade-in"> To see this, note that each of the isolated singuarities can be enclosed in an $\epsilon$-disc containing no other singularities; just set 
-		\[
-		\epsilon = \frac{1}{2}|z_n-z_{n+1}| = \frac{1}{2}\frac{1}{\pi n(n+1)}
-		\]
-		</p>
-		</span>			
-		</span>
-		</font>
-		</section>
-		<section align="left">
-		
-		<p>To see that $z^*=0$ is an <em>essential singularlty</em>, consider the plot below and try to choose a value of $\epsilon$ such that
-		the $\epsilon$-neighbourhood centered at zero, $D_\epsilon$ say, contains no singularities other than $z^*=0$.</p>
-			
-		<br>
-		
-		<span class="fragment fade-in">
-		<div class="column">
-		<p>No matter the choice of $\epsilon$ we can always choose $m\in\mathbb{Z}$ large enough so that</p>
-		
-		\[
-		 z_m = \frac{1}{m\pi}
-		\]
-		
-		<p>lies within the disc, $D_\epsilon$.</p> 
-		
-		<p>Moreover, infinitely many such singularities are enclosed within $D_\epsilon$ for any choice of $\epsilon$, since $z_n\in D_\epsilon$ for $n>m$</p>
-        </div>
-		</span>
-		<div class="column" align="right">
-        	<img style="margin:0px;padding:0px;border: 3px solid #00FF00"				
-			height="350"		
-			src="figures/essentialsing.png">
-		</div>
-		
-		<p style="color:#00FF00" class="fragment fade-in">It follows that we cannot isolate the point $z^*=0$ and so it must be an essential singularity</p>
-		</section>
-	</section>
-	
-	<!-- ################################################### -->
-    <!-- ################################################### -->
-	<section>
-		<h2 style="color:#00FF00">Lecture 13 Review</h2>
-										
-		<br>
-		
-				
-		<ul>						
-			<li>In this lecture we covered</li>
-			<ul>
-				<li>Zeros</li>
-				<li>Singularities: poles, removable and essential</li>										
-			</ul><br>
-			<li>After this lecture you should be </li>
-		<ul>
-			<li>be able to determine the zeros of a complex valued function and determine their order</li>
-			<li>be able to detect and classify singularities of complex valued functions</li>						
-		</ul><br>					
-		</ul>			
-		
-		
-	</section>
-	<!-- ################################################### -->
-	<!-- ################################################### -->
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 14</h2>
+  <ul class="agenda">
+    <li class="current">Zeros</li>
+    <li>Singularities: poles, removable and essential</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Zeros (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §3</span>
+    <h3>Zeros</h3>
+    <p class="accent">A <em>zero</em> of an analytic function $f(z)$ in a domain $D$ is a point $z=z_0$ such that $f(z_0)=0$.</p>
+    <div class="fragment box definition">
+      <span class="box-title">Definition 14.1 (order of a zero)</span>
+      <p>A zero has <em>order $n$</em> if not only $f$ but also the derivatives $f', f'',\ldots, f^{(n-1)}$ are all zero at $z=z_0$, but $f^{(n)}(z_0)\neq 0$.</p>
     </div>
- </div>
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <!-- ################################################### -->
- <script src="reveal.js/lib/js/head.min.js"></script>
- <script src="reveal.js/js/reveal.js"></script>
- <script>
- // Full list of configuration options available here:
- // https://github.com/hakimel/reveal.js#configuration
-        Reveal.initialize({
-          // width: 960,
-          // height:700,
-          controls: true,
-          progress: true,
-          history: true,
-          center: true,
-          theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
-          // default/cube/page/concave/zoom/linear/fade/none
-          transition: Reveal.getQueryHash().transition || 'slide',
+    <p class="fragment">A first-order zero is called a <em>simple zero</em>. For a second-order zero,</p>
+    <div class="fragment">\[ f(z_0) = f'(z_0) = 0\quad \text{but}\quad f''(z_0)\neq 0, \quad\text{and so on.} \]</div>
+  </section>
 
-          //// Optional libraries used to extend on reveal.js
-          dependencies: [
-            // { src: 'reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
-            // { src: 'reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
-            { src: 'reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; }},
-            { src: 'reveal.js/plugin/math/math.js', async: true }
-          ]
-        });
-        Reveal.configure({
-          keyboard: {
-            32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding) document.body.style.cursor = 'none';
-          }
-        });
-        </script>
-		<!-- ################################################### -->
-        <!-- ################################################### -->
+  <!-- NEW: factor test -->
+  <section>
+    <h3>A quicker test: factor it out</h3>
+    <div class="box key">
+      <span class="box-title">Equivalent form</span>
+      <p>$z_0$ is a zero of order $n$ exactly when</p>
+      \[ f(z) = (z-z_0)^n\,g(z) \qquad\text{with } g \text{ analytic and } g(z_0)\neq0 \]
+    </div>
+    <p class="fragment"><strong>Why:</strong> this is the Taylor series of $f$ about $z_0$ starting at the $(z-z_0)^n$ term, since the first $n$ coefficients $f^{(k)}(z_0)/k!$ vanish.</p>
+    <div class="fragment box example">
+      <span class="box-title">Example</span>
+      <p>$(1-z^4)^2 = \big((1-z)(1+z)(1-iz)(1+iz)\big)^2$: each of $\pm1$, $\pm i$ appears <strong>squared</strong>, so each is a zero of order 2, with no differentiation needed.</p>
+    </div>
+    <aside class="notes">New slide. Taylor series in C are covered properly in Lecture 18; here the real-variable picture is enough.</aside>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 14.1</span>
+      <p>The function $1+z^2$ has simple zeros at $\pm i$.</p>
+    </div>
+    <div class="fragment">
+      <p>The function $f(z) = \left(1-z^4\right)^2$ has second-order zeros at $\pm 1$ and $\pm i$. For example,</p>
+      \[ f'(i) = \left. -8z^3(1-z^4)\right|_{z=i} = 0 \qquad\text{but}\qquad f''(i) = \left. 8z^2(7z^4-3)\right|_{z=i} = -32 \neq 0 \]
+    </div>
+    <div class="fragment">
+      <p>The function $e^{z}$ has <em>no</em> zeros: $|e^z| = |e^x e^{iy}| = e^x > 0$.</p>
+    </div>
+    <p class="fragment">The function $\sin z$ has simple zeros at $0, \pm\pi, \pm 2\pi,\ldots$, whilst $\sin^2 z$ has second-order zeros at the same points.</p>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 14.2</span>
+      <p>Consider the function $f(z) = \sin^2 z$.</p>
+    </div>
+    <div class="fragment">
+      <p>Differentiating gives</p>
+      \[ f'(z) = 2\sin z\cos z, \qquad f''(z) = 2\left(\cos^2 z-\sin^2 z\right) \]
+    </div>
+    <div class="fragment">
+      <p>Since $\sin(n\pi)=0$,</p>
+      \[ f(n\pi) = f'(n\pi) = 0, \qquad n\in\mathbb{Z} \]
+    </div>
+    <div class="fragment">
+      <p>Also $f''(n\pi) = 2\cos^2(n\pi) = 2 \neq 0$, so each $n\pi$ is a</p>
+      \[ \answer{\text{second-order zero of } \sin^2 z} \]
+      <p class="small muted">Factor test: $\sin z = (z-n\pi)g(z)$ with $g(n\pi)=\cos(n\pi)=\pm1\neq0$, so squaring gives order 2 at once.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>What is the order of the zero of $f(z) = z\sin z$ at $z=0$?</p>
+    <ol class="choices">
+      <li>1</li>
+      <li>2</li>
+      <li>3</li>
+      <li>$z=0$ is not a zero</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: B.</strong> $z\sin z = z\cdot z\left(1-\dfrac{z^2}{3!}+\cdots\right) = z^2 g(z)$ with $g(0)=1\neq0$.</p>
+    <p class="muted">Or by derivatives: $f'(z) = \sin z + z\cos z$ and $f''(z) = 2\cos z - z\sin z$, so $f(0)=f'(0)=0$ and $f''(0)=2$.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 14</h2>
+  <ul class="agenda">
+    <li class="done">Zeros</li>
+    <li class="current">Singularities: poles, removable and essential</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Singularities (vertical stack) -->
+<section>
+  <section>
+    <h3>Singularities</h3>
+    <p>Before moving on to complex integration we need to consider the <span class="accent">singularities</span> of complex functions: points where $f$ fails to be analytic.</p>
+    <p>Recall that $f$ is analytic at $z_0$ if it is differentiable at every point of some neighbourhood of $z_0$.</p>
+    <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="fragment box definition">
+        <span class="box-title">Definition 14.2 (neighbourhood)</span>
+        <p>A <em>neighbourhood</em> (or $\epsilon$-neighbourhood) of $z_0$ is a disc $|z-z_0|<\epsilon$ for some small $\epsilon>0$.</p>
+        <p class="small">Removing the centre gives a <em>deleted</em> neighbourhood, $0<|z-z_0|<\epsilon$.</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L14-neighbourhood.svg" style="height:250px;width:auto;max-width:100%"
+             alt="Left: a shaded disc of radius epsilon about z0, centre included. Right: the same disc with the centre point removed, a deleted neighbourhood.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 14.3</span>
+      <p>Show that $f(z)= u+iv = x^2-iy^2$ is nowhere analytic in the complex plane.</p>
+    </div>
+    <div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+      <div>
+        <div class="fragment">
+          <span class="solution-label">Solution</span>
+          <p>Here $u=x^2$, $v=-y^2$. The CR equations give</p>
+          \[ u_x=v_y \implies 2x=-2y, \qquad v_x=-u_y \implies 0=0 \]
         </div>
-        </div>
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
-        <!-- ################################################### -->
+        <p class="fragment">So $f$ is differentiable only at points on the line $y=-x$.</p>
+        <p class="fragment">But to be analytic at $z_0$, $f'$ must exist at <strong>every</strong> point of some neighbourhood of $z_0$.
+        Any disc about a point on the line contains points off it, where $f'$ does not exist.
+        So $f$ is <strong>analytic nowhere</strong>.</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L14-line.svg" style="height:330px;width:auto;max-width:100%"
+             alt="The line y equals minus x, with a disc about a point z0 on it. The disc contains a point off the line, marked with a cross, where f prime fails to exist.">
+      </figure>
+    </div>
+    <aside class="notes">Compare |z|^2 in Lecture 12: differentiable at one point only, so again analytic nowhere.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Poles (vertical stack) -->
+<section>
+  <section>
+    <h3>Poles</h3>
+    <p>Consider the function</p>
+    \[ f(z) = \frac{2z+1}{z^2+3z+2} = \frac{2z+1}{(z+1)(z+2)} \]
+    <p>It is <em>not</em> defined at $z=-1$ and $z=-2$, so in particular it is <span class="accent">not analytic</span> at these points.</p>
+    <div class="fragment box definition">
+      <span class="box-title">Definition 14.3 (pole)</span>
+      <p>$f(z)$ has a <em>pole of order $n$</em> at $z_0$ if $z_0$ is a zero of order $n$ of the function $1/f(z)$.</p>
+    </div>
+    <p class="fragment">Equivalently, $z_0$ is a pole of order $n$ if $(z-z_0)^n f(z)$ is analytic at $z_0$ but $(z-z_0)^{n-1} f(z)$ is not.</p>
+    <p class="fragment small muted">A pole of order 1 is called a <em>simple pole</em>.</p>
+  </section>
+
+  <!-- NEW: the picture -->
+  <section>
+    <h3>Why "pole"?</h3>
+    <div class="cols">
+      <div>
+        <p>Plot $|f|$ as a height above the plane. Near a pole, $|f(z)|\to\infty$: the surface shoots up like a <strong>tent pole</strong>.</p>
+        <p class="fragment">The surface on the right is $\left|\dfrac{2z+1}{(z+1)(z+2)}\right|$ (cut off at height 12). It has spikes at $-1$ and $-2$ and touches zero at the zero $z=-\tfrac12$.</p>
+        <p class="fragment small"><span class="accent">Test:</span> a pole is a point where $|f(z)|\to\infty$ as $z\to z_0$, from every direction.</p>
+      </div>
+      <figure>
+        <img src="figures/svg/L14-poles.svg" style="height:400px;width:auto;max-width:100%"
+             alt="A surface plot of the modulus of f over the plane, with two tall spikes at x = -1 and x = -2 and a dip to zero at x = -1/2.">
+      </figure>
+    </div>
+    <aside class="notes">New slide. The German "Pol" was used in this sense by Briot and Bouquet (1850s); "tent pole" is the usual mental picture.</aside>
+  </section>
+
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 14.3(b)</span>
+      <p>Find the order of the poles of $f(z) = \dfrac{2z+1}{(z+1)(z+2)}$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>We could find the order of the zeros of $F(z)=1/f(z) = \dfrac{(z+1)(z+2)}{2z+1}$, which vanishes at $-1$ and $-2$. Alternatively, use the second form:</p>
+    </div>
+    <div class="fragment">
+      \[ (z+1)^1f(z) = \frac{2z+1}{z+2} \quad\text{is analytic at } z=-1, \]
+      \[ (z+1)^0f(z) = \frac{2z+1}{(z+1)(z+2)} \quad\text{is not.} \]
+    </div>
+    <p class="fragment">So $z=-1$ is a $\ \answer{\text{simple pole (order 1)}}$. A similar analysis shows that $z=-2$ is also a simple pole.</p>
+    <aside class="notes">Renumbered: the original deck had two slides headed "Example 14.3".</aside>
+  </section>
+
+  <!-- NEW: quotient rule -->
+  <section>
+    <h3>Reading off the order of a pole</h3>
+    <div class="box key">
+      <span class="box-title">Quotient rule</span>
+      <p>If $f = \dfrac{g}{h}$ with $g, h$ analytic, $g(z_0)\neq 0$, and $h$ has a zero of order $n$ at $z_0$, then $f$ has a pole of order $n$ at $z_0$.</p>
+    </div>
+    <div class="fragment box check">
+      <span class="box-title">But cancel first!</span>
+      <p>If $g(z_0)=0$ too, common factors cancel and the order drops, possibly to nothing:</p>
+      \[ \frac{z^2-1}{z-1} = z+1 \quad (z\neq1) \]
+      <p>has no pole at $z=1$ at all. This is a <em>removable</em> singularity: see the next slide.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 2 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>What kind of singularity does $f(z) = \dfrac{z}{z^2(z-1)}$ have at $z=0$?</p>
+    <ol class="choices">
+      <li>a pole of order 2</li>
+      <li>a simple pole</li>
+      <li>a removable singularity</li>
+      <li>none: $f$ is analytic at $0$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: B.</strong> Cancel first: $f(z) = \dfrac{1}{z(z-1)}$, and $z f(z) = \dfrac{1}{z-1}$ is analytic at $0$. (There is another simple pole at $z=1$.)</p>
+    <p class="muted">A counts the $z^2$ without cancelling. D ignores that $f(0)$ is not even defined.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Removable -->
+<section class="dense">
+  <h3>Removable singularities</h3>
+  <div class="box definition">
+    <span class="box-title">Definition 14.4 (removable)</span>
+    <p>If $f(z)$ is not defined at $z_0$ then $f$ is not analytic there. However, if $f$ is analytic at every point of a <strong>deleted</strong> neighbourhood $0<|z-z_0|<\epsilon$ and</p>
+    \[ \lim_{z\to z_0} f(z) \]
+    <p>exists, then $z_0$ is a <em>removable singularity</em>.</p>
+  </div>
+  <div class="fragment box example">
+    <span class="box-title">Example 14.4</span>
+    <p>The function $f(z) = \dfrac{\sin z}{z}$ has a removable singularity at $z_0=0$: $f$ exists for all $z\neq 0$ and</p>
+    \[ \lim_{z\to 0} \frac{\sin z}{z} = \lim_{z\to 0}\frac{1}{z}\left(z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots\right) = \lim_{z\to 0}\left(1-\frac{z^2}{3!}+\cdots\right) = 1 \]
+  </div>
+  <p class="fragment small"><span class="accent">"Removable"</span> because defining $f(0)=1$ removes it: the new function is analytic at $0$. Near a removable singularity $|f|$ stays bounded, unlike near a pole.</p>
+  <aside class="notes">Def 14.4 now says "deleted neighbourhood": f is not defined at z0 itself.</aside>
+</section>
+
+<!-- ===================================================== NEW: quick check 3 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (1 minute)</span>
+    <p>Classify the singularity of $f(z) = \dfrac{e^z-1}{z}$ at $z=0$.</p>
+    <ol class="choices">
+      <li>simple pole</li>
+      <li>removable, with $f(0)=0$</li>
+      <li>removable, with $f(0)=1$</li>
+      <li>pole of order 2</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: C.</strong> $\dfrac{e^z-1}{z} = \dfrac{1}{z}\left(z+\dfrac{z^2}{2!}+\cdots\right) = 1+\dfrac{z}{2!}+\cdots\to1$.</p>
+    <p class="muted">A ignores that the numerator also vanishes at $0$; this is the "cancel first" warning again.</p>
+  </div>
+</section>
+
+<!-- ===================================================== Essential (vertical stack) -->
+<section>
+  <section class="dense">
+    <h3>Isolated singularities</h3>
+    <p>Both kinds of singularity so far (poles and removable) are <em>isolated singularities</em>.</p>
+    <div class="box definition">
+      <span class="box-title">Definition 14.5 (isolated)</span>
+      <p>$z_0$ is an <em>isolated singularity</em> if a deleted $\epsilon$-neighbourhood $0<|z-z_0|<\epsilon$ can be drawn containing no other singular points.</p>
+    </div>
+    <div class="cols" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+      <div class="fragment box example">
+        <span class="box-title">Example 14.5</span>
+        <p>$f(z) = \dfrac{3z+2}{(z-i)(z+2)^2}$ has poles at $z=i$ (order 1) and $z=-2$ (order 2).</p>
+        <p>These singularities are clearly isolated: a small disc about each contains no other.</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L14-isolated.svg" style="height:230px;width:auto;max-width:100%"
+             alt="Two crosses marking poles at i and at -2, each surrounded by a small dashed disc containing no other singularity.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <div class="box definition">
+      <span class="box-title">Definition 14.6 (essential)</span>
+      <p>If a singular point cannot be isolated, it is called an <em>essential singularity</em>.</p>
+    </div>
+    <div class="fragment box example">
+      <span class="box-title">Example 14.6</span>
+      <p>Show that $f(z) = \dfrac{1}{\sin\left(1/z\right)}$ has an essential singularity at $z=0$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>$f$ has isolated singularities wherever the denominator vanishes,</p>
+      \[ \sin\left(1/z\right) = 0 \implies \frac1z = n\pi \implies z_n = \frac{1}{n\pi}, \quad n\in\mathbb{Z}\setminus\{0\}, \]
+      <p>and a further singularity at $z=0$, where $1/z$ is undefined.</p>
+    </div>
+    <p class="fragment">Each $z_n$ can be enclosed in a disc containing no other singularity: take $\epsilon = \frac{1}{2}|z_n-z_{n+1}| = \dfrac{1}{2\pi n(n+1)}$.</p>
+  </section>
+
+  <section class="dense">
+    <h3>Example 14.6 (ctd)</h3>
+    <p>To see that $z=0$ is an <em>essential singularity</em>, try to choose $\epsilon$ so that the disc $D_\epsilon$ centred at $0$ contains no singularities other than $0$.</p>
+    <figure>
+      <img src="figures/svg/L14-nonisolated.svg" style="height:230px;width:auto;max-width:100%"
+           alt="The singular points 1 over n pi on the real axis, crowding towards 0 from both sides. A small disc about 0 still contains infinitely many of them.">
+    </figure>
+    <div class="fragment">
+      <p>Whatever $\epsilon$ we choose, we can take $m$ large enough that $z_m = \dfrac{1}{m\pi}$ lies in $D_\epsilon$, and then so does every $z_n$ with $n>m$:
+      infinitely many singularities in every disc.</p>
+    </div>
+    <p class="fragment accent">So we cannot isolate $z=0$, and it is an essential singularity.</p>
+  </section>
+
+  <!-- NEW: forward note (module leader's request) -->
+  <section>
+    <h3>Looking ahead: Lecture 18</h3>
+    <div class="box key">
+      <span class="box-title">A sharper classification is coming</span>
+      <p>In Lecture 18 we meet <strong>Laurent series</strong>: power series that may contain negative powers $(z-z_0)^{-k}$.
+      They classify isolated singularities by how many negative powers appear: none, finitely many, or infinitely many.</p>
+      <p class="fragment">In that setting the word "essential" is used for an <strong>isolated</strong> singularity with infinitely many negative powers, such as
+      \[ e^{1/z} = 1 + \frac1z + \frac{1}{2!\,z^2} + \cdots \quad\text{at } z=0, \]
+      and a point like $z=0$ in Example 14.6 is called a <em>non-isolated</em> singularity.</p>
+    </div>
+    <p class="fragment small muted">For now, the definition on these slides is the one you need. We will revisit it when the tools are in place.</p>
+    <aside class="notes">Added at the module leader's request (2026-12-11): Def 14.6 is kept because Laurent series have not yet been introduced. This slide flags the change of usage in AC2L8.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: classification table -->
+<section>
+  <h3>Summary: zeros and singularities at $z_0$</h3>
+  <table class="compare">
+    <thead><tr><th>Type</th><th>Test</th><th>Behaviour of $|f|$ near $z_0$</th><th>Example at $0$</th></tr></thead>
+    <tbody>
+      <tr><td>zero of order $n$</td><td>$f = (z-z_0)^n g$, $g(z_0)\neq0$</td><td>$\to 0$</td><td>$z^2$, $\ \sin^2 z$</td></tr>
+      <tr><td>removable</td><td>$\lim_{z\to z_0} f$ exists</td><td>bounded</td><td>$\dfrac{\sin z}{z}$</td></tr>
+      <tr><td>pole of order $n$</td><td>$1/f$ has a zero of order $n$</td><td>$\to\infty$</td><td>$\dfrac{1}{z^n}$</td></tr>
+      <tr><td>essential (Def 14.6)</td><td>cannot be isolated</td><td>no single pattern</td><td>$\dfrac{1}{\sin(1/z)}$</td></tr>
+    </tbody>
+  </table>
+  <p class="fragment small"><span class="accent">Order of work:</span> factorise, cancel common factors, then read off the orders. Zeros of the denominator that survive cancelling are poles.</p>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Reading the pole order from the denominator <strong>before</strong> cancelling common factors.</li>
+        <li>Calling every zero of the denominator a pole: if the numerator vanishes there too it may be removable.</li>
+        <li>Stopping at $f'(z_0)=0$: keep differentiating until a derivative is non-zero.</li>
+        <li>Forgetting complex zeros: $1+z^2$ has zeros at $\pm i$, even though $1+x^2$ has none.</li>
+        <li>Saying $f$ is analytic at a point where it is only differentiable (Example 14.3).</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>A zero of order $n$ of $h$ that is a zero of order $m$ of $g$ gives, for $g/h$: a pole of order $n-m$ if $n>m$, otherwise removable.</li>
+        <li>Near a pole $|f|\to\infty$; near a removable singularity $|f|$ stays bounded.</li>
+        <li>Squaring a function doubles the order of each zero (and each pole).</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">The last sanity check is the result of Sheet 4 Q3, stated without proof; do not prove it here.</aside>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 14 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Zeros</li>
+        <li>Singularities: poles, removable and essential</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to determine the zeros of a complex valued function and determine their order</li>
+        <li>be able to detect and classify singularities of complex valued functions</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 4 (Term 2), Q1–Q3 · Read: Notes Part II §3</p>
+  <aside class="notes">Title fixed (was "Lecture 13 Review"); lead-in fixed; the two items are unchanged.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
-
-
-
-
-
-

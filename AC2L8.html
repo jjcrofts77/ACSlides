@@ -1,523 +1,471 @@
 <!DOCTYPE html>
-<html>
+<!--
+  Restyled Lecture 18 (Term 2, Lecture 8: Laurent series), December 2026.
+  Same format as the Term 1 decks. New teaching material is marked NEW. Original backed up; also in Dropbox version history.
+  History slide: Pierre Alphonse Laurent, with Weierstrass's earlier proof (MacTutor, December 2026).
+  Portrait: figures/Laurent.jpeg, Wikimedia Commons, public domain (before 1854).
+  Also fixes: the original called Reveal.initialize twice and used KaTeX; now MathJax 3 like the other decks.
+  Essential singularities: the module leader keeps L14's definition; this deck uses the Laurent classification and refers back to
+  L14's "Looking ahead" slide (decision 2026-12-11).
+
+  Corrections (please check):
+    1. Theorem 18.1 now gives 0 <= r1 and the coefficient formulas in the box; "like a TS plus some other stuff" -> analytic part + principal part.
+    2. Ex 18.1: the circle C is |z| = r with 0 < r < 1 (stated; the original relied on a picture).
+    3. Classification: stated for an *isolated* singularity, using the Laurent series valid in 0 < |z - z0| < r.
+    4. Ex 18.5: "(a)" expansion "... - z^3/125 ..." missing "+"; the region (b) is 5 < |z| (< infinity).
+    5. Review lead-in "should be / be able" -> "should / be able"; item unchanged. Spelling: "altogether" -> "all together".
+  Overlap: Sheet 6 Q2(c) (1/(z+3), |z| > 3) is Ex 18.5(b) with 5 -> 3; flagged in the notes.
+  Quick checks avoid Sheet 6.
+-->
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title></title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta
-    name="apple-mobile-web-app-status-bar-style"
-    content="black-translucent" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="reveal.js/css/reveal.css"/>
-  <link rel="stylesheet" href="reveal.js/css/theme/simple.css" id="theme">
-  <link rel="stylesheet" href="main.css">
+  <title>Advanced Calculus, Lecture 18: Laurent series</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
 </head>
 <body>
+<div class="reveal">
+<div class="slides">
 
- <div class="reveal">
-    <div class="slides">
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<!-- ################################################### -->
-	<section>
-		<h1>Advanced Calculus</h1>
-		<h2>Lecture 18</h2>
-		<p style="font-size:48px; color: #00FF00">Jonathan Crofts</p>        
-		<p style="color: #00FF00">Nottingham Trent University</p>
-    </section>
-	  
-	<!-- ################################################### -->
-    <!-- ################################################### -->				
-	<section align="left">
-		<h1>Advanced Calculus L18</h1>
-		<br>
-		<ul>
-			<span style="color: #00FF00"> 					
-			<li>Laurent series</li>
-			</span>		
-			<br>			
-			<li>Laurent series and singularities</li>
-			<br>
-			<li>Examples</li>													
-		</ul>
-	</section>	
-			
-			
-					
-	<section>			
-		<section  align="left">						
-			<h3>Laurent series</h3>					
-			<p> <em>Laurent series</em> generalise Taylor series so as to allow us to expand a function in powers of
-			$z-z_0$ even when the function $f(z)$ is singular at $z_0$</p>
-			
-			<p style="color:#00FF00" class="fragment fade-in">Importantly, we can use Laurent series to classify singularities and they are also useful in
-			integration</p>			
-			
-			<p class="fragment fade-in">Hopefully, this sufficiently motivates the following theorem ...</p>
-		</section>	
-				
-		<section  align="left">						
-			<textBox touch-action="none" >
-			<boxTitle>
-			<h3>Theorem 18.1 &emsp;(Laurent's Theorem)</h3>
-			</boxTitle>			
-			<p>Let $f(z)$ be analytic within the annular region $\displaystyle r_1 < |z-z_0|< r_2$ then $f(z)$ can be represented as a <em>Laurent series</em></p>
-			\[
-			\begin{align*}
-			f(z) &=\sum_{n=0}^\infty a_n(z-z_0)^n+\sum_{n=1}^\infty \frac{b_n}{(z-z_0)^n}\\
-			&=a_0+a_1(z-z_0)+a_2(z-z_0)^2+\cdots\\
-			&\cdots + \frac{b_1}{z-z_0}+\frac{b_2}{(z-z_0)^2}+\cdots
-			\end{align*}
-			\]
-			<p></p>
-			</textBox>
-			<br>
-			<span class="fragment fade-in">
-			<h3>Note</h3>
-			<p>$\bullet ~$ This is like a TS plus some other stuff...</p>
-			</span>
-			<p class="fragment fade-in">$\bullet ~$ We shall see that this is a generalisation of TS in a way that will become clear later on</p>
-		</section>	
-				
-		<section  align="left">						
-			<h3>Note</h3>
-			<p>The coefficients of the LS</p>
-			\[
-			 f(z) =\sum_{n=0}^\infty a_n(z-z_0)^n+\sum_{n=1}^\infty \frac{b_n}{(z-z_0)^n}
-			\]
-			
-			<p>can be computed via the integrals</p>
-			\[
-			\color{#00FF00}{\boxed{\color{white}{
-			 a_n = \frac{1}{2\pi i}\oint_\mathcal{C}\frac{f(z)}{(z-z_0)^{n+1}}\mathrm{d}z\qquad b_n = \frac{1}{2\pi i}\oint_\mathcal{C}f(z)(z-z_0)^{n-1}\mathrm{d}z}}}
-			\]
-			<p>Here $\mathcal{C}$ is a simple closed path lying in the annulus and encircling $z_0$</p>			
-			
-			<p class="fragment fade-in" style="color:#00FF00">Ordinarily we will not use the integrals given above to determine the LS coefficients, instead using known TS, binomial theorem <em>etc.</em></p>
-		</section>	
-											
-	</section>
-			
-	<section>
-		<section  align="left">						
-			<h3>Example 18.1</h3> 
-			<p>Calculate the Laurent series of $\displaystyle f(z) = \frac{1}{z(z-1)}$ around $z_0=0$ via direct integration</p>
-					
-			
-			<h3>Solution</h3>
-			<span  class="fragment fade-in">
-			<p>The function $f$ has singularities at $z=0, 1$ therefore the LS at $z_0=0$ will converge on the annulus given by</p>
-			\[
-			 0<|z|<1
-			\]
-			</span>
-			
-			<span class="fragment fade-in">
-			<p style="color:#00FF00">See the figure</p>
-			<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:350px;left:650px"				
-				height="200"		
-				src="figures/Ex18p1.png">
-			</span>
-		</section>	
-				
-		<section  align="left">						
-		<p>Here</p>
-		\[
-		a_n = \frac{1}{2\pi i}\oint_\mathcal{C}\frac{f(z)}{(z-z_0)^{n+1}}\mathrm{d}z 
-		\]
-		<p>where $f(z)=1/z(z-1)$ and $z_0=0$</p>
-		
-		<span class="fragment fade-in">
-		<p> And so </p>
-		\[
-		 \begin{align*}
-		  a_n &= \frac{1}{2\pi i}\oint_\mathcal{C}\frac{1}{z^{n+2}(z-1)}\mathrm{d}z\\
-		  &= \frac{1}{2\pi i}\int_0^{2\pi}\frac{1}{r^{n+2}e^{i(n+2)\theta}}\cdot\frac{1}{re^{i\theta}-1}ire^{i\theta}\mathrm{d}\theta\\
-		  &= -\frac{1}{2\pi r^{n+1}}\int_0^{2\pi}\frac{1}{e^{i(n+1)\theta}}\cdot\frac{1}{1-re^{i\theta}}\mathrm{d}\theta
-		 \end{align*}
-		\]
-		</span>
-		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:150px;left:700px"				
-				height="200"		
-				class="fragment fade-in"
-				src="figures/Ex18p1Explanation.png">
-		
-		
-		</section>	
-				
-		<section  align="left">		
-		
-		<p>$\displaystyle
-		 \color{#00FF00}{\boxed{\color{white}{
-		 a_n = -\frac{1}{2\pi r^{n+1}}\int_0^{2\pi}\frac{1}{e^{i(n+1)\theta}}\cdot\frac{1}{1-re^{i\theta}}\mathrm{d}\theta}}}
-		$</p>
-		<br>
-		<span class="fragment fade-in">
-		<p>Now, since $\displaystyle |re^{i\theta}|<1$ (since $r<1$) we can expand </p>
-		
-		\[
-		 \left(1-re^{i\theta}\right)^{-1} = \sum_{m=0}^\infty \left(re^{i\theta}\right)^m = \sum_{m=0}^\infty r^me^{im\theta}
-		\]
-		</span>
-		
-		<span class="fragment fade-in">
-		<p>Substituting this into our expression for $a_n$ gives</p>
-		
-		\[
-		 \begin{align*}
-		 a_n &=-\frac{1}{2\pi r^{n+1}}\int_0^{2\pi}e^{-i(n+1)\theta}\sum_{m=0}^\infty r^me^{im\theta}\mathrm{d}\theta\\ 
-		 &= -\frac{1}{2\pi r^{n+1}}\sum_{m=0}^\infty r^m\int_0^{2\pi} e^{i(m-n-1)\theta}\mathrm{d}\theta
-		 \end{align*}
-		\]
-		</span>
-		</section>	
-		
-		<section  align="left">						
-		<p>To obtain the result we note that the integral</p>
-		
-		\[
-		 \int_0^{2\pi} e^{i(m-n-1)\theta}\mathrm{d}\theta = \begin{cases}2\pi&m-n-1=0\\0&\text{otherwise}\end{cases}
-		\]
-		
-		<span class="fragment fade-in">
-		<p>And so all the terms in the sum are zero except when $m=n+1$ thus</p>
-		
-		\[
-		\begin{align*}
-		 a_n &=-\frac{1}{2\pi r^{n+1}}\sum_{m=0}^\infty r^m\int_0^{2\pi} e^{i(m-n-1)\theta}\mathrm{d}\theta\\
-		 &= -\frac{1}{2\pi r^{n+1}}r^{n+1}\int_0^{2\pi}\mathrm{d}\theta = \color{#00FF00}{\boxed{\color{white}{-1}}} 
-		\end{align*}
-		\]
-		</span>
-		<p class="fragment fade-in">Next for the $b_n$...</p>
-		
-		</section>	
-		
-		<section  align="left">						
-		 <p>We compute the $b_n$ in much the same way</p>
-		 
-		 \[
-		 \begin{align*}
-		 b_n &= \frac{1}{2\pi i}\oint_\mathcal{C}f(z)(z-z_0)^{n-1}\mathrm{d}z, n=1,2,\ldots\\
-		 &= \frac{1}{2\pi i}\oint_\mathcal{C} \frac{z^{n-1}}{z(z-1)}\mathrm{d}z\\
-		 &= -\frac{1}{2\pi}\int_0^{2\pi} \frac{r^{n-1}e^{i(n-1)\theta}}{1-re^{i\theta}}\mathrm{d}\theta\\
-		 &= -\frac{ r^{n-1}}{2\pi}\sum_{m=0}^\infty r^m\int_0^{2\pi}e^{i(m+n-1)\theta}\mathrm{d}\theta
-		 \end{align*}
-		 \]
-		 
-		 <span class="fragment fade-in">
-		 <p>Now the last integral is such that</p>
-		 \[
-		 \int_0^{2\pi}e^{i(m+n-1)\theta}\mathrm{d}\theta = \begin{cases}2\pi &m=1-n\\0&\text{otherwise}\end{cases}
-		 \]		 
-		 </span>
-		 
-		 <p class="fragment fade-in">$\implies b_{1}=-1$, otherwise $b_n=0$</p>
-		 
-		</section>
-		
-		<section  align="left">						
-		<p>Putting this altogether we have that</p>
-		\[
-		\begin{align*}
-		 f(z) &= \frac{1}{z(z-1)} = \sum_{n=0}^\infty a_n(z-z_0)^n +\sum_{1}^\infty \frac{b_n}{(z-z_0)^n}\\
-		 &= -\frac{1}{z}-\sum_{n=0}^\infty z^n
-		 \end{align*}
-		\]
-		<p>since $a_n=-1~ \forall n$ and $b_1=-1$ and $b_n=0, n>1$</p> 
-		
-		<p class="fragment fade-in"> The series converges for $0<|z|<1$</p>
-		
-		<p style="color:#00FF00" class="fragment fade-in">Fortunately, in practice we can often compute the Laurent series without resorting to integration<p>
-		</section>		
-		
-				
-	</section>
-			
-	<!-- ################################################### -->
-    <!-- ################################################### -->		
-	<section align="left">
-		<h1>Advanced Calculus L18</h1>
-		<br>
-		<ul>			
-			<li>Laurent series</li>			
-			<br>			
-			<span style="color: #00FF00"> 					
-			<li>Laurent series and singularities</li></span>		
-			<br>
-			<li>Examples</li>													
-		</ul>
-	</section>	
-			
-	<section  align="left">		
-		<h3>Laurent series and singularities</h3>			
-		<p>In general, the Laurent series about a (possibly singular) point $z_0$ is</p>
-		\[
-		f(z) = \sum_{n=0}^\infty a_n(z-z_0)^n+\sum_{n=1}^\infty \frac{b_n}{(z-z_0)^n} = \sum_{-\infty}^\infty d_n(z-z_0)^n
-		\]
-		<p>From the above series we can deduce the following:</p>
-		
-		<p class="fragment fade-in"> 1. If $z_0$ is <em>non-singular</em> or a <em>removable singularity</em> of $f(z)$ then $b_n=0,~\forall n$ (<em>i.e.</em> the LS is a TS)</p>
-		
-		<p class="fragment fade-in">2. If $z_0$ is an <em>order-$m$ pole</em> of $f(z)$ then its LS takes the form $\displaystyle \sum_{-m}^\infty d_n(z-z_0)^n$ <em>i.e.</em> its LS contains finitely
-		many negative power terms</p>
-		
-		<p class="fragment fade-in">3. If $z_0$ is an <em>essential singularity</em> of $f(z)$ then its LS has infinitely many negative power terms</p>
-		
-	</section>
-			
-	<section  align="left">						
-				
-		<h3>Example 18.2</h3> 
-		<p>Determine the nature of the singularity at $z_0=0$ of the function $\displaystyle f(z)=\frac{e^z}{z^3}$ using its LS</p>
-				
-				
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>The Taylor series of </p>
-			\[
-			 e^z = 1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\frac{z^4}{4!}+\cdots
-			\]
-		</span>
-		<span class="fragment fade-in">
-		<p>And so we can write</p>
-			\[
-			\begin{align*}
-			f(z) = \frac{e^z}{z^3} &= \frac{1}{z^3}\left(1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\frac{z^4}{4!}+\cdots\right)\\
-			&=\frac{1}{z^3}+\frac{1}{z^2}+\frac{1}{2z}+\frac{1}{6}+\frac{z}{24}+\cdots = \sum_{n=-3}^\infty d_nz^n
-			\end{align*}
-			\]
-		</span>
-		
-		<p style="color:#00FF00" class="fragment fade-in">Thus $z_0=0$ is an order 3 pole</p>
-				
-	</section>
-			
-	<section  align="left">						
-	
-		<h3>Example 18.3</h3> 
-		<p>Determine the nature of the singularity at $z_0=0$ of the function $\displaystyle f(z)=\frac{\sin(z)}{z}$ using its LS</p>
-				
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>The Taylor series of </p>
-			\[
-			 \sin{z} = z-\frac{z^3}{3!}+\frac{z^5}{5!}-\frac{z^7}{7!}+\cdots
-			\]
-		</span>
-		<span class="fragment fade-in">
-		<p>And so we can write</p>
-			\[
-			\begin{align*}
-			f(z) = \frac{\sin{z}}{z} &= \frac{1}{z}\left(z-\frac{z^3}{3!}+\frac{z^5}{5!}-\frac{z^7}{7!}+\cdots\right)\\
-			&=1-\frac{z^2}{3!}+\frac{z^4}{5!}-\cdots = \sum_{n=0}^\infty d_nz^n
-			\end{align*}
-			\]
-		</span>
-		
-		<p style="color:#00FF00" class="fragment fade-in">A Taylor series as we have no negative power terms <em>i.e.</em> removable singularity</p>
-					
-	</section>
-			
-	<section  align="left">						
-	
-		<h3>Example 18.4</h3>
-		<p>Determine the nature of the singularity at $z_0=0$ of the function $\displaystyle f(z)=\sin\left(\frac{1}{z}\right)$ using its LS</p>
-				
-				
-		<h3>Solution</h3>
-		<span class="fragment fade-in">
-		<p>The Taylor series of </p>
-			\[
-			 \sin{z} = z-\frac{z^3}{3!}+\frac{z^5}{5!}-\frac{z^7}{7!}+\cdots
-			\]
-		</span>
-		
-		<span class="fragment fade-in">
-		Therefore
-		\[
-		 \begin{align*}
-		 f(z)&=\sin\left(\frac{1}{z}\right)\\
-		 &= \frac{1}{z}-\frac{1}{3!z^3}+\frac{1}{5!z^5}-\cdots
-		 \end{align*}
-		\]
-		</span>
-		
-		<p style="color:#00FF00" class="fragment fade-in">It follows that $z_0=0$ is an essential singularity since its LS has infinitely many negative power terms</p>
-	</section>
-			
-	<!-- ################################################### -->
-    <!-- ################################################### -->		
-	<section align="left">
-		<h1>Advanced Calculus L18</h1>
-		<br>
-		<ul>			
-			<li>Laurent series</li>			
-			<br>			
-			
-			<li>Laurent series and singularities</li>
-			<br>
-			<span style="color: #00FF00"> 					
-			<li>Examples</li>						</span>									
-		</ul>
-	</section>	
-			
-	<section>
-			
-		<section  align="left">						
-				
-			<h3>Example 18.5</h3> 
-			<p>Find series expansions of $\displaystyle f(z)=\frac{1}{z+5}$ valid in the regions (a) $|z|<5$ and (b) $5<|z|<\infty $</p>
-				
-					
-			<h3>Solution</h3>
-			
-			<span class="fragment fade-in">
-			<p>(a) $|z|<5$</p>
-			<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:150px;left:500px"				
-				height="175"						
-				src="figures/Ex18p6TS.png">
-			</span>
-			
-			<p class="fragment fade-in"> $f=1/(z+5)$ is analytic within the region $|z|<5$ so we're computing a TS.</p>
-			
-			<span class="fragment fade-in">
-			 \[
-			  \begin{align*}
-			   f(z)=\frac{1}{z+5}&= \frac{1}{5}\frac{1}{1+z/5}\\
-			   &=\frac{1}{5}\left(1+\frac{z}{5}\right)^{-1} = \frac{1}{5}\left(1-\frac{z}{5}+\frac{z^2}{25}-\frac{z^3}{125}\cdots\right)\\
-			   &=\color{red}{\boxed{\color{white}{\frac{1}{5}-\frac{z}{25}+\frac{z^2}{125}-\frac{z^3}{625}\cdots}}}
-			  \end{align*}
-			 \]
-			</span>
-			
-			<p class="fragment fade-in">This series is valid for $\displaystyle \left|\frac{z}{5}\right|<1$ or $|z|<5$ as required</p>
-						
-					
-		</section>
-				
-		<section  align="left">						
-		<p>(b) $5<|z|<\infty$</p>
-		
-		<span class="fragment">		
-		<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;top:0px;left:500px"				
-				height="175"						
-				src="figures/Ex18p6LS.png">
-		<br><br>		
-		<p > Since the series converges in an annular region we are looking for a Laurent series</p>
-		</span>
-		
-		<span class="fragment">
-		<p> After some manipulation we can deploy the Binomial expansion as before:</p>
-		
-		\[
-		 \begin{align*}
-		 f(z) = \frac{1}{z+5} = \frac{1}{z}\cdot\frac{1}{1+5/z} &= \frac{1}{z}\left(1+\frac{5}{z}\right)^{-1}\\
-		 &=\frac{1}{z}\left(1-\frac{5}{z}+\frac{25}{z^2}-\frac{125}{z^3}+\cdots\right)\\
-		 &=\color{red}{\boxed{\color{white}{\frac{1}{z}-\frac{5}{z^2}+\frac{25}{z^3}-\frac{125}{z^4}+\cdots}}}
-		 \end{align*}
-		\]
-		</span>
-		
-		<p class="fragment fade-in">This series is valid for $\displaystyle \left|\frac{5}{z}\right|<1$ or $5<|z|<\infty$ as required</p>
-		</section>
-			
-	</section>
-			
-	<section>
-		<section  align="left">						
-				
-			<h3>Example 18.6</h3> 
-			<p>Find the LS expansion of $\displaystyle f(z)=\frac{1}{z}$ centred at $z_0=1$ valid in the annulus $1<|z-1|<\infty$</p>
-								
-			<h3>Solution</h3>
-		
-			<span class="fragment fade-in">
-			<p>We start by making the following change of variables: $h = z-1$, <em>i.e.</em></p>
-			\[
-			f(z) = \frac{1}{z} \to g(h) = \frac{1}{h+1}
-			\]
-			</span>
-			
-			<span class="fragment fade-in">
-			<p>In these new coordinates, we are expanding the function $g(h)$ about the origin as shown in the figure</p>
-						
-			<img style="margin:0px;padding:0px;border: 3px solid #00FF00;position:absolute;left:250px"				
-				height="175"					
-				src="figures/Ex18p7.png">
-			</span>		
-		
-		</section>
-	
-		<section  align="left">		
-			<p>Again, we can expand using the Binomial expansion</p>
-			<span class="fragment fade-in">
-			\[
-			 \begin{align*}
-			  g(h) &= \frac{1}{h}\left(1+\frac{1}{h}\right)^{-1}\\
-			  &= \frac{1}{h}\left(1-\frac{1}{h}+\frac{1}{h^2}-\frac{1}{h^3}+\cdots\right)\\
-			  &= \frac{1}{h}-\frac{1}{h^2}+\frac{1}{h^3}-\frac{1}{h^4}+\cdots
-			 \end{align*}
-			\]
-			</span>
-			<p class="fragment fade-in">This series is valid for $\displaystyle \left|\frac{1}{h}\right|<1$ or $1<|h|<\infty$</p>
-			
-			<span class="fragment fade-in">
-			<p>Transforming back to the original $z$ variable:</p>
-			\[
-			\color{red}{\boxed{\color{white}{
-			f(z) = \frac{1}{z-1}-\frac{1}{(z-1)^2}+\frac{1}{(z-1)^3}-\frac{1}{(z-1)^4}+\cdots}}}
-			\]
-			</span>
-			<p class="fragment fade-in">This series is valid for $1<|z-1|<\infty$ as required</p>
-		</section>
-		
-	</section>
-		
-	<section>
-		<h2 style="color:#00FF00">Lecture 18 Review</h2>
-		<br>				
-		<ul>						
-			<li>In this lecture we covered</li>
-			<ul>
-				<li>Laurent series</li>
-				<li>Laurent series and singularities</li>												
-			</ul><br>
-			<li>After this lecture you should be </li>
-			<ul>
-				<li>be able to compute the Laurent series of a complex-valued function using either known results from real analysis or via the Taylor series of a related function</li>						
-			</ul><br>					
-		</ul>			
-	</section>
-						
-		</div>
-	</div>
+<section class="title-slide">
+  <h1>Advanced Calculus</h1>
+  <p class="module-code">MATH20472</p>
+  <p class="lecture">Lecture 18: Laurent series</p>
+  <p class="who">Jonathan Crofts<br>Nottingham Trent University</p>
+  <aside class="notes">
+    The NEW slides (history, the recipe, "same function, different series", the link back to Lecture 14, quick checks, common mistakes)
+    can be skipped if time is short. Ex 18.1 (coefficients by integration) can be shown quickly: the point is that the shortcut gives the same answer.
+  </aside>
+</section>
 
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<!-- ===================================================== Agenda 1 -->
+<section class="agenda-slide">
+  <h2>Lecture 18</h2>
+  <ul class="agenda">
+    <li class="current">Laurent series</li>
+    <li>Laurent series and singularities</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Laurent series (vertical stack) -->
+<section>
+  <section>
+    <span class="notes-ref">Notes II §5.0.3</span>
+    <h3>Laurent series</h3>
+    <p><em>Laurent series</em> generalise Taylor series: they expand $f(z)$ in powers of $z-z_0$ even when $f$ is singular at $z_0$, by allowing <strong>negative</strong> powers.</p>
+    <p class="fragment accent">We will use them to classify singularities (Lecture 14) and to evaluate integrals (Lectures 19–20): recall from Lecture 16 that only the $1/(z-z_0)$ term survives integration round $z_0$.</p>
+    <p class="fragment">Example: $\dfrac{e^z}{z} = \dfrac{1}{z} + 1 + \dfrac{z}{2!} + \dfrac{z^2}{3!}+\cdots$ is not a Taylor series, because of the $1/z$ term.</p>
+  </section>
+
+  <section class="dense">
+    <div class="cols" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+      <div class="box theorem">
+        <span class="box-title">Theorem 18.1 (Laurent's theorem)</span>
+        <p>Let $f(z)$ be analytic in the annulus $r_1 < |z-z_0| < r_2$ (where $0\le r_1$). Then $f$ can be represented there by its <em>Laurent series</em></p>
+        \[ \begin{align*}
+          f(z) &=\sum_{n=0}^\infty a_n(z-z_0)^n+\sum_{n=1}^\infty \frac{b_n}{(z-z_0)^n}\\
+          &=\underbrace{a_0+a_1(z-z_0)+\cdots}_{\text{analytic part}} + \underbrace{\frac{b_1}{z-z_0}+\frac{b_2}{(z-z_0)^2}+\cdots}_{\text{principal part}}
+        \end{align*} \]
+      </div>
+      <figure>
+        <img src="figures/svg/L18-annulus.svg" style="height:300px;width:auto;max-width:100%"
+             alt="An annulus centred at z0 between radii r1 and r2, shaded, labelled f analytic here.">
+      </figure>
+    </div>
+    <ul>
+      <li class="fragment">If $f$ is analytic in the whole disc $|z-z_0| &lt; r_2$, every $b_n=0$ and we get the Taylor series back.</li>
+      <li class="fragment">The case $r_1=0$, the punctured disc $0<|z-z_0| &lt; r_2$, is the one used to study a singularity at $z_0$.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>The coefficients</h3>
+    <p>The coefficients of $\displaystyle f(z) =\sum_{n=0}^\infty a_n(z-z_0)^n+\sum_{n=1}^\infty \frac{b_n}{(z-z_0)^n}$ are given by</p>
+    \[ \answer{a_n = \frac{1}{2\pi i}\oint_\mathcal{C}\frac{f(z)}{(z-z_0)^{n+1}}\,\mathrm{d}z\qquad b_n = \frac{1}{2\pi i}\oint_\mathcal{C}f(z)(z-z_0)^{n-1}\,\mathrm{d}z} \]
+    <p>where $\mathcal{C}$ is a positively oriented simple closed path in the annulus, encircling $z_0$. The $a_n$ formula is the one from Lecture 17.</p>
+    <p class="fragment accent">In practice we rarely use these integrals. Instead we use known Taylor series, the binomial series, and so on.</p>
+    <p class="fragment small">The most important one: $\ b_1 = \dfrac{1}{2\pi i}\displaystyle\oint_\mathcal{C} f(z)\,\mathrm{d}z$. So knowing $b_1$ means knowing the integral. That is Lecture 19.</p>
+  </section>
+
+  <!-- NEW: history -->
+  <section class="dense">
+    <h3>Who was Laurent?</h3>
+    <div class="cols" style="grid-template-columns:minmax(0,1fr) 170px">
+      <ul class="timeline">
+        <li><b>1813</b> Pierre Alphonse Laurent born in Paris on 18 July.</li>
+        <li><b>1832</b> Graduates from the École Polytechnique among the best of his year; joins the army engineering corps and serves in Algeria.</li>
+        <li><b>c. 1840</b> Spends six years directing the enlargement of the port of Le Havre.</li>
+        <li><b>1843</b> Submits a memoir, containing the Laurent series, for the Academy's Grand Prix, after the deadline. Cauchy reports on it and recommends publication, but the Academy never publishes it.</li>
+        <li><b>1854</b> Dies in Paris aged 41, "probably as a consequence of overwork".</li>
+      </ul>
+      <figure>
+        <img src="figures/Laurent.jpeg" style="max-height:220px;margin:0"
+             alt="Portrait of Pierre Alphonse Laurent, a man with dark hair and a high collar.">
+        <figcaption class="small muted">Laurent (1813–1854)</figcaption>
+      </figure>
+    </div>
+    <p class="small"><strong>He was not first:</strong> Karl Weierstrass proved the theorem in 1841, but it was only published in his collected works in 1894. The name stuck with Laurent.</p>
+    <p class="small muted">Find out more:
+      <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Laurent_Pierre/" target="_blank" rel="noopener">MacTutor: Laurent</a> ·
+      <a href="https://en.wikipedia.org/wiki/Laurent_series" target="_blank" rel="noopener">Wikipedia: Laurent series</a></p>
+    <aside class="notes">Optional slide. Facts checked against MacTutor in December 2026. Portrait: Wikimedia Commons, public domain (artist unknown, before 1854).</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 18.1 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 18.1</span>
+      <p>Calculate the Laurent series of $\displaystyle f(z) = \frac{1}{z(z-1)}$ about $z_0=0$ by direct integration.</p>
+    </div>
+    <div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+      <div class="fragment">
+        <span class="solution-label">Solution</span>
+        <p>$f$ has singularities at $z=0$ and $z=1$, so the Laurent series about $z_0=0$ converges in the annulus</p>
+        \[ 0<|z|<1 \]
+        <p>For $\mathcal{C}$ we take the circle $|z|=r$, $0&lt;r&lt;1$: $\ z = re^{i\theta}$, $\theta\in[0,2\pi]$.</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L18-ex1.svg" style="height:300px;width:auto;max-width:100%"
+             alt="The punctured unit disc 0 &lt; |z| &lt; 1 shaded, with poles at 0 and 1 and the circle C: |z| = r inside, anticlockwise.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="dense">
+    <h3>Example 18.1 (ctd): the $a_n$</h3>
+    <p>With $f(z)=\dfrac{1}{z(z-1)}$ and $z_0=0$, and $\mathrm{d}z = ire^{i\theta}\,\mathrm{d}\theta$,</p>
+    \[ \begin{align*}
+      a_n &= \frac{1}{2\pi i}\oint_\mathcal{C}\frac{\mathrm{d}z}{z^{n+2}(z-1)}
+      = \frac{1}{2\pi i}\int_0^{2\pi}\frac{1}{r^{n+2}e^{i(n+2)\theta}}\cdot\frac{1}{re^{i\theta}-1}\,ire^{i\theta}\,\mathrm{d}\theta\\
+      &= -\frac{1}{2\pi r^{n+1}}\int_0^{2\pi}e^{-i(n+1)\theta}\cdot\frac{1}{1-re^{i\theta}}\,\mathrm{d}\theta
+    \end{align*} \]
+    <div class="fragment">
+      <p>Since $|re^{i\theta}|=r<1$, expand with the geometric series: $\ \left(1-re^{i\theta}\right)^{-1} = \displaystyle\sum_{m=0}^\infty r^me^{im\theta}$. Then</p>
+      \[ a_n = -\frac{1}{2\pi r^{n+1}}\sum_{m=0}^\infty r^m\int_0^{2\pi} e^{i(m-n-1)\theta}\,\mathrm{d}\theta \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 18.1 (ctd)</h3>
+    <p>The integral picks out a single term (Lecture 16):</p>
+    \[ \int_0^{2\pi} e^{i(m-n-1)\theta}\,\mathrm{d}\theta = \begin{cases}2\pi&m=n+1\\0&\text{otherwise}\end{cases} \]
+    <div class="fragment">
+      <p>so only $m=n+1$ survives:</p>
+      \[ a_n = -\frac{1}{2\pi r^{n+1}}\,r^{n+1}\cdot 2\pi = \answer{-1} \quad\text{for every } n\geq0 \]
+    </div>
+    <p class="fragment">Notice that $r$ cancels, as it must: the answer cannot depend on which circle we chose.</p>
+  </section>
+
+  <section>
+    <h3>Example 18.1 (ctd): the $b_n$</h3>
+    \[ \begin{align*}
+      b_n &= \frac{1}{2\pi i}\oint_\mathcal{C} \frac{z^{n-1}}{z(z-1)}\,\mathrm{d}z
+      = -\frac{1}{2\pi}\int_0^{2\pi} \frac{r^{n-1}e^{i(n-1)\theta}}{1-re^{i\theta}}\,\mathrm{d}\theta
+      = -\frac{r^{n-1}}{2\pi}\sum_{m=0}^\infty r^m\int_0^{2\pi}e^{i(m+n-1)\theta}\,\mathrm{d}\theta
+    \end{align*} \]
+    <div class="fragment">
+      <p>The integral is $2\pi$ only when $m+n-1=0$. As $m\geq0$ and $n\geq1$, that needs $m=0$, $n=1$. So</p>
+      \[ \answer{b_1=-1, \qquad b_n=0 \ \ (n\geq2)} \]
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 18.1 (ctd): all together</h3>
+    \[ f(z) = \frac{1}{z(z-1)} = -\frac{1}{z}-\sum_{n=0}^\infty z^n = -\frac{1}{z} - 1 - z - z^2 - \cdots, \qquad 0<|z|<1 \]
+    <div class="fragment box key">
+      <span class="box-title">The shortcut: the same answer in one line</span>
+      \[ \frac{1}{z(z-1)} = -\frac{1}{z}\cdot\frac{1}{1-z} = -\frac{1}{z}\left(1+z+z^2+\cdots\right) = -\frac{1}{z}-1-z-\cdots \]
+      <p>valid for $0<|z|<1$. In practice, we compute Laurent series this way.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Agenda 2 -->
+<section class="agenda-slide">
+  <h2>Lecture 18</h2>
+  <ul class="agenda">
+    <li class="done">Laurent series</li>
+    <li class="current">Laurent series and singularities</li>
+    <li>Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Classification (vertical stack) -->
+<section>
+  <section>
+    <h3>Laurent series and singularities</h3>
+    <p>Let $z_0$ be an <strong>isolated</strong> singularity, and take the Laurent series valid in a punctured disc $0<|z-z_0| &lt; r$:</p>
+    \[ f(z) = \sum_{n=0}^\infty a_n(z-z_0)^n+\sum_{n=1}^\infty \frac{b_n}{(z-z_0)^n} = \sum_{n=-\infty}^\infty d_n(z-z_0)^n \]
+    <table class="compare fragment">
+      <thead><tr><th>Principal part</th><th>Type of $z_0$</th><th>Example at $0$</th></tr></thead>
+      <tbody>
+        <tr><td>no negative powers (all $b_n=0$)</td><td>non-singular or <strong>removable</strong></td><td>$\dfrac{\sin z}{z}$</td></tr>
+        <tr><td>finitely many: lowest power $(z-z_0)^{-m}$</td><td><strong>pole of order $m$</strong></td><td>$\dfrac{e^z}{z^3}$</td></tr>
+        <tr><td>infinitely many negative powers</td><td><strong>essential singularity</strong></td><td>$\sin\dfrac1z$, $\ e^{1/z}$</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- NEW: link to L14 -->
+  <section>
+    <h3>Back to Lecture 14: the word "essential"</h3>
+    <div class="box key">
+      <span class="box-title">As promised in Lecture 14's "Looking ahead" slide</span>
+      <p>Now that we have Laurent series, <strong>essential singularity</strong> means an <em>isolated</em> singularity whose Laurent series has infinitely many negative powers, as in the table.</p>
+      <p>A point like $z=0$ for $\dfrac{1}{\sin(1/z)}$ (Example 14.6), which cannot be isolated, has no punctured disc free of singularities, so no Laurent series about it. It is called a <strong>non-isolated singularity</strong>.</p>
+    </div>
+    <p class="fragment small">Behaviour near the point is a useful check: $|f|$ stays bounded near a removable singularity, $|f|\to\infty$ at a pole, and near an essential singularity $f$ behaves wildly: $e^{1/z}\to\infty$ along the positive real axis but $\to0$ along the negative one.</p>
+    <aside class="notes">New slide, following the module leader's decision (2026-12-11) to keep L14's definition and reconcile it here.</aside>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 18.2-18.4 -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 18.2</span>
+      <p>Use its Laurent series to determine the nature of the singularity of $\displaystyle f(z)=\frac{e^z}{z^3}$ at $z_0=0$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Using the Taylor series of $e^z$,</p>
+      \[ \frac{e^z}{z^3} = \frac{1}{z^3}\left(1+z+\frac{z^2}{2!}+\frac{z^3}{3!}+\frac{z^4}{4!}+\cdots\right) = \frac{1}{z^3}+\frac{1}{z^2}+\frac{1}{2z}+\frac{1}{6}+\frac{z}{24}+\cdots \]
+    </div>
+    <p class="fragment">The lowest power is $z^{-3}$, so $z_0=0$ is a $\ \answer{\text{pole of order 3}}$</p>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 18.3</span>
+      <p>Use its Laurent series to determine the nature of the singularity of $\displaystyle f(z)=\frac{\sin z}{z}$ at $z_0=0$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      \[ \frac{\sin z}{z} = \frac{1}{z}\left(z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots\right) = 1-\frac{z^2}{3!}+\frac{z^4}{5!}-\cdots \]
+    </div>
+    <p class="fragment">There are no negative powers, so this is a Taylor series and $z_0=0$ is a $\ \answer{\text{removable singularity}}$ (as in Example 14.4).</p>
+  </section>
+
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 18.4</span>
+      <p>Use its Laurent series to determine the nature of the singularity of $\displaystyle f(z)=\sin\left(\frac{1}{z}\right)$ at $z_0=0$.</p>
+    </div>
+    <div class="fragment">
+      <span class="solution-label">Solution</span>
+      <p>Substitute $1/z$ into the Taylor series of $\sin$ (valid for all $z\neq0$):</p>
+      \[ \sin\left(\frac{1}{z}\right) = \frac{1}{z}-\frac{1}{3!\,z^3}+\frac{1}{5!\,z^5}-\cdots \]
+    </div>
+    <p class="fragment">Infinitely many negative powers, so $z_0=0$ is an $\ \answer{\text{essential singularity}}$</p>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 1 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>Classify the singularity at $z=0$ of $\displaystyle f(z) = \frac{\sin z}{z^4}$.</p>
+    <ol class="choices">
+      <li>pole of order 4</li>
+      <li>pole of order 3</li>
+      <li>removable</li>
+      <li>essential</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: B.</strong> $\dfrac{\sin z}{z^4} = \dfrac{1}{z^3} - \dfrac{1}{3!\,z} + \dfrac{z}{5!} - \cdots$: the lowest power is $z^{-3}$.</p>
+    <p class="muted">A reads the order off the denominator without noticing that $\sin z$ has a zero at $0$ (Lecture 14's "cancel first").</p>
+  </div>
+</section>
+
+<!-- ===================================================== Agenda 3 -->
+<section class="agenda-slide">
+  <h2>Lecture 18</h2>
+  <ul class="agenda">
+    <li class="done">Laurent series</li>
+    <li class="done">Laurent series and singularities</li>
+    <li class="current">Examples</li>
+  </ul>
+</section>
+
+<!-- ===================================================== Ex 18.5 (vertical stack) -->
+<section>
+  <section class="dense">
+    <div class="box example">
+      <span class="box-title">Example 18.5</span>
+      <p>Find series expansions of $\displaystyle f(z)=\frac{1}{z+5}$ valid in the regions (a) $|z|<5$ and (b) $|z|>5$.</p>
+    </div>
+    <figure>
+      <img src="figures/svg/L18-ex5.svg" style="height:230px;width:auto;max-width:100%"
+           alt="Two panels with a pole at -5. (a) The disc |z| &lt; 5 shaded. (b) Everything outside the circle |z| = 5 shaded.">
+    </figure>
+    <div class="fragment">
+      <p><strong>(a)</strong> $f$ is analytic in $|z|<5$, so we want a Taylor series. Factor out the <strong>larger</strong> quantity, $5$:</p>
+      \[ \frac{1}{z+5} = \frac{1}{5}\left(1+\frac{z}{5}\right)^{-1} = \frac{1}{5}\left(1-\frac{z}{5}+\frac{z^2}{25}-\frac{z^3}{125}+\cdots\right) = \answer{\frac{1}{5}-\frac{z}{25}+\frac{z^2}{125}-\frac{z^3}{625}+\cdots} \]
+      <p>valid for $|z/5|<1$, i.e. $|z|<5$, as required.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 18.5 (ctd)</h3>
+    <p><strong>(b)</strong> $|z|>5$ is an annulus ($5<|z|<\infty$), so we want a Laurent series. Now $|z|$ is the larger quantity, so factor out $z$:</p>
+    \[ \begin{align*}
+      \frac{1}{z+5} = \frac{1}{z}\left(1+\frac{5}{z}\right)^{-1} &=\frac{1}{z}\left(1-\frac{5}{z}+\frac{25}{z^2}-\frac{125}{z^3}+\cdots\right)\\
+      &=\answer{\frac{1}{z}-\frac{5}{z^2}+\frac{25}{z^3}-\frac{125}{z^4}+\cdots}
+    \end{align*} \]
+    <p class="fragment">valid for $|5/z|<1$, i.e. $|z|>5$, as required.</p>
+    <aside class="notes">Sheet 6 Q2(c) is this example with 5 replaced by 3.</aside>
+  </section>
+
+  <!-- NEW: recipe -->
+  <section>
+    <h3>A recipe, and a warning</h3>
+    <div class="box key">
+      <span class="box-title">Expanding $\dfrac{1}{z-a}$ about $0$</span>
+      <ul>
+        <li><strong>Inside</strong> ($|z|<|a|$): factor out $-a$, so you expand in powers of $z/a$. You get a Taylor series.</li>
+        <li><strong>Outside</strong> ($|z|>|a|$): factor out $z$, so you expand in powers of $a/z$. You get only negative powers.</li>
+      </ul>
+      <p class="small">Either way, the ratio you expand in must have modulus less than $1$ in the region you want.</p>
+    </div>
+    <div class="fragment box check">
+      <span class="box-title">Same function, different series</span>
+      <p>Outside the unit circle, $\dfrac{1}{z(z-1)} = \dfrac{1}{z^2}\cdot\dfrac{1}{1-1/z} = \dfrac{1}{z^2}+\dfrac{1}{z^3}+\cdots$ for $|z|>1$.
+      Compare Example 18.1 for $0<|z|<1$. <strong>A Laurent series belongs to an annulus</strong>; to classify $z_0$, use the one valid in $0<|z-z_0| &lt; r$.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== Ex 18.6 (vertical stack) -->
+<section>
+  <section>
+    <div class="box example">
+      <span class="box-title">Example 18.6</span>
+      <p>Find the Laurent series of $\displaystyle f(z)=\frac{1}{z}$ centred at $z_0=1$, valid in the annulus $1<|z-1|<\infty$.</p>
+    </div>
+    <div class="cols" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+      <div class="fragment">
+        <span class="solution-label">Solution</span>
+        <p>Change variables: $h = z-1$, so that</p>
+        \[ f(z) = \frac{1}{z} \ \to\ g(h) = \frac{1}{h+1} \]
+        <p>and we expand $g(h)$ about the origin, in $|h|>1$.</p>
+      </div>
+      <figure class="fragment">
+        <img src="figures/svg/L18-ex6.svg" style="height:280px;width:auto;max-width:100%"
+             alt="The region outside the circle of radius 1 centred at z0 = 1 shaded; the pole at 0 lies on that circle.">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h3>Example 18.6 (ctd)</h3>
+    <p>Here $|h|>1$, so factor out $h$ and use the binomial series:</p>
+    \[ g(h) = \frac{1}{h}\left(1+\frac{1}{h}\right)^{-1} = \frac{1}{h}\left(1-\frac{1}{h}+\frac{1}{h^2}-\cdots\right) = \frac{1}{h}-\frac{1}{h^2}+\frac{1}{h^3}-\frac{1}{h^4}+\cdots \]
+    <p class="fragment">valid for $|1/h|<1$, i.e. $1<|h|<\infty$.</p>
+    <div class="fragment">
+      <p>Transforming back to $z$:</p>
+      \[ \answer{\frac{1}{z} = \frac{1}{z-1}-\frac{1}{(z-1)^2}+\frac{1}{(z-1)^3}-\frac{1}{(z-1)^4}+\cdots} \]
+      <p>valid for $1<|z-1|<\infty$, as required.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ===================================================== NEW: quick check 2 -->
+<section>
+  <div class="box check">
+    <span class="box-title">Quick check (2 minutes)</span>
+    <p>The Laurent series of $\dfrac{1}{z-2}$ valid for $|z|>2$ begins</p>
+    <ol class="choices">
+      <li>$-\dfrac12 - \dfrac{z}{4} - \cdots$</li>
+      <li>$\dfrac1z - \dfrac{2}{z^2} + \cdots$</li>
+      <li>$\dfrac1z + \dfrac{2}{z^2} + \dfrac{4}{z^3}+\cdots$</li>
+      <li>$\dfrac1z + \dfrac{1}{2z^2} + \cdots$</li>
+    </ol>
+  </div>
+  <div class="fragment">
+    <p><strong>Answer: C.</strong> $\dfrac{1}{z-2} = \dfrac{1}{z}\cdot\dfrac{1}{1-2/z} = \dfrac{1}{z}\left(1+\dfrac{2}{z}+\dfrac{4}{z^2}+\cdots\right)$, valid for $|2/z|<1$.</p>
+    <p class="muted">A is the Taylor series, valid only for $|z|<2$. B has the sign of $(1+x)^{-1}$, not $(1-x)^{-1}$.</p>
+  </div>
+</section>
+
+<!-- ===================================================== NEW: common mistakes -->
+<section class="dense">
+  <h3>Common mistakes</h3>
+  <div class="cols even" style="align-items:start">
+    <div class="box key">
+      <span class="box-title">Common mistakes</span>
+      <ul>
+        <li>Expanding in the wrong ratio: for $|z|>a$ you need powers of $a/z$, not $z/a$.</li>
+        <li>Classifying a singularity from a series valid in the wrong annulus (Example 18.1 versus $|z|>1$).</li>
+        <li>Reading the pole order from the denominator without expanding the numerator.</li>
+        <li>Calling every function with negative powers "essential": finitely many means a pole.</li>
+        <li>Forgetting to change variables back ($h = z-1$).</li>
+      </ul>
+    </div>
+    <div class="box check">
+      <span class="box-title">Sanity checks</span>
+      <ul>
+        <li>Mark the singularities: the annulus must contain none of them.</li>
+        <li>Multiply out the first few terms and check you get back $f$.</li>
+        <li>Outside every singularity, the series should have no positive powers if $f\to0$ as $|z|\to\infty$.</li>
+        <li>The coefficient $b_1$ is what Lecture 19 calls the residue: keep it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== Review -->
+<section class="review">
+  <h2>Lecture 18 Review</h2>
+  <ul>
+    <li>In this lecture we covered
+      <ul>
+        <li>Laurent series</li>
+        <li>Laurent series and singularities</li>
+      </ul>
+    </li>
+    <li>After this lecture you should
+      <ul>
+        <li>be able to compute the Laurent series of a complex-valued function using either known results from real analysis or via the Taylor series of a related function</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="small muted">Practise: Problem Sheet 6 (Term 2), Q1–Q3 · Read: Notes Part II §5.0.3</p>
+  <aside class="notes">Lead-in fixed; the item is unchanged.</aside>
+</section>
+
+</div>
+</div>
+
+<script src="dist/reveal.js"></script>
+<script src="plugin/notes/notes.js"></script>
+<script src="plugin/math/math.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    hash: true,
+    slideNumber: 'c/t',
+    center: false,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    mathjax3: {
+      tex: {
+        macros: {
+          // boxed final answer
+          answer: ['\\bbox[4px,border:2px solid navy]{#1}', 1]   // named colour: MathJax reads '#' as a parameter and splits options on commas
+        }
+      }
+    },
+    plugins: [ RevealMath.MathJax3, RevealNotes ]
+  });
+</script>
 </body>
 </html>
