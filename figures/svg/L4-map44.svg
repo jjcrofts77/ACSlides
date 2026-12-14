@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img">
+<title>Example 4.4: the rectangle 0 ≤ u ≤ 1, 0 ≤ v ≤ 2 in the uv-plane maps to a parallelogram in the xy-plane</title>
+<desc>Left: the rectangle with corners (0,0), (1,0), (1,2), (0,2) in the uv-plane. Right: under x = u + v, y = 2v it becomes the parallelogram bounded by y = 0, y = 4, y = 2x and y = 2x − 2. Its area is twice the rectangle's, matching the Jacobian determinant 2.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8a"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b35f00"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker>
+<marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6670"/></marker>
+</defs>
+<line x1="61.5" y1="220.0" x2="174.0" y2="220.0" stroke="#5b6670" stroke-width="1.5" marker-end="url(#ax)"/>
+<line x1="75.0" y1="233.5" x2="75.0" y2="26.5" stroke="#5b6670" stroke-width="1.5" marker-end="url(#ax)"/>
+<text x="184.0" y="225.0" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-style="italic">u</text>
+<text x="63.0" y="30.5" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-style="italic">v</text>
+<path d="M 75.0 220.0 L 120.0 220.0 L 120.0 130.0 L 75.0 130.0 Z" fill="#b35f00" fill-opacity="0.15" stroke="#b35f00" stroke-width="3"/>
+<text x="97.5" y="238.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">v = 0</text>
+<text x="97.5" y="122.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">v = 2</text>
+<text x="51.0" y="175.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">u = 0</text>
+<text x="146.0" y="175.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">u = 1</text>
+<text x="97.5" y="180.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670" text-anchor="middle" font-weight="normal">area 2</text>
+<path d="M 190 110 Q 250 80 310 110" fill="none" stroke="#1f2933" stroke-width="2" marker-end="url(#ak)"/>
+<text x="250.0" y="80.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal">x = u + v,  y = 2v</text>
+<line x1="366.5" y1="220.0" x2="614.0" y2="220.0" stroke="#5b6670" stroke-width="1.5" marker-end="url(#ax)"/>
+<line x1="380.0" y1="233.5" x2="380.0" y2="26.5" stroke="#5b6670" stroke-width="1.5" marker-end="url(#ax)"/>
+<text x="624.0" y="225.0" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-style="italic">x</text>
+<text x="368.0" y="30.5" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-style="italic">y</text>
+<path d="M 380.0 220.0 L 425.0 220.0 L 515.0 40.0 L 470.0 40.0 Z" fill="#0b4f8a" fill-opacity="0.15" stroke="#0b4f8a" stroke-width="3"/>
+<text x="402.5" y="238.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">y = 0</text>
+<text x="492.5" y="32.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">y = 4</text>
+<text x="391.0" y="120.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">y = 2x</text>
+<text x="520.0" y="130.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">y = 2x − 2</text>
+<text x="447.5" y="135.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#5b6670" text-anchor="middle" font-weight="normal">area 4</text>
+</svg>

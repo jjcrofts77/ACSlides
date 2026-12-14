@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320" role="img">
+<title>Example 6.1: the triangle with vertices (0,0), (3,0) and (3,3), traversed anticlockwise</title>
+<desc>The region D is the shaded triangle bounded by y = 0, x = 3 and y = x. C1 runs along the x-axis from (0,0) to (3,0), C2 runs up the line x = 3 to (3,3), and C3 runs back down the diagonal y = x to the origin.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8a"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b35f00"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker>
+<marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6670"/></marker>
+</defs>
+<line x1="27.5" y1="280.0" x2="342.5" y2="280.0" stroke="#5b6670" stroke-width="1.5" marker-end="url(#ax)"/>
+<line x1="50.0" y1="302.5" x2="50.0" y2="10.0" stroke="#5b6670" stroke-width="1.5" marker-end="url(#ax)"/>
+<text x="352.5" y="285.0" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-style="italic">x</text>
+<text x="38.0" y="14.0" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-style="italic">y</text>
+<path d="M 50.0 280.0 L 275.0 280.0 L 275.0 55.0 Z" fill="#0b4f8a" fill-opacity="0.12" stroke="#0b4f8a" stroke-width="3"/>
+<line x1="149.5" y1="280.0" x2="175.5" y2="280.0" stroke="#0b4f8a" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="275.0" y1="180.5" x2="275.0" y2="154.5" stroke="#0b4f8a" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="171.7" y1="158.3" x2="153.3" y2="176.7" stroke="#0b4f8a" stroke-width="3" marker-end="url(#ah)"/>
+<text x="162.5" y="304.0" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="18" fill="#0b4f8a" text-anchor="middle" font-weight="normal" font-style="italic">C₁</text>
+<text x="297.0" y="173.5" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="18" fill="#0b4f8a" text-anchor="middle" font-weight="normal" font-style="italic">C₂</text>
+<text x="135.2" y="152.2" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="18" fill="#0b4f8a" text-anchor="middle" font-weight="normal" font-style="italic">C₃</text>
+<text x="222.5" y="212.5" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="normal" font-style="italic">𝒟</text>
+<circle cx="50.0" cy="280.0" r="3.5" fill="#1f2933"/>
+<text x="42.0" y="300.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">(0, 0)</text>
+<circle cx="275.0" cy="280.0" r="3.5" fill="#1f2933"/>
+<text x="275.0" y="302.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">(3, 0)</text>
+<circle cx="275.0" cy="55.0" r="3.5" fill="#1f2933"/>
+<text x="279.0" y="45.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">(3, 3)</text>
+<text x="115.0" y="130.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#5b6670" text-anchor="middle" font-weight="normal">y = x</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img">
+<title>Why dx dy = r dr dθ: a small polar rectangle has sides dr and r dθ</title>
+<desc>A small patch of the plane between radii r and r + dr and angles θ and θ + dθ. It is almost a rectangle with sides dr (radially) and r dθ (along the arc), so its area is about r dr dθ. The farther from the origin, the bigger the patch.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8a"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b35f00"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker>
+<marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6670"/></marker>
+</defs>
+<line x1="60.0" y1="220.0" x2="247.5" y2="220.0" stroke="#5b6670" stroke-width="1.5" marker-end="url(#ax)"/>
+<line x1="60.0" y1="220.0" x2="60.0" y2="25.0" stroke="#5b6670" stroke-width="1.5" marker-end="url(#ax)"/>
+<line x1="60.0" y1="220.0" x2="207.1" y2="129.8" stroke="#9aa3ab" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="60.0" y1="220.0" x2="173.8" y2="90.4" stroke="#9aa3ab" stroke-width="1" stroke-dasharray="3,3"/>
+<path d="M 177.6 196.2 L 177.0 193.5 L 176.4 190.9 L 175.7 188.3 L 175.0 185.7 L 174.2 183.1 L 173.3 180.5 L 172.4 178.0 L 171.4 175.5 L 170.4 173.0 L 169.3 170.5 L 168.2 168.1 L 167.0 165.7 L 165.7 163.3 L 164.4 160.9 L 163.1 158.6 L 161.7 156.3 L 160.2 154.0 L 158.7 151.7 L 157.1 149.5 L 155.5 147.4 L 153.9 145.2 L 152.2 143.2 L 150.4 141.1 L 148.6 139.1 L 146.8 137.1 L 144.9 135.2 L 143.0 133.3 L 141.0 131.4 L 139.0 129.6 L 136.9 127.9 L 134.8 126.2 L 132.7 124.5 L 130.5 122.9 L 128.3 121.4 L 126.1 119.8 L 123.8 118.4 L 121.5 117.0 L 119.2 115.6 L 116.8 114.3 L 114.4 113.1" fill="none" fill-opacity="1" stroke="#9aa3ab" stroke-width="1" stroke-dasharray="3,3"/>
+<path d="M 207.0 190.2 L 206.3 186.9 L 205.5 183.6 L 204.7 180.4 L 203.7 177.1 L 202.7 173.9 L 201.7 170.7 L 200.5 167.5 L 199.3 164.4 L 198.0 161.2 L 196.7 158.2 L 195.2 155.1 L 193.7 152.1 L 192.2 149.1 L 190.5 146.1 L 188.8 143.2 L 187.1 140.3 L 185.3 137.5 L 183.4 134.7 L 181.4 131.9 L 179.4 129.2 L 177.3 126.6 L 175.2 123.9 L 173.0 121.4 L 170.8 118.9 L 168.5 116.4 L 166.1 114.0 L 163.7 111.6 L 161.2 109.3 L 158.7 107.1 L 156.1 104.9 L 153.5 102.7 L 150.9 100.7 L 148.2 98.6 L 145.4 96.7 L 142.6 94.8 L 139.8 93.0 L 136.9 91.2 L 134.0 89.5 L 131.0 87.9 L 128.0 86.3" fill="none" fill-opacity="1" stroke="#9aa3ab" stroke-width="1" stroke-dasharray="3,3"/>
+<path d="M 162.3 157.3 L 161.4 155.8 L 160.4 154.2 L 159.4 152.7 L 158.4 151.3 L 157.3 149.8 L 156.3 148.3 L 155.2 146.9 L 154.1 145.5 L 152.9 144.1 L 151.8 142.7 L 150.6 141.3 L 149.4 140.0 L 148.2 138.6 L 147.0 137.3 L 145.7 136.0 L 144.5 134.8 L 143.2 133.5 L 141.9 132.3 L 140.5 131.0 L 139.2 129.8 L 159.0 107.3 L 160.7 108.8 L 162.3 110.3 L 164.0 111.9 L 165.6 113.4 L 167.2 115.0 L 168.7 116.7 L 170.3 118.3 L 171.8 120.0 L 173.3 121.7 L 174.7 123.4 L 176.2 125.1 L 177.6 126.9 L 179.0 128.6 L 180.3 130.4 L 181.6 132.2 L 182.9 134.1 L 184.2 135.9 L 185.5 137.8 L 186.7 139.7 L 187.9 141.6 Z" fill="#b35f00" fill-opacity="0.25" stroke="#b35f00" stroke-width="2.5"/>
+<text x="191.2" y="160.9" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="17" fill="#b35f00" text-anchor="middle" font-weight="normal" font-style="italic">dr</text>
+<text x="203.6" y="117.6" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="17" fill="#b35f00" text-anchor="middle" font-weight="normal" font-style="italic">r dθ</text>
+<path d="M 97.5 220.0 A 37.5 37.5 0 0 0 92.0 200.4" fill="none" stroke="#5b6670"/>
+<text x="109.6" y="208.9" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-style="italic">θ</text>
+<text x="300.0" y="80.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold">area ≈ dr × r dθ = r dr dθ</text>
+<text x="300.0" y="110.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2933" text-anchor="start" font-weight="normal">Here |det J| = r: the factor by</text>
+<text x="300.0" y="130.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2933" text-anchor="start" font-weight="normal">which a tiny dr dθ rectangle</text>
+<text x="300.0" y="150.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#1f2933" text-anchor="start" font-weight="normal">is stretched in the xy-plane.</text>
+<text x="300.0" y="185.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="15" fill="#0b4f8a" text-anchor="start" font-weight="normal">In general: dx dy = |det J| du dv</text>
+</svg>

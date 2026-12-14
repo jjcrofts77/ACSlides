@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img">
+<title>Divergence as net outflow per unit volume: a source, a sink and a divergence-free flow</title>
+<desc>Three small balls. Left: arrows point outward all round, net outflow, divergence positive (a source). Middle: arrows point inward, net inflow, divergence negative (a sink). Right: arrows pass straight through, as much in as out, divergence zero.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8a"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b35f00"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker>
+<marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6670"/></marker>
+</defs>
+<circle cx="120" cy="115" r="52" fill="#0b4f8a" fill-opacity="0.12" stroke="#1f2933" stroke-width="2"/>
+<line x1="178.0" y1="115.0" x2="214.0" y2="115.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="161.0" y1="74.0" x2="186.5" y2="48.5" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="120.0" y1="57.0" x2="120.0" y2="21.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="79.0" y1="74.0" x2="53.5" y2="48.5" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="62.0" y1="115.0" x2="26.0" y2="115.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="79.0" y1="156.0" x2="53.5" y2="181.5" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="120.0" y1="173.0" x2="120.0" y2="209.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="161.0" y1="156.0" x2="186.5" y2="181.5" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<text x="120.0" y="238.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold">∇·F &gt; 0: source</text>
+<circle cx="360" cy="115" r="52" fill="#0b4f8a" fill-opacity="0.12" stroke="#1f2933" stroke-width="2"/>
+<line x1="454.0" y1="115.0" x2="418.0" y2="115.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="426.5" y1="48.5" x2="401.0" y2="74.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="360.0" y1="21.0" x2="360.0" y2="57.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="293.5" y1="48.5" x2="319.0" y2="74.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="266.0" y1="115.0" x2="302.0" y2="115.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="293.5" y1="181.5" x2="319.0" y2="156.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="360.0" y1="209.0" x2="360.0" y2="173.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="426.5" y1="181.5" x2="401.0" y2="156.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<text x="360.0" y="238.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold">∇·F &lt; 0: sink</text>
+<circle cx="600" cy="115" r="52" fill="#0b4f8a" fill-opacity="0.12" stroke="#1f2933" stroke-width="2"/>
+<line x1="505.0" y1="85.0" x2="695.0" y2="85.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="505.0" y1="115.0" x2="695.0" y2="115.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<line x1="505.0" y1="145.0" x2="695.0" y2="145.0" stroke="#b35f00" stroke-width="2.5" marker-end="url(#ao)"/>
+<text x="600.0" y="238.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold">∇·F = 0: in = out</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" width="440" height="300" role="img">
+<title>The upper hemisphere and the base disc together form a closed surface</title>
+<desc>A hemisphere sitting on a flat disc. Outward normals on the dome point away from the centre; on the disc the outward normal points straight down. Vertical orange arrows show the upward field F = k passing in through the disc and out through the dome.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8a"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b35f00"/></marker>
+<marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/></marker>
+<marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6670"/></marker>
+</defs>
+<line x1="150.0" y1="285.0" x2="150.0" y2="40.0" stroke="#b35f00" stroke-width="2" marker-end="url(#ao)"/>
+<line x1="195.0" y1="285.0" x2="195.0" y2="40.0" stroke="#b35f00" stroke-width="2" marker-end="url(#ao)"/>
+<line x1="245.0" y1="285.0" x2="245.0" y2="40.0" stroke="#b35f00" stroke-width="2" marker-end="url(#ao)"/>
+<line x1="290.0" y1="285.0" x2="290.0" y2="40.0" stroke="#b35f00" stroke-width="2" marker-end="url(#ao)"/>
+<ellipse cx="220" cy="215" rx="115" ry="25.3" fill="#0b4f8a" fill-opacity="0.18" stroke="#1f2933" stroke-width="2"/>
+<path d="M 335.0 215.0 L 334.9 211.4 L 334.8 207.8 L 334.5 204.2 L 334.1 200.6 L 333.6 197.0 L 333.0 193.5 L 332.2 189.9 L 331.4 186.4 L 330.4 182.9 L 329.4 179.5 L 328.2 176.0 L 326.9 172.7 L 325.5 169.3 L 324.1 166.0 L 322.5 162.8 L 320.8 159.6 L 319.0 156.5 L 317.1 153.4 L 315.1 150.4 L 313.0 147.4 L 310.9 144.5 L 308.6 141.7 L 306.3 138.9 L 303.8 136.3 L 301.3 133.7 L 298.7 131.2 L 296.1 128.7 L 293.3 126.4 L 290.5 124.1 L 287.6 122.0 L 284.6 119.9 L 281.6 117.9 L 278.5 116.0 L 275.4 114.2 L 272.2 112.5 L 269.0 110.9 L 265.7 109.5 L 262.3 108.1 L 259.0 106.8 L 255.5 105.6 L 252.1 104.6 L 248.6 103.6 L 245.1 102.8 L 241.5 102.0 L 238.0 101.4 L 234.4 100.9 L 230.8 100.5 L 227.2 100.2 L 223.6 100.1 L 220.0 100.0 L 216.4 100.1 L 212.8 100.2 L 209.2 100.5 L 205.6 100.9 L 202.0 101.4 L 198.5 102.0 L 194.9 102.8 L 191.4 103.6 L 187.9 104.6 L 184.5 105.6 L 181.0 106.8 L 177.7 108.1 L 174.3 109.5 L 171.0 110.9 L 167.8 112.5 L 164.6 114.2 L 161.5 116.0 L 158.4 117.9 L 155.4 119.9 L 152.4 122.0 L 149.5 124.1 L 146.7 126.4 L 143.9 128.7 L 141.3 131.2 L 138.7 133.7 L 136.2 136.3 L 133.7 138.9 L 131.4 141.7 L 129.1 144.5 L 127.0 147.4 L 124.9 150.4 L 122.9 153.4 L 121.0 156.5 L 119.2 159.6 L 117.5 162.8 L 115.9 166.0 L 114.5 169.3 L 113.1 172.7 L 111.8 176.0 L 110.6 179.5 L 109.6 182.9 L 108.6 186.4 L 107.8 189.9 L 107.0 193.5 L 106.4 197.0 L 105.9 200.6 L 105.5 204.2 L 105.2 207.8 L 105.1 211.4 L 105.0 215.0" fill="#0b4f8a" fill-opacity="0.1" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="324.2" y1="166.4" x2="365.0" y2="147.4" stroke="#0b4f8a" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="268.6" y1="110.8" x2="287.6" y2="70.0" stroke="#0b4f8a" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="171.4" y1="110.8" x2="152.4" y2="70.0" stroke="#0b4f8a" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="115.8" y1="166.4" x2="75.0" y2="147.4" stroke="#0b4f8a" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="170.0" y1="219.0" x2="170.0" y2="263.0" stroke="#0b4f8a" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="270.0" y1="219.0" x2="270.0" y2="263.0" stroke="#0b4f8a" stroke-width="3" marker-end="url(#ah)"/>
+<text x="365.0" y="130.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal">dome</text>
+<text x="370.0" y="225.0" font-family="Source Sans Pro, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal">disc</text>
+<text x="70.0" y="65.0" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="18" fill="#b35f00" text-anchor="start" font-weight="normal" font-style="italic">F = k</text>
+<text x="284.0" y="265.0" font-family="Cambria Math, STIX Two Math, Times New Roman, serif" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-style="italic">n</text>
+</svg>
