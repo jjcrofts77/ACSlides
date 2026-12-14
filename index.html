@@ -1,87 +1,82 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<!DOCTYPE html>
+<!--
+  Lecture index, restyled 2026-12-14 to match the restyled decks (light theme, ac-teaching.css).
+  The previous version loaded dist/theme/black.css and plugin/highlight, plugin/markdown,
+  which were removed in the restyle, so it rendered unstyled. It is in
+  ../archive-2026-12-14-index-before-restyle.zip.
+  Links are relative, so they work both locally and when published next to the decks.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Advanced Calculus: lecture slides</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="dist/reset.css">
+  <link rel="stylesheet" href="dist/reveal.css">
+  <link rel="stylesheet" href="dist/theme/white.css">
+  <link rel="stylesheet" href="ac-teaching.css">
+  <style>
+    .reveal section.index-slide { text-align: center; }
+    .reveal section.index-slide h1 { margin: 0.1em 0 0.05em; font-size: 1.5em; }
+    .reveal .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2em; text-align: left; margin-top: 0.4em; }
+    .reveal .terms h2 { font-size: 0.85em; margin: 0 0 0.35em; color: var(--ac-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .reveal ol.lecture-list { list-style: none; margin: 0; padding: 0; font-size: 0.58em; }
+    .reveal ol.lecture-list li { margin: 0 0 0.28em; }
+    .reveal ol.lecture-list a { display: block; color: var(--ac-text); text-decoration: none;
+      border-left: 0.25em solid var(--ac-accent); padding: 0.05em 0 0.05em 0.55em; }
+    .reveal ol.lecture-list a:hover, .reveal ol.lecture-list a:focus { background: var(--ac-theorem-bg); }
+    .reveal ol.lecture-list .num { font-weight: 600; color: var(--ac-accent); display: inline-block; min-width: 2.2em; }
+    .reveal .index-foot { margin-top: 0.6em; font-size: 0.55em; color: var(--ac-muted); }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
 
-		<title>Advanced Calculus Lecture Slides</title>
+<section class="index-slide">
+  <h1>Advanced Calculus</h1>
+  <p style="margin:0;color:var(--ac-muted);font-size:0.8em">MATH20472 &middot; lecture slides</p>
+  <div class="terms">
+    <div>
+      <h2>Term 1: vector calculus</h2>
+      <ol class="lecture-list">
+        <li><a href="AC1L1.html"><span class="num">1</span>Module overview, vectors and coordinate systems</a></li>
+        <li><a href="AC1L2.html"><span class="num">2</span>Limits, partial derivatives, curves, surfaces and the Jacobian</a></li>
+        <li><a href="AC1L3.html"><span class="num">3</span>Scalar and vector fields; grad, div and curl</a></li>
+        <li><a href="AC1L4.html"><span class="num">4</span>Taylor's theorem, tangent planes and change of variables</a></li>
+        <li><a href="AC1L5.html"><span class="num">5</span>Arc length, line integrals and work</a></li>
+        <li><a href="AC1L6.html"><span class="num">6</span>Line integrals (ctd) and conservative fields</a></li>
+        <li><a href="AC1L7.html"><span class="num">7</span>Green's theorem</a></li>
+        <li><a href="AC1L8.html"><span class="num">8</span>Surface integrals and flux</a></li>
+        <li><a href="AC1L9.html"><span class="num">9</span>The Divergence Theorem</a></li>
+        <li><a href="AC1L10.html"><span class="num">10</span>Stokes' theorem</a></li>
+      </ol>
+    </div>
+    <div>
+      <h2>Term 2: complex analysis</h2>
+      <ol class="lecture-list">
+        <li><a href="AC2L1.html"><span class="num">11</span>Module overview and revision of complex numbers</a></li>
+        <li><a href="AC2L2.html"><span class="num">12</span>Complex functions, curves and regions, and differentiation</a></li>
+        <li><a href="AC2L3.html"><span class="num">13</span>Analytic functions and harmonic conjugates</a></li>
+        <li><a href="AC2L4.html"><span class="num">14</span>Zeros and singularities</a></li>
+        <li><a href="AC2L5.html"><span class="num">15</span>Contour integration and Cauchy's theorems</a></li>
+        <li><a href="AC2L6.html"><span class="num">16</span>Integration examples and the annulus theorems</a></li>
+        <li><a href="AC2L7.html"><span class="num">17</span>Taylor series of complex functions</a></li>
+        <li><a href="AC2L8.html"><span class="num">18</span>Laurent series</a></li>
+        <li><a href="AC2L9.html"><span class="num">19</span>Residues and the residue theorem</a></li>
+        <li><a href="AC2L10.html"><span class="num">20</span>Real integrals by residues</a></li>
+      </ol>
+    </div>
+  </div>
+  <p class="index-foot">Lectures 11-13 and 24 are to be used as revision weeks</p>
+</section>
 
-		<link rel="stylesheet" href="dist/reset.css">
-		<link rel="stylesheet" href="dist/reveal.css">
-		<link rel="stylesheet" href="dist/theme/black.css">
+</div>
+</div>
 
-		<!-- Theme used for syntax highlighted code -->
-		<link rel="stylesheet" href="plugin/highlight/monokai.css">
-	</head>
-	<body>
-		<div class="reveal">
-			<div class="slides">				
-			<section>
-				<h4 style="color:#FF33F9">Advanced Calculus Lecture Slides</h4>
-				<font size="6">				
-				<p style="text-align: left; color: yellow">Term 1</p>
-				<p>
-				<div class="r-hstack">
-				<ul>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC1L1.html" target="_blank" style="color: yellow">Lecture 1</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC1L2.html" target="_blank" style="color: yellow">Lecture 2</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC1L3.html" target="_blank" style="color: yellow">Lecture 3</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC1L4.html" target="_blank" style="color: yellow">Lecture 4</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC1L5.html" target="_blank" style="color: yellow">Lecture 5</a></li>
-				</ul>
-				<p>$\qquad\qquad$</p>
-				<ul>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC1L6.html" target="_blank" style="color: yellow">Lecture 6</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC1L7.html" target="_blank" style="color: yellow">Lecture 7</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC1L8.html" target="_blank" style="color: yellow">Lecture 8</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC1L9.html" target="_blank" style="color: yellow">Lecture 9</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC1L10.html" target="_blank" style="color: yellow">Lecture 10</a></li>
-				</ul>
-				</div>
-				</p>				
-				<p style="text-align: left; color: red">Term 2</p>
-				
-				<div class="r-hstack">
-				<ul>										
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC2L1.html" target="_blank" style="color: yellow">Lecture 11</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC2L2.html" target="_blank" style="color: yellow">Lecture 12</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC2L3.html" target="_blank" style="color: yellow">Lecture 13</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC2L4.html" target="_blank" style="color: yellow">Lecture 14</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC2L5.html" target="_blank" style="color: yellow">Lecture 15</a></li>
-				</ul>
-				<p>$\qquad\qquad$</p>
-				<ul>										
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC2L6.html" target="_blank" style="color: yellow">Lecture 16</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC2L7.html" target="_blank" style="color: yellow">Lecture 17</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC2L8.html" target="_blank" style="color: yellow">Lecture 18</a></li>
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC2L9.html" target="_blank" style="color: yellow">Lecture 19</a></li>	
-					<li><a href="https://jjcrofts77.github.io/ACSlides/AC2L10.html" target="_blank" style="color: yellow">Lecture 20</a></li>	
-				</ul>				
-				</div>
-				Lectures 11-13 and 24 are to be used as revision weeks
-				</font>
-			</section>
-		</div>
-	</div>
-	
-							
-	<script src="dist/reveal.js"></script>
-	<script src="plugin/notes/notes.js"></script>
-	<script src="plugin/markdown/markdown.js"></script>
-	<script src="plugin/highlight/highlight.js"></script>
-	<script>
-		// More info about initialization & config:
-		// - https://revealjs.com/initialization/
-		// - https://revealjs.com/config/
-		Reveal.initialize({
-			hash: true,
-				// Learn about plugins: https://revealjs.com/plugins/
-			plugins: [ RevealMarkdown, RevealHighlight, RevealNotes ]
-		});
-	</script>
-          <script src="plugin/math/math.js"></script>
-          <script>
-            Reveal.initialize({ plugins:[ RevealMath.KaTeX ] });
-          </script>
+<script src="dist/reveal.js"></script>
+<script>
+  Reveal.initialize({ width: 1280, height: 720, hash: true, center: true, controls: false, progress: false });
+</script>
 </body>
 </html>
