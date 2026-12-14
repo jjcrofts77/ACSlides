@@ -53,7 +53,7 @@
       <p>Let $C$ denote a closed curve bounding a region $\mathcal{D}$</p>
       <p>Green's theorem allows us to restate the line integral along $C$ as a multiple integral of a certain function over $\mathcal{D}$</p>
       <div class="fragment box key">
-        <span class="box-title">Did you know?</span>
+        <span class="box-title" role="heading" aria-level="4">Did you know?</span>
         <p>The Green of Green's theorem was George Green (1793-1841), a self-taught
         scientist from Nottingham!</p>
         <p class="small muted">More about him on the next slide.</p>
@@ -89,7 +89,7 @@
         <figcaption>Green's Windmill, Sneinton: now a museum and science centre</figcaption>
       </figure>
       <div class="box key links">
-        <span class="box-title">Find out more</span>
+        <span class="box-title" role="heading" aria-level="4">Find out more</span>
         <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Green/" target="_blank" rel="noopener">MacTutor biography of George Green</a></p>
         <p><a href="https://www.greensmill.org.uk/about/about-george-green/" target="_blank" rel="noopener">Green's Windmill: about George Green</a></p>
       </div>
@@ -106,7 +106,7 @@
 <section class="dense">
   <span class="notes-ref">Notes §5.1</span>
   <div class="box theorem">
-    <span class="box-title">Theorem 7.1 (Green's theorem)</span>
+    <span class="box-title" role="heading" aria-level="3">Theorem 7.1 (Green's theorem)</span>
     <p>Let $\mathcal{D}$ be a planar region and let $C$ be its boundary. Suppose that $C$ is a simple closed curve. Suppose also that $P=P(x,y)$
     and $Q=Q(x,y)$ are any pair of continuously differentiable functions defined on $\mathcal{D}$, then</p>
     \[
@@ -116,7 +116,7 @@
   </div>
   <p class="fragment"><strong>Proof:</strong> for a proof of the above result see Section 5.1 of the notes</p>
   <div class="fragment box key">
-    <span class="box-title">Checklist before you use Green's theorem</span>
+    <span class="box-title" role="heading" aria-level="3">Checklist before you use Green's theorem</span>
     <ol>
       <li>Is $C$ <strong>closed</strong> and <strong>simple</strong> (it does not cross itself)?</li>
       <li>Is $C$ traversed <strong>anticlockwise</strong>, so that $\mathcal{D}$ is on your left? If it is clockwise, the line integral changes sign.</li>
@@ -162,7 +162,7 @@
   <h3>Using Green's theorem: a recipe, and when it is worth it</h3>
   <div class="cols even">
     <div class="box key">
-      <span class="box-title">Four steps</span>
+      <span class="box-title" role="heading" aria-level="4">Four steps</span>
       <ol>
         <li>Run the checklist: $C$ closed, simple, anticlockwise; $P$, $Q$ smooth on <strong>all</strong> of $\mathcal{D}$.</li>
         <li>Read off $P$ (the $\mathrm{d}x$ part) and $Q$ (the $\mathrm{d}y$ part). For $\oint\mathbf{F}\cdot\mathrm{d}\mathbf{r}$: $P=F_1$, $Q=F_2$.</li>
@@ -190,7 +190,7 @@
   <section class="denser">
     <span class="notes-ref">Notes §5.1</span>
     <div class="box example">
-      <span class="box-title">Example 7.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 7.1</span>
       <p>Evaluate the integral </p>
       \[
         \oint_CP\,\mathrm{d}x+Q\,\mathrm{d}y
@@ -249,7 +249,7 @@
 <!-- ===================================================== NEW: quick check -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>Let $\mathbf{F} = x\,\mathbf{i} + y\,\mathbf{j}$ and let $C$ be the unit circle, traversed anticlockwise.
     What is the circulation $\displaystyle\oint_C \mathbf{F}\cdot\mathrm{d}\mathbf{r}$?</p>
     <ol class="choices">
@@ -272,7 +272,7 @@
 <!-- ===================================================== NEW: quick check 2 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>In Example 7.1, suppose $C$ is traversed <strong>clockwise</strong> instead. What is
     $\displaystyle\oint_C\left(y^2+\sin x^2\right)\mathrm{d}x+\left(\cos y^2-x\right)\mathrm{d}y$?</p>
     <ol class="choices">
@@ -300,7 +300,7 @@
       This is <strong>why</strong> the component test (curl $\mathbf{F}=\mathbf{0}$) of Lecture 6 works in the plane.</p>
       <p class="fragment">Example 6.1 again: $\dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y}=2x-2y\neq0$, and the loop integral was $9\neq 0$. Example 7.3 gets the $9$ from Green.</p>
       <div class="fragment box check">
-        <span class="box-title">Watch out: the vortex field</span>
+        <span class="box-title" role="heading" aria-level="4">Watch out: the vortex field</span>
         <p>$\mathbf{F}=\dfrac{-y\,\mathbf{i}+x\,\mathbf{j}}{x^2+y^2}$ has $\dfrac{\partial Q}{\partial x}=\dfrac{\partial P}{\partial y}=\dfrac{y^2-x^2}{(x^2+y^2)^2}$ away from the origin.
         But on the unit circle $\mathbf{F}=\mathbf{T}$, so the circulation is $2\pi$, not $0$.</p>
         <p>No contradiction: $\mathbf{F}$ is undefined at the origin, which is <strong>inside</strong> $C$, so Green does not apply (checklist item 3).</p>
@@ -473,7 +473,7 @@
   <span class="notes-ref">Notes §5.1</span>
   <h3>Green's theorem for flux (ctd)</h3>
   <div class="box key">
-    <span class="box-title">Key result</span>
+    <span class="box-title" role="heading" aria-level="4">Key result</span>
     <p>Recalling $\displaystyle\mathrm{d}s = ||\mathbf{r}'||\,\mathrm{d}t$ gives</p>
     \[
      \oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s = \oint_C (F_1, F_2)\cdot \left(\frac{\mathrm{d}y}{\mathrm{d}t}, -\frac{\mathrm{d}x}{\mathrm{d}t}\right)\,\mathrm{d}t
@@ -482,7 +482,7 @@
     <p>In the above setting $P = -F_2$ and $Q=F_1$ allows us to apply Green's theorem</p>
   </div>
   <div class="fragment box theorem">
-    <span class="box-title">Summary: the two forms of Green's theorem, for $\mathbf{F} = (F_1, F_2)$</span>
+    <span class="box-title" role="heading" aria-level="4">Summary: the two forms of Green's theorem, for $\mathbf{F} = (F_1, F_2)$</span>
     \[
     \begin{align*}
     \text{Circulation:}\quad \oint_C \mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s &= \iint_{\mathcal{D}} \left(\frac{\partial F_2}{\partial x}-\frac{\partial F_1}{\partial y}\right)\mathrm{d}x\mathrm{d}y &&\text{(the curl, } (\nabla\times\mathbf{F})\cdot\mathbf{k})\\
@@ -496,7 +496,7 @@
 <!-- ===================================================== NEW: quick check 3 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
     <p>Let $\mathbf{F}=x^2\,\mathbf{i}+y\,\mathbf{j}$ and let $C$ be the boundary of the unit square $[0,1]\times[0,1]$.
     What is the outward flux $\displaystyle\oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s$?</p>
     <ol class="choices">
@@ -531,7 +531,7 @@
     <div class="cols wide-left">
       <div>
         <div class="box example">
-          <span class="box-title">Example 7.2</span>
+          <span class="box-title" role="heading" aria-level="3">Example 7.2</span>
           <p>Find the anticlockwise circulation and outward flux of the field</p>
           \[
           \mathbf{F} = xy\mathbf{i}+y^2\mathbf{j}
@@ -576,7 +576,7 @@
     <h3>Example 7.2 (ctd): check the circulation directly</h3>
     <p>The boundary has two pieces, both traversed anticlockwise (see the figure two slides back).</p>
     <div class="box key">
-      <span class="box-title">Check it directly</span>
+      <span class="box-title" role="heading" aria-level="4">Check it directly</span>
       <p>Along $y=x^2$ from $(0,0)$ to $(1,1)$: $\mathrm{d}y=2x\,\mathrm{d}x$, so $\displaystyle\int_0^1\left(x^3+2x^5\right)\mathrm{d}x=\tfrac14+\tfrac13=\tfrac{7}{12}$.
       Back along $y=x$: $\displaystyle\int_1^0 2x^2\,\mathrm{d}x=-\tfrac23$. Total $\tfrac{7}{12}-\tfrac{8}{12}=-\tfrac{1}{12}$ ✓</p>
     </div>
@@ -622,7 +622,7 @@
     <div class="cols wide-left">
       <div>
         <div class="box example">
-          <span class="box-title">Example 7.3</span>
+          <span class="box-title" role="heading" aria-level="3">Example 7.3</span>
           <p>Let</p>
           \[
           \mathbf{F} = \left(y^2-x^2\right)\mathbf{i}+\left(x^2+y^2\right)\mathbf{j}
@@ -666,7 +666,7 @@
       \]
     </div>
     <div class="fragment box key">
-      <span class="box-title">Why use Green?</span>
+      <span class="box-title" role="heading" aria-level="4">Why use Green?</span>
       <p>This is Example 6.1 again. In Lecture 6 we parametrised three edges and computed three line integrals;
       Green's theorem gives the same $9$ from one double integral.</p>
     </div>
@@ -697,7 +697,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Using Green on a curve that is not closed, or on a clockwise curve without changing the sign.</li>
         <li>Computing $\dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}$ (the wrong way round), or $\dfrac{\partial P}{\partial x}$ instead of $\dfrac{\partial P}{\partial y}$.</li>
@@ -707,7 +707,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Sketch $\mathcal{D}$ and mark the direction of $C$ before anything else.</li>
         <li>If the integrand is a constant $k$, the answer is $k\times$ area.</li>
@@ -759,6 +759,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer: replaces \color{red}{\boxed{\color{white}{...}}}

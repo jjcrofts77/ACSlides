@@ -60,17 +60,17 @@
   <div class="cols even">
     <div>
       <div class="box key">
-        <span class="box-title">Lecturer</span>
+        <span class="box-title" role="heading" aria-level="4">Lecturer</span>
         <p>Dr Jonathan Crofts<br>Office: Mary Anne Evans, room 303 (MAE 303)<br>Email: jonathan.crofts@ntu.ac.uk</p>
       </div>
       <div class="box key">
-        <span class="box-title">Office hour</span>
+        <span class="box-title" role="heading" aria-level="4">Office hour</span>
         <p>Monday 9:00–10:00</p>
       </div>
     </div>
     <div>
       <div class="box key">
-        <span class="box-title">Timetable (Thursdays)</span>
+        <span class="box-title" role="heading" aria-level="4">Timetable (Thursdays)</span>
         <p>Lecture: 14:00–15:00<br>Seminars: 15:00–16:00 or 16:00–17:00 (one group each)</p>
         <p class="small muted">Rooms and your seminar group: see your NTU timetable.</p>
       </div>
@@ -215,7 +215,7 @@
   <!-- NEW: quick check 1 -->
   <section>
     <div class="box check">
-      <span class="box-title">Quick check (1 minute)</span>
+      <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
       <p>What is the angle between $\mathbf u=(1,0,1)$ and $\mathbf v=(0,1,1)$?</p>
       <ol class="choices">
         <li>$\pi/3$ (60°)</li>
@@ -244,7 +244,7 @@
     </div>
     <div class="fragment">
       <div class="box example">
-        <span class="box-title">Example 1.1</span>
+        <span class="box-title" role="heading" aria-level="3">Example 1.1</span>
         <p>Find a vector perpendicular to the plane through the origin that is spanned by the two vectors $\mathbf{u}=(1,1,1)$ and $\mathbf{v} = (1,2,1)$</p>
       </div>
       <span class="solution-label">Solution</span>
@@ -286,7 +286,7 @@
     \[ \mathbf n\cdot\mathbf r = \mathbf n\cdot\mathbf r_0 \quad\iff\quad \mathbf n\cdot(\mathbf r-\mathbf r_0) = 0 \]
     <p class="small">In words: every vector $\mathbf r-\mathbf r_0$ lying in the plane is perpendicular to $\mathbf n$. This is the idea behind tangent planes in Lectures 3 and 4.</p>
     <div class="box check fragment">
-      <span class="box-title">Quick check (1 minute)</span>
+      <span class="box-title" role="heading" aria-level="4">Quick check (1 minute)</span>
       <p>The plane through $(1,2,3)$ with normal $\mathbf n=(2,-1,1)$ is</p>
       <ol class="choices">
         <li>$2x-y+z=3$</li>
@@ -336,7 +336,7 @@
     <h3>Going back: from $(x,y)$ to $(r,\theta)$</h3>
     \[ r = \sqrt{x^2+y^2}, \qquad \cos\theta = \frac{x}{r},\quad \sin\theta = \frac{y}{r} \]
     <div class="box check fragment">
-      <span class="box-title">Watch the quadrant</span>
+      <span class="box-title" role="heading" aria-level="4">Watch the quadrant</span>
       <p>$\tan\theta = y/x$ is true, but $\theta = \arctan(y/x)$ can give the wrong angle. For $(x,y)=(-1,1)$, $\arctan(-1) = -\pi/4$,
       but the point is in the second quadrant: $\theta = 3\pi/4$. Always check the signs of $x$ and $y$ (or sketch the point).</p>
     </div>
@@ -346,7 +346,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 1.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 1.2</span>
       <p>Replace the following polar equations by equivalent Cartesian equations:
       (1) $r\cos\theta = -4$, $\quad$ (2) $r^2 = 4r\cos\theta$, $\quad$ (3) $r = \dfrac{4}{2\cos\theta-\sin\theta}$</p>
     </div>
@@ -370,7 +370,7 @@
   <!-- NEW: quick check 3 -->
   <section>
     <div class="box check">
-      <span class="box-title">Quick check (2 minutes)</span>
+      <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
       <p>Which curve is $r = 6\sin\theta$?</p>
       <ol class="choices">
         <li>The circle $x^2+(y-3)^2=9$</li>
@@ -435,7 +435,7 @@
         <p>Here, $\rho$ is the distance of the point $(x, y, z)$ from the origin, $\phi\in[0,\pi]$ is the
         angle from the positive $z$-axis, and $\theta\in[0,2\pi)$ is the same angle as in cylindrical coordinates</p>
         <div class="box check fragment">
-          <span class="box-title">Notation warning</span>
+          <span class="box-title" role="heading" aria-level="4">Notation warning</span>
           <p>Books disagree: many physics texts swap $\theta$ and $\phi$, and some write $r$ for $\rho$ (as Lecture 9 does).
           The order of the letters does not matter; what each angle <strong>measures</strong> does. Check before using a formula from elsewhere.</p>
         </div>
@@ -469,7 +469,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 1.3</span>
+      <span class="box-title" role="heading" aria-level="3">Example 1.3</span>
       <p>Find a spherical coordinate equation for (1) the cone $z=\sqrt{x^2+y^2}$ and (2) the sphere $x^2+y^2+(z-1)^2=1$</p>
     </div>
     <span class="solution-label">Solution</span>
@@ -516,7 +516,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>The sign of the $\mathbf j$-component of a cross product.</li>
         <li>Writing $\mathbf u\times\mathbf v = \mathbf v\times\mathbf u$: the order matters.</li>
@@ -527,7 +527,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Dot $\mathbf u\times\mathbf v$ with $\mathbf u$ and with $\mathbf v$: both should give $0$.</li>
         <li>$|\cos\theta|\leq 1$; if not, there is an arithmetic slip.</li>
@@ -577,6 +577,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas

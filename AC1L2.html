@@ -59,7 +59,7 @@
     <span class="notes-ref">Notes §1.2</span>
     <h3>Limits and continuity of functions of several variables</h3>
     <div class="box definition">
-      <span class="box-title">Definition 2.1 (limit)</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 2.1 (limit)</span>
       <p>We say that the limit of $f(x,y)$ as the point $P(x,y)$ approaches $P_0(x_0, y_0)$ is the
       number $L$, and write $\displaystyle\lim_{(x,y)\to (x_0, y_0)} f(x,y) = L$,
       if, for every $\epsilon>0$, there exists a $\delta>0$ such that</p>
@@ -114,7 +114,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 2.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 2.1</span>
       <p>Investigate the limits along rays at the origin of</p>
       \[
         f_1(x,y) = \frac{x^4+y^4}{x^2+y^2}, \qquad
@@ -150,7 +150,7 @@
     <h3>Rays are not enough: how to prove a limit exists</h3>
     <div class="cols even">
       <div class="box key fragment">
-        <span class="box-title">To prove the limit is $L$: squeeze it</span>
+        <span class="box-title" role="heading" aria-level="4">To prove the limit is $L$: squeeze it</span>
         <p>Put $x=r\cos\theta$, $y=r\sin\theta$ and bound $|f-L|$ by something that depends on $r$ only. For $f_1$:</p>
         \[
           |f_1 - 0| = \frac{r^4(\cos^4\theta+\sin^4\theta)}{r^2} \leq r^2 \to 0 \text{ as } r\to 0,
@@ -158,7 +158,7 @@
         <p>whatever $\theta$ does. So $\lim f_1 = 0$ ✓.</p>
       </div>
       <div class="box check fragment">
-        <span class="box-title">Watch out</span>
+        <span class="box-title" role="heading" aria-level="4">Watch out</span>
         <p>$g(x,y) = \dfrac{x^2y}{x^4+y^2}$ gives $0$ along <strong>every</strong> straight line through the origin
         (along $y=mx$: $\dfrac{mx^3}{x^4+m^2x^2}\to 0$). But along the parabola $y=x^2$:</p>
         \[ g(x,x^2) = \frac{x^4}{2x^4} = \frac12. \]
@@ -171,7 +171,7 @@
 
   <section>
     <div class="box definition">
-      <span class="box-title">Definition 2.2 (continuity)</span>
+      <span class="box-title" role="heading" aria-level="3">Definition 2.2 (continuity)</span>
       <p>We say that $f$ is <strong>continuous</strong> at $P_0$ if $\displaystyle\lim_{(x,y)\to (x_0,y_0)}f(x,y) = f(x_0,y_0)$</p>
     </div>
     <p>A function is said to be continuous if it is continuous at each point of its domain.</p>
@@ -187,7 +187,7 @@
   <!-- NEW: quick check 1 -->
   <section>
     <div class="box check">
-      <span class="box-title">Quick check (2 minutes)</span>
+      <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
       <p>What is $\displaystyle\lim_{(x,y)\to(0,0)}\frac{xy}{x^2+y^2}$?</p>
       <ol class="choices">
         <li>$0$</li>
@@ -214,7 +214,7 @@
     \[ g'(x) = \lim_{h\to 0}\frac{g(x+h)-g(x)}{h} \]
     <div class="fragment">
       <div class="box definition">
-        <span class="box-title">Definition 2.3 (partial derivative)</span>
+        <span class="box-title" role="heading" aria-level="4">Definition 2.3 (partial derivative)</span>
         \[
           f_x(x,y_0) = \frac{\partial f}{\partial x} = \lim_{h\to 0}\frac{f(x+h,y_0)-f(x,y_0)}{h}
         \]
@@ -225,6 +225,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">Partial derivatives (continued)</h3>
+
     <p>The following schematic illustrates the partial derivatives of a function $f(x,y)$</p>
     <figure>
       <img src="figures/svg/L2-partials.svg" style="height:440px;max-width:100%"
@@ -236,7 +238,7 @@
   <section>
     <div>
       <div class="box example">
-        <span class="box-title">Example 2.2</span>
+        <span class="box-title" role="heading" aria-level="3">Example 2.2</span>
         <p>Find $f_x$ if $\displaystyle f(x,y) = \frac{2y}{y+\cos{x}}$</p>
       </div>
       <span class="solution-label">Solution</span>
@@ -252,12 +254,12 @@
   <section>
     <p>The following result will be useful moving forward.</p>
     <div class="box theorem">
-      <span class="box-title">Theorem 2.1</span>
+      <span class="box-title" role="heading" aria-level="3">Theorem 2.1</span>
       <p>If all the second partial derivatives of $f$ are continuous, then $f_{xy}=f_{yx}$</p>
     </div>
     <div class="fragment">
       <div class="box example">
-        <span class="box-title">Example 2.3</span>
+        <span class="box-title" role="heading" aria-level="3">Example 2.3</span>
         <p>Compute the second-order partial derivatives of the function $f(x,y) = x\cos{y}+ye^x$</p>
       </div>
       <span class="solution-label">Solution</span>
@@ -289,7 +291,7 @@
   <section>
     <div>
       <div class="box example">
-        <span class="box-title">Example 2.4</span>
+        <span class="box-title" role="heading" aria-level="3">Example 2.4</span>
         <p>Find $\partial^2 w/\partial x\,\partial y$ if $\displaystyle w(x,y) = xy + \frac{e^y}{y^2+1}$</p>
       </div>
       <span class="solution-label">Solution</span>
@@ -303,7 +305,7 @@
   <!-- NEW: quick check 2 -->
   <section>
     <div class="box check">
-      <span class="box-title">Quick check (2 minutes)</span>
+      <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
       <p>If $f(x,y) = x^2y^3+\sin(xy)$, what is $f_{xy}$?</p>
       <ol class="choices">
         <li>$6xy^2+\cos(xy)-xy\sin(xy)$</li>
@@ -355,7 +357,7 @@
 <section>
   <section>
     <div class="box definition">
-      <span class="box-title">Definition 2.4 (parametric curve)</span>
+      <span class="box-title" role="heading" aria-level="3">Definition 2.4 (parametric curve)</span>
       <p>If $x$ and $y$ are given as continuous functions $x = f(t)$, $y=g(t)$
       over an interval of $t$-values, then the set of points $(x, y) = (f(t), g(t))$
       defined by these equations is a <strong>curve</strong> in the coordinate plane</p>
@@ -364,7 +366,7 @@
     $\Phi(t) = (f(t), g(t))$</p>
     <div class="fragment">
       <div class="box example">
-        <span class="box-title">Example 2.5</span>
+        <span class="box-title" role="heading" aria-level="3">Example 2.5</span>
         <p>Perhaps the most familiar such example is a circle:</p>
         \[
           C: [0, 2\pi]\to\mathbb{R}^2, \qquad C(t) = (\cos{t},\ \sin{t})
@@ -375,7 +377,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 2.6</span>
+      <span class="box-title" role="heading" aria-level="3">Example 2.6</span>
       <p>Draw the curve given by the transformation $C:\mathbb{R}\to\mathbb{R}^3$,
       $\ C(t) = 2\cos{t}\,\mathbf{i}+2\sin{t}\,\mathbf{j}+t\,\mathbf{k}$, for $t\in[0, 3\pi]$</p>
     </div>
@@ -400,7 +402,7 @@
       <div>
         <div class="fragment">
           <div class="box example">
-            <span class="box-title">Example 2.7</span>
+            <span class="box-title" role="heading" aria-level="3">Example 2.7</span>
             <p>A particle moves along the parabolic path $y=x^2$. Its journey begins at the point $(-2, 4)$
             and ends at the point $(1,1)$. Find a parametric equation for the particle's path.</p>
           </div>
@@ -433,7 +435,7 @@
       </tbody>
     </table>
     <div class="box key fragment">
-      <span class="box-title">Tips</span>
+      <span class="box-title" role="heading" aria-level="4">Tips</span>
       <ul>
         <li>Always check the end points and the direction of travel. To reverse a curve on $[a,b]$, replace $t$ by $a+b-t$.</li>
         <li>For a circle check $x^2+y^2=a^2$; for an ellipse check its equation. Substituting back is the quickest test.</li>
@@ -446,7 +448,7 @@
   <!-- NEW: quick check 3 -->
   <section>
     <div class="box check">
-      <span class="box-title">Quick check (1 minute)</span>
+      <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
       <p>Which parametrisation traces the circle $x^2+y^2=9$ <strong>clockwise</strong>, starting at $(3,0)$, for $0\leq t\leq 2\pi$?</p>
       <ol class="choices">
         <li>$(3\cos t,\ -3\sin t)$</li>
@@ -487,7 +489,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 2.8 (parametric equation of a plane)</span>
+      <span class="box-title" role="heading" aria-level="3">Example 2.8 (parametric equation of a plane)</span>
       <p>We can write a <em>parametric equation</em> for a plane if we have a point on the plane and two non-parallel vectors $\mathbf{u}, \mathbf{v}$ that lie in the plane:</p>
     </div>
     <div class="cols wide-left">
@@ -512,7 +514,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 2.9</span>
+      <span class="box-title" role="heading" aria-level="3">Example 2.9</span>
       <p>Sketch the surface $z^2=x^2+y^2$ and determine a parametric form of the equation</p>
     </div>
     <span class="solution-label">Solution</span>
@@ -552,7 +554,7 @@
       </tbody>
     </table>
     <div class="box key fragment">
-      <span class="box-title">Check by substituting back</span>
+      <span class="box-title" role="heading" aria-level="4">Check by substituting back</span>
       <p>For the sphere: $a^2\sin^2\phi(\cos^2\theta+\sin^2\theta) + a^2\cos^2\phi = a^2$ ✓. Two parameters means a surface; one parameter means a curve.</p>
     </div>
     <aside class="notes">These parametrisations are used again for surface integrals in Lecture 8 and flux in Lectures 9 and 10.</aside>
@@ -575,7 +577,7 @@
     <span class="notes-ref">Notes §1.5</span>
     <h3>The Jacobian matrix</h3>
     <div class="box definition">
-      <span class="box-title">Definition 2.5 (Jacobian matrix)</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 2.5 (Jacobian matrix)</span>
       <p>The <strong>Jacobian matrix</strong> of a transformation $T$ is the matrix of partial derivatives of $T(u,v)$,
       denoted $J = DT(u,v) = \partial T(u,v)/\partial(u,v)$. If $T(u,v) = (f(u,v),\ g(u,v))$ then</p>
       \[ J = DT = \begin{pmatrix}f_u&f_v\\g_u&g_v\end{pmatrix} \]
@@ -590,7 +592,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 2.10</span>
+      <span class="box-title" role="heading" aria-level="3">Example 2.10</span>
       <p>The square of a complex number, $(u+iv)^2 = u^2-v^2 +i(2uv)$, can be considered as a mapping of the plane:
       $\ T(u,v) = (u^2-v^2,\ 2uv)$</p>
     </div>
@@ -611,7 +613,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 2.11</span>
+      <span class="box-title" role="heading" aria-level="3">Example 2.11</span>
       <p>Compute the Jacobian matrix and determinant of the map
       $T(u,v) = (u\cos\theta+v\sin\theta,\ -u\sin\theta+v\cos\theta)$, where $\theta\in[0, 2\pi]$ is fixed.</p>
     </div>
@@ -650,7 +652,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Concluding that a limit exists because a few straight lines agree.</li>
         <li>Forgetting to treat the other variable as a constant, or forgetting the product rule when it appears inside a function, as in $y\cos(xy)$.</li>
@@ -660,7 +662,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Try a parabola as well as lines; then try polar coordinates.</li>
         <li>$f_{xy}=f_{yx}$: compute both.</li>
@@ -714,6 +716,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas

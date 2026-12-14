@@ -65,7 +65,7 @@
   <section class="dense">
     <div class="cols" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
       <div class="box theorem">
-        <span class="box-title">Theorem 18.1 (Laurent's theorem)</span>
+        <span class="box-title" role="heading" aria-level="3">Theorem 18.1 (Laurent's theorem)</span>
         <p>Let $f(z)$ be analytic in the annulus $r_1 < |z-z_0| < r_2$ (where $0\le r_1$). Then $f$ can be represented there by its <em>Laurent series</em></p>
         \[ \begin{align*}
           f(z) &=\sum_{n=0}^\infty a_n(z-z_0)^n+\sum_{n=1}^\infty \frac{b_n}{(z-z_0)^n}\\
@@ -121,7 +121,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 18.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 18.1</span>
       <p>Calculate the Laurent series of $\displaystyle f(z) = \frac{1}{z(z-1)}$ about $z_0=0$ by direct integration.</p>
     </div>
     <div class="cols" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
@@ -180,7 +180,7 @@
     <h3>Example 18.1 (ctd): all together</h3>
     \[ f(z) = \frac{1}{z(z-1)} = -\frac{1}{z}-\sum_{n=0}^\infty z^n = -\frac{1}{z} - 1 - z - z^2 - \cdots, \qquad 0<|z|<1 \]
     <div class="fragment box key">
-      <span class="box-title">The shortcut: the same answer in one line</span>
+      <span class="box-title" role="heading" aria-level="4">The shortcut: the same answer in one line</span>
       \[ \frac{1}{z(z-1)} = -\frac{1}{z}\cdot\frac{1}{1-z} = -\frac{1}{z}\left(1+z+z^2+\cdots\right) = -\frac{1}{z}-1-z-\cdots \]
       <p>valid for $0<|z|<1$. In practice, we compute Laurent series this way.</p>
     </div>
@@ -217,7 +217,7 @@
   <section>
     <h3>Back to Lecture 14: the word "essential"</h3>
     <div class="box key">
-      <span class="box-title">As promised in Lecture 14's "Looking ahead" slide</span>
+      <span class="box-title" role="heading" aria-level="4">As promised in Lecture 14's "Looking ahead" slide</span>
       <p>Now that we have Laurent series, <strong>essential singularity</strong> means an <em>isolated</em> singularity whose Laurent series has infinitely many negative powers, as in the table.</p>
       <p>A point like $z=0$ for $\dfrac{1}{\sin(1/z)}$ (Example 14.6), which cannot be isolated, has no punctured disc free of singularities, so no Laurent series about it. It is called a <strong>non-isolated singularity</strong>.</p>
     </div>
@@ -230,7 +230,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 18.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 18.2</span>
       <p>Use its Laurent series to determine the nature of the singularity of $\displaystyle f(z)=\frac{e^z}{z^3}$ at $z_0=0$.</p>
     </div>
     <div class="fragment">
@@ -243,7 +243,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 18.3</span>
+      <span class="box-title" role="heading" aria-level="3">Example 18.3</span>
       <p>Use its Laurent series to determine the nature of the singularity of $\displaystyle f(z)=\frac{\sin z}{z}$ at $z_0=0$.</p>
     </div>
     <div class="fragment">
@@ -255,7 +255,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 18.4</span>
+      <span class="box-title" role="heading" aria-level="3">Example 18.4</span>
       <p>Use its Laurent series to determine the nature of the singularity of $\displaystyle f(z)=\sin\left(\frac{1}{z}\right)$ at $z_0=0$.</p>
     </div>
     <div class="fragment">
@@ -270,7 +270,7 @@
 <!-- ===================================================== NEW: quick check 1 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
     <p>Classify the singularity at $z=0$ of $\displaystyle f(z) = \frac{\sin z}{z^4}$.</p>
     <ol class="choices">
       <li>pole of order 4</li>
@@ -299,7 +299,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 18.5</span>
+      <span class="box-title" role="heading" aria-level="3">Example 18.5</span>
       <p>Find series expansions of $\displaystyle f(z)=\frac{1}{z+5}$ valid in the regions (a) $|z|<5$ and (b) $|z|>5$.</p>
     </div>
     <figure>
@@ -328,7 +328,7 @@
   <section>
     <h3>A recipe, and a warning</h3>
     <div class="box key">
-      <span class="box-title">Expanding $\dfrac{1}{z-a}$ about $0$</span>
+      <span class="box-title" role="heading" aria-level="4">Expanding $\dfrac{1}{z-a}$ about $0$</span>
       <ul>
         <li><strong>Inside</strong> ($|z|<|a|$): factor out $-a$, so you expand in powers of $z/a$. You get a Taylor series.</li>
         <li><strong>Outside</strong> ($|z|>|a|$): factor out $z$, so you expand in powers of $a/z$. You get only negative powers.</li>
@@ -336,7 +336,7 @@
       <p class="small">Either way, the ratio you expand in must have modulus less than $1$ in the region you want.</p>
     </div>
     <div class="fragment box check">
-      <span class="box-title">Same function, different series</span>
+      <span class="box-title" role="heading" aria-level="4">Same function, different series</span>
       <p>Outside the unit circle, $\dfrac{1}{z(z-1)} = \dfrac{1}{z^2}\cdot\dfrac{1}{1-1/z} = \dfrac{1}{z^2}+\dfrac{1}{z^3}+\cdots$ for $|z|>1$.
       Compare Example 18.1 for $0<|z|<1$. <strong>A Laurent series belongs to an annulus</strong>; to classify $z_0$, use the one valid in $0<|z-z_0| &lt; r$.</p>
     </div>
@@ -347,7 +347,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 18.6</span>
+      <span class="box-title" role="heading" aria-level="3">Example 18.6</span>
       <p>Find the Laurent series of $\displaystyle f(z)=\frac{1}{z}$ centred at $z_0=1$, valid in the annulus $1<|z-1|<\infty$.</p>
     </div>
     <div class="cols" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
@@ -380,7 +380,7 @@
 <!-- ===================================================== NEW: quick check 2 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
     <p>The Laurent series of $\dfrac{1}{z-2}$ valid for $|z|>2$ begins</p>
     <ol class="choices">
       <li>$-\dfrac12 - \dfrac{z}{4} - \cdots$</li>
@@ -400,7 +400,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Expanding in the wrong ratio: for $|z|>a$ you need powers of $a/z$, not $z/a$.</li>
         <li>Classifying a singularity from a series valid in the wrong annulus (Example 18.1 versus $|z|>1$).</li>
@@ -410,7 +410,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Mark the singularities: the annulus must contain none of them.</li>
         <li>Multiply out the first few terms and check you get back $f$.</li>
@@ -457,6 +457,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

@@ -61,7 +61,7 @@
     <h3>Functions of a complex variable</h3>
     <p>Functions of a complex variable work in an analogous way to functions of a real variable.</p>
     <div class="box definition">
-      <span class="box-title">Definition 12.1</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 12.1</span>
       <p>A function of a complex variable $f(z)$, where $z=x+iy$, maps $z$ to another complex number $w=u+iv$. In general we write</p>
       \[ w = f(z)=u(x,y)+iv(x,y) \]
       <p>where $u$ and $v$ are <strong>real</strong> functions of two real variables.</p>
@@ -92,7 +92,7 @@
     \[ f_1+f_2, \quad f_1f_2, \quad \frac{f_1}{f_2} \]
     <p>are continuous on $X$ wherever they are defined (for $f_1/f_2$: wherever $f_2\neq0$).</p>
     <div class="box key">
-      <span class="box-title">Note</span>
+      <span class="box-title" role="heading" aria-level="4">Note</span>
       <p>So familiar functions such as $\ \sin z,\ \cos z,\ e^z,\ \cosh z,\ z^n+z^{n-1}+\cdots+z+c\ $, and compositions of them, are continuous.</p>
     </div>
   </section>
@@ -101,7 +101,7 @@
 <!-- ===================================================== NEW: quick check 1 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>What is the real part $u(x,y)$ of $f(z) = z^3$?</p>
     <ol class="choices">
       <li>$x^3-3xy^2$</li>
@@ -142,7 +142,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 12.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 12.1</span>
       <p>Parametrise the following curves: (1) the circle $|z-(1+i)|=2$; (2) the straight line through $2-i$ and $3+2i$.</p>
     </div>
     <div class="cols">
@@ -202,7 +202,7 @@
 <!-- ===================================================== NEW: quick check 2 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>Which parametrises the circle $|z-i| = 3$, anticlockwise?</p>
     <ol class="choices">
       <li>$z(t) = i+3e^{it}$</li>
@@ -235,7 +235,7 @@
     <span class="notes-ref">Notes II §2</span>
     <h3>Differentiation</h3>
     <div class="box definition">
-      <span class="box-title">Definition 12.2</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 12.2</span>
       <p>A complex function $f$ is <strong>differentiable</strong> at the point $z$ if</p>
       \[ f'(z) = \lim_{\Delta z\to 0}\frac{f(z+\Delta z)-f(z)}{\Delta z} \]
       <p>exists and is <em>independent</em> of the way in which $\Delta z$ approaches zero.</p>
@@ -254,11 +254,11 @@
       <div>
         <p>In $\mathbb R$, $\Delta x\to0$ from the left or right. In $\mathbb C$, $\Delta z\to 0$ from <strong>every direction</strong>, and along spirals too.</p>
         <div class="fragment box example">
-          <span class="box-title">$f(z)=z^2$: works</span>
+          <span class="box-title" role="heading" aria-level="4">$f(z)=z^2$: works</span>
           <p>$\dfrac{(z+\Delta z)^2-z^2}{\Delta z} = \dfrac{2z\,\Delta z+(\Delta z)^2}{\Delta z} = 2z+\Delta z \to 2z$, whatever the direction.</p>
         </div>
         <div class="fragment box check">
-          <span class="box-title">$f(z)=\bar z$: fails</span>
+          <span class="box-title" role="heading" aria-level="4">$f(z)=\bar z$: fails</span>
           \[ \frac{\overline{z+\Delta z}-\bar z}{\Delta z} = \frac{\overline{\Delta z}}{\Delta z} =
              \begin{cases} \dfrac{\Delta x}{\Delta x} = 1 & \text{real direction}\\[2mm] \dfrac{-i\Delta y}{i\Delta y}=-1 & \text{imaginary direction} \end{cases} \]
           <p>No single limit.</p>
@@ -304,7 +304,7 @@
       \[ \answer{\frac{\partial u}{\partial x}=\frac{\partial v}{\partial y}, \qquad \frac{\partial v}{\partial x}=-\frac{\partial u}{\partial y}} \]
     </div>
     <div class="fragment box key">
-      <span class="box-title">Note</span>
+      <span class="box-title" role="heading" aria-level="4">Note</span>
       <ul>
         <li>If $f$ is differentiable at $z_0$, then the CR equations hold there.</li>
         <li>Conversely, if $u$ and $v$ have <strong>continuous</strong> first partial derivatives near $z_0$ <strong>and</strong> satisfy the CR equations at $z_0$,
@@ -367,7 +367,7 @@
     <h3>Testing a function with the CR equations</h3>
     <div class="cols even" style="align-items:start">
       <div class="box key">
-        <span class="box-title">Recipe</span>
+        <span class="box-title" role="heading" aria-level="4">Recipe</span>
         <ol>
           <li>Write $f = u+iv$: find $u(x,y)$ and $v(x,y)$.</li>
           <li>Compute $u_x$, $u_y$, $v_x$, $v_y$.</li>
@@ -377,12 +377,12 @@
       </div>
       <div>
         <div class="fragment box example">
-          <span class="box-title">$f(z)=z^2$</span>
+          <span class="box-title" role="heading" aria-level="4">$f(z)=z^2$</span>
           <p>$u=x^2-y^2$, $v=2xy$: $\ u_x = 2x = v_y$ ✓ and $v_x = 2y = -u_y$ ✓ everywhere.
           <br>$f'(z) = u_x+iv_x = 2x+2iy = 2z$ ✓</p>
         </div>
         <div class="fragment box check">
-          <span class="box-title">$f(z)=|z|^2$</span>
+          <span class="box-title" role="heading" aria-level="4">$f(z)=|z|^2$</span>
           <p>$u=x^2+y^2$, $v=0$: $\ u_x=v_y$ needs $2x=0$ and $v_x=-u_y$ needs $0=-2y$.
           <br>The CR equations hold <strong>only at $z=0$</strong>: $f$ is differentiable there and nowhere else.</p>
         </div>
@@ -393,7 +393,7 @@
   <section class="dense">
     <h3>Analytic and harmonic functions</h3>
     <div class="box definition">
-      <span class="box-title">Definition 12.3</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 12.3</span>
       <p>A complex function $f$ is <em>analytic</em> (also called <em>holomorphic</em>) on an open region $R$ if it is differentiable at every point of $R$.
       If $f$ is analytic on the whole of $\mathbb{C}$ it is called <em>entire</em>.</p>
     </div>
@@ -401,7 +401,7 @@
     since analytic means differentiable on a whole open region around each point.
     An analytic function can (locally) be written as a Taylor series: Lecture 17.</p>
     <div class="fragment box definition">
-      <span class="box-title">Definition 12.4</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 12.4</span>
       <p>A function $\phi(x,y)$ is <em>harmonic</em> if it satisfies Laplace's equation</p>
       \[ \nabla^2\phi = 0, \qquad \nabla^2 \equiv \frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2} \]
     </div>
@@ -425,7 +425,7 @@
 <!-- ===================================================== NEW: quick check 3 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>Which of these functions is analytic on the whole complex plane?</p>
     <ol class="choices">
       <li>$\bar z$</li>
@@ -455,7 +455,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 12.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 12.2</span>
       <p>Show that the function $f(z) = \bar{z} = x-iy$ is nowhere analytic in the complex plane.</p>
     </div>
     <div class="fragment">
@@ -469,7 +469,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 12.3</span>
+      <span class="box-title" role="heading" aria-level="3">Example 12.3</span>
       <p>Show that $u(x,y) = 3xy^2+2xy-x^3$ is harmonic.</p>
     </div>
     <div class="fragment">
@@ -486,7 +486,7 @@
 <!-- ===================================================== NEW: quick check 4 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>Which of these functions is harmonic?</p>
     <ol class="choices">
       <li>$x^2+y^2$</li>
@@ -507,7 +507,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Getting the minus sign in the wrong CR equation: it is $v_x = -u_y$.</li>
         <li>Checking only one CR equation. Both must hold.</li>
@@ -518,7 +518,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>If $f$ is a polynomial in $z$ (no $\bar z$), it should pass the CR test everywhere.</li>
         <li>Compute $f'$ two ways: $u_x+iv_x$ and $v_y-iu_y$ must agree.</li>
@@ -559,6 +559,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

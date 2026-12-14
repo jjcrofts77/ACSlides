@@ -72,7 +72,7 @@
       <p class="small muted">All derivatives are evaluated at $(x_0,y_0)$.</p>
     </div>
     <div class="box key fragment">
-      <span class="box-title">Memory aid</span>
+      <span class="box-title" role="heading" aria-level="4">Memory aid</span>
       <p>The numbers $1,1$ then $1,2,1$ then $1,3,3,1$ are Pascal's triangle: the $n$th-order terms are the expansion of
       $(h\,\partial_x + k\,\partial_y)^n f$, divided by $n!$. The $2$ in $2hk\,f_{xy}$ is there because $f_{xy}=f_{yx}$ appears twice.</p>
     </div>
@@ -102,7 +102,7 @@
           <figcaption>Brook Taylor by Louis Goupy, 1720. National Portrait Gallery, London (public domain)</figcaption>
         </figure>
         <div class="box key links">
-          <span class="box-title">Find out more</span>
+          <span class="box-title" role="heading" aria-level="4">Find out more</span>
           <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Taylor/" target="_blank" rel="noopener">MacTutor biography of Brook Taylor</a></p>
           <p><a href="https://en.wikipedia.org/wiki/Taylor_series#History" target="_blank" rel="noopener">Wikipedia: history of the Taylor series</a></p>
         </div>
@@ -120,7 +120,7 @@
     <p>Suppose $f(x,y)$ has continuous partial derivatives of order $k+1$ at $(x_0, y_0)$. Then we can write the
     following series expansion</p>
     <div class="box theorem">
-      <span class="box-title">Taylor's theorem (two variables, to second order)</span>
+      <span class="box-title" role="heading" aria-level="4">Taylor's theorem (two variables, to second order)</span>
       \[
       \begin{align*}
         f(x,y) &= f(x_0,y_0)+f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)\\
@@ -135,7 +135,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 4.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 4.1</span>
       <p>Find the Taylor series about $(0,0)$ of the function $f(x,y) = ye^x$</p>
     </div>
     <span class="solution-label">Solution</span>
@@ -170,7 +170,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 4.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 4.2</span>
       <p>Find the Taylor series about $(0,0)$ of the function $f(x,y) = e^x\ln(1+y)$</p>
     </div>
     <span class="solution-label">Solution</span>
@@ -205,7 +205,7 @@
       </tbody>
     </table>
     <div class="box key fragment">
-      <span class="box-title">Tip</span>
+      <span class="box-title" role="heading" aria-level="4">Tip</span>
       <p>In an exam, use the derivative method you are asked for, then use the shortcut to check your answer in a few seconds.
       It works for products and for compositions such as $e^{x+2y}$ (put $u=x+2y$ into $e^u$).</p>
     </div>
@@ -214,7 +214,7 @@
   <!-- NEW: quick check 1 -->
   <section>
     <div class="box check">
-      <span class="box-title">Quick check (1 minute)</span>
+      <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
       <p>In the second-order Taylor series of $f(x,y)=e^{x+2y}$ about $(0,0)$, what is the coefficient of $xy$?</p>
       <ol class="choices">
         <li>$2$</li>
@@ -234,6 +234,8 @@
 <!-- ===================================================== Tangent planes (vertical stack) -->
 <section>
   <section>
+    <h3 class="sr-only">A shortcut, and a check: multiply series you already know (continued)</h3>
+
     <span class="notes-ref">Notes §3.1</span>
     <p class="accent">We can use Taylor's theorem to approximate a surface at a given point</p>
     <p>The more terms we keep, the higher the order of the approximation. Let's consider the function</p>
@@ -248,6 +250,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">A shortcut, and a check: multiply series you already know (continued)</h3>
+
     <p>In the plot of $f$ and its linear approximation, the approximation looks like a <strong>tangent plane</strong> at $(0,0,0)$</p>
     <div class="fragment">
       <p>Write the surface as $F(x,y,z) = f(x,y)-z=0$. The gradient of $F$ at the point $(0, 0, 0)$ is</p>
@@ -271,7 +275,7 @@
     <h3>Tangent plane and normal line: the recipe</h3>
     <div class="cols even">
       <div class="box key">
-        <span class="box-title">For a surface $z=f(x,y)$ at $(a,b,f(a,b))$</span>
+        <span class="box-title" role="heading" aria-level="4">For a surface $z=f(x,y)$ at $(a,b,f(a,b))$</span>
         <p><strong>Tangent plane</strong> (first-order Taylor):</p>
         \[ z = f(a,b) + f_x(a,b)(x-a) + f_y(a,b)(y-b) \]
         <p><strong>Normal vector</strong> $\mathbf n = (f_x,\ f_y,\ -1)$, from $\nabla F$ with $F=f(x,y)-z$.</p>
@@ -279,7 +283,7 @@
       </div>
       <div class="fragment">
         <div class="box example">
-          <span class="box-title">Example</span>
+          <span class="box-title" role="heading" aria-level="4">Example</span>
           <p>The tangent plane and normal line to $z=x^2+y^2$ at $(1,2,5)$.</p>
         </div>
         <p>$f_x = 2x = 2$ and $f_y = 2y = 4$ at $(1,2)$, so</p>
@@ -314,7 +318,7 @@
   <!-- NEW: quick check 2 -->
   <section>
     <div class="box check">
-      <span class="box-title">Quick check (2 minutes)</span>
+      <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
       <p>What is the tangent plane to $z=xy$ at the point $(2,3,6)$?</p>
       <ol class="choices">
         <li>$z = 3x+2y-6$</li>
@@ -332,7 +336,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 4.3 (quadratic approximation)</span>
+      <span class="box-title" role="heading" aria-level="3">Example 4.3 (quadratic approximation)</span>
       <p>Find a second-order approximation of the function $h(x,y) = \sin{x}\sin{y}$, valid near the origin</p>
     </div>
     <span class="solution-label">Solution</span>
@@ -355,6 +359,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">What the gradient tells you (continued)</h3>
+
     <p>Putting this all together gives</p>
     \[
      h(x,y) = \sin{x}\sin{y} \approx 0 + 0 + \frac{1}{2}\big(x^2\cdot 0 +2xy\cdot 1+y^2\cdot 0\big),
@@ -392,7 +398,7 @@
     <p>In this case the integral of $f$ over $\mathcal{R}$ is related to the integral of $f(g(u,v), h(u,v))$
     over $\mathcal{G}$ as follows</p>
     <div class="box theorem">
-      <span class="box-title">Change of variables</span>
+      <span class="box-title" role="heading" aria-level="4">Change of variables</span>
       \[
       \iint_\mathcal{R} f(x,y)\,\mathrm{d}x\,\mathrm{d}y = \iint_\mathcal{G}f(g(u,v), h(u,v))\,|\det J(u,v)|\,\mathrm{d}u\,\mathrm{d}v
       \]
@@ -409,7 +415,7 @@
          alt="A small polar patch between radii r and r + dr and angles theta and theta + d theta. Its sides are dr and r d theta, so its area is about r dr d theta.">
   </figure>
   <div class="box key fragment">
-    <span class="box-title">Recipe for a change of variables</span>
+    <span class="box-title" role="heading" aria-level="4">Recipe for a change of variables</span>
     <ol>
       <li><strong>Sketch</strong> the region $\mathcal R$ in the $xy$-plane.</li>
       <li>Write $x$ and $y$ in terms of $u$ and $v$. Compute $\det J$ and take its <strong>absolute value</strong>.</li>
@@ -423,7 +429,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 4.4</span>
+      <span class="box-title" role="heading" aria-level="3">Example 4.4</span>
       <p>Evaluate
       $\displaystyle \int_0^4\int_{x=y/2}^{x=(y/2)+1}\frac{2x-y}{2}\,\mathrm{d}x\,\mathrm{d}y$
       by applying the transformation
@@ -468,7 +474,7 @@
     <h3>Example 4.4: two useful checks</h3>
     <div>
       <div class="box key fragment">
-        <span class="box-title">Shortcut: you often have $u,v$ in terms of $x,y$</span>
+        <span class="box-title" role="heading" aria-level="4">Shortcut: you often have $u,v$ in terms of $x,y$</span>
         <p>Then compute the "upside-down" Jacobian and take its reciprocal:</p>
         \[
           \frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix}1&-\tfrac12\\0&\tfrac12\end{vmatrix} = \frac12
@@ -477,7 +483,7 @@
         <p class="small">This saves solving for $x$ and $y$, but you still need the region in $u$ and $v$.</p>
       </div>
       <div class="box check fragment">
-        <span class="box-title">Sanity check: areas</span>
+        <span class="box-title" role="heading" aria-level="4">Sanity check: areas</span>
         <p>$|\det J|$ is the area scale factor, so area$(\mathcal R) = 2\times$ area$(\mathcal G) = 2\times 2 = 4$.
         The parallelogram has base $1$ and height $4$: area $4$ ✓.</p>
       </div>
@@ -489,7 +495,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 4.5</span>
+      <span class="box-title" role="heading" aria-level="3">Example 4.5</span>
       <p>Evaluate $\displaystyle\iint_\mathcal{R}e^{x^2+y^2}\,\mathrm{d}x\,\mathrm{d}y$,
       where $\mathcal{R}$ is the semicircular region bounded by the $x$-axis and the curve $y=\sqrt{1-x^2}$</p>
     </div>
@@ -537,7 +543,7 @@
 <!-- NEW: quick check 3 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
     <p>Let $D$ be the unit disc $x^2+y^2\leq 1$. What is $\displaystyle\iint_D (1-x^2-y^2)\,\mathrm{d}A$?</p>
     <ol class="choices">
       <li>$\pi/2$</li>
@@ -558,7 +564,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Dropping the $2$ in $2hk\,f_{xy}$, or the $\tfrac1{2!}$ and $\tfrac1{3!}$.</li>
         <li>Leaving derivatives in terms of $x$ and $y$ instead of evaluating them at the point.</li>
@@ -569,7 +575,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Multiply known one-variable series to check a Taylor expansion.</li>
         <li>The tangent plane must pass through the point.</li>
@@ -623,6 +629,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas

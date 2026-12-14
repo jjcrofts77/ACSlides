@@ -137,25 +137,25 @@
   <h3>Circulation in the wind</h3>
   <div style="display:grid; grid-template-columns: 730px 1fr; gap: 1.2em; align-items: start;">
     <div>
-      <div class="wx-sim" data-mode="curl"><div class="wx-legend"></div></div>
+      <div class="wx-sim" data-mode="curl" tabindex="0" role="application" aria-label="Interactive map of a model wind field with a low-pressure system L on the left and a high-pressure system H on the right, a jet stream along the top, and moving streaks showing the wind. A circle C can be placed anywhere; the shading shows wind speed or curl. Use the arrow keys to move the circle C, and plus or minus to change its radius. The two integrals below the map update as C moves."><div class="wx-legend"></div></div>
       <div class="wx-controls">
         <button data-set="wind">wind speed</button>
         <button data-set="curl">curl</button>
-        &nbsp;&nbsp; radius <input class="wx-radius" type="range" min="3" max="60" value="30" style="vertical-align:middle">
+        &nbsp;&nbsp; <label>radius <input class="wx-radius" type="range" min="3" max="60" value="30" style="vertical-align:middle"></label>
       </div>
-      <div class="wx-readout" data-show="flux" style="display:none">
+      <div class="wx-readout" aria-live="polite" data-show="flux" style="display:none">
         $\oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s=$ <b class="wx-line"></b>
         &nbsp;&nbsp;
         $\iint_\mathcal{R}\nabla\cdot\mathbf{F}\,\mathrm{d}x\mathrm{d}y=$ <b class="wx-area"></b>
       </div>
-      <div class="wx-readout" data-show="circ">
+      <div class="wx-readout" aria-live="polite" data-show="circ">
         $\oint_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s=$ <b class="wx-line"></b>
         &nbsp;&nbsp;
         $\iint_\mathcal{R}(\nabla\times\mathbf{F})\cdot\mathbf{k}\,\mathrm{d}x\mathrm{d}y=$ <b class="wx-area"></b>
       </div>
     </div>
     <div class="box check small">
-      <span class="box-title">Try this</span>
+      <span class="box-title" role="heading" aria-level="4">Try this</span>
       <ol>
         <li>Put $C$ on the low (L). Is the circulation positive or negative? Then on the high (H).</li>
         <li>Put $C$ on the <strong>edge</strong> of the jet. The air goes in straight lines, but is the circulation zero?</li>
@@ -179,7 +179,7 @@
   <span class="notes-ref">Notes §2.2, §5.3</span>
   <h3>What $(\nabla\times\mathbf{F})\cdot\mathbf{n}$ measures, and why the theorem is true</h3>
   <div class="box key">
-    <span class="box-title">Curl is circulation per unit area</span>
+    <span class="box-title" role="heading" aria-level="4">Curl is circulation per unit area</span>
     <p>For a tiny loop round a point $P$, in a plane with unit normal $\mathbf{n}$:
     $\displaystyle\quad (\nabla\times\mathbf{F})(P)\cdot\mathbf{n} \approx \frac{\text{circulation round the loop}}{\text{area inside the loop}}.$</p>
   </div>
@@ -228,7 +228,7 @@
         <figcaption>Stokes in the 1860s (public domain, via Wikimedia Commons)</figcaption>
       </figure>
       <div class="box key links">
-        <span class="box-title">Find out more</span>
+        <span class="box-title" role="heading" aria-level="4">Find out more</span>
         <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Stokes/" target="_blank" rel="noopener">MacTutor biography of Stokes</a></p>
         <p><a href="https://en.wikipedia.org/wiki/Stokes%27_theorem#History" target="_blank" rel="noopener">History of Stokes' theorem</a></p>
       </div>
@@ -245,7 +245,7 @@
 <section>
   <span class="notes-ref">Notes §5.3</span>
   <div class="box theorem">
-    <span class="box-title">Theorem 10.1 (Stokes' Theorem)</span>
+    <span class="box-title" role="heading" aria-level="3">Theorem 10.1 (Stokes' Theorem)</span>
     <p>Let $S$ be a smooth two-dimensional surface in $\mathbb{R}^3$ with boundary $\partial S$ a piecewise smooth closed curve. Let $\mathbf{F}$ be any smooth vector field</p>
     \[
       \mathbf{F} = M(x,y,z)\mathbf{i}+N(x,y,z)\mathbf{j}+P(x,y,z)\mathbf{k}
@@ -273,12 +273,12 @@
   <div class="cols wide-left">
     <div>
       <div class="box key">
-        <span class="box-title">$\mathbf{n}$ and $C$ must match (Lecture 8)</span>
+        <span class="box-title" role="heading" aria-level="4">$\mathbf{n}$ and $C$ must match (Lecture 8)</span>
         <p>Curl the fingers of your right hand along $C$: your thumb points along $\mathbf{n}$. Equivalently, walk along $C$ with your head pointing along $\mathbf{n}$: the surface is on your <strong>left</strong>.</p>
         <p>For a surface "facing up" ($\mathbf{n}$ has a positive $\mathbf{k}$ component), $C$ goes <strong>anticlockwise seen from above</strong>.</p>
       </div>
       <div class="fragment box theorem">
-        <span class="box-title">Checklist</span>
+        <span class="box-title" role="heading" aria-level="4">Checklist</span>
         <ol>
           <li>$S$ must have an <strong>edge</strong> $C$. (A closed surface, such as a sphere, has none.)</li>
           <li>Choose $\mathbf{n}$ and $C$'s direction to match. Wrong direction: the answer changes sign.</li>
@@ -296,7 +296,7 @@
 <!-- ===================================================== NEW: quick check 1 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>$S$ is the upper hemisphere $x^2+y^2+z^2=9$, $z\ge0$, with the <strong>outward</strong> normal. Its edge is the circle $x^2+y^2=9$, $z=0$. Seen from above, which way must $C$ go for Stokes' theorem?</p>
     <ol class="choices">
       <li>Anticlockwise</li>
@@ -318,7 +318,7 @@
     <span class="notes-ref">Notes §5.3</span>
     <div class="cols wide-left">
       <div class="box example">
-        <span class="box-title">Example 10.1</span>
+        <span class="box-title" role="heading" aria-level="3">Example 10.1</span>
         <p>Let $S$ be the part of the ellipsoid $3x^2+3y^2+z^2=28$ lying above the plane $z=1$,
         and $\mathbf{n}$ represent the normal to the surface $S$ with positive $z$ component. Let
         $\mathbf{F} = yz^2\mathbf{i} + 4xz\mathbf{j} + x^2yz\mathbf{k}$.
@@ -394,7 +394,7 @@
   <section>
     <h3>Example 10.1: what to take away</h3>
     <div class="box theorem">
-      <span class="box-title">Shortcut: any surface with the same edge gives the same answer</span>
+      <span class="box-title" role="heading" aria-level="4">Shortcut: any surface with the same edge gives the same answer</span>
       <p>Stokes' theorem only "sees" $C$. So replace the ellipsoid cap by the <strong>flat disc</strong> $x^2+y^2\le9$, $z=1$, with $\mathbf{n}=\mathbf{k}$:</p>
       \[
         \nabla\times\mathbf{F} = \left(x^2z-4x,\; 2yz-2xyz,\; 4z-z^2\right),\qquad
@@ -405,7 +405,7 @@
       \]
     </div>
     <div class="fragment box key">
-      <span class="box-title">Choosing a route</span>
+      <span class="box-title" role="heading" aria-level="4">Choosing a route</span>
       <p>Hard surface, simple edge: go to the <strong>line integral</strong>, or to a <strong>flat surface</strong> with the same edge. Hard edge, simple curl: go to a <strong>surface integral</strong>.</p>
     </div>
     <aside class="notes">
@@ -420,7 +420,7 @@
     <span class="notes-ref">Notes §5.3</span>
     <div class="cols wide-left">
       <div class="box example">
-        <span class="box-title">Example 10.2</span>
+        <span class="box-title" role="heading" aria-level="3">Example 10.2</span>
         <p>Using Stokes' theorem, show that the circulation of the field $\mathbf{F} = y\mathbf{i}-x\mathbf{j}$
         around the curve $C: x^2+y^2=9$ bounding the hemisphere $x^2+y^2+z^2=9$, $z\geq 0$, is given by</p>
         \[
@@ -468,7 +468,7 @@
       \]
     </div>
     <div class="fragment box key">
-      <span class="box-title">Notice</span>
+      <span class="box-title" role="heading" aria-level="4">Notice</span>
       <p>$\mathbf{r}_\theta\times\mathbf{r}_\phi = -3\sin\phi\,\mathbf{r}$ points <strong>inwards</strong> (as in Lecture 8). That is why we use only its length here, and take the outward $\mathbf{n}$ separately on the next slide.</p>
     </div>
     <aside class="notes">Corrected: the j-component was +9 sin²φ sin θ in the original; it is −9 sin²φ sin θ.</aside>
@@ -518,7 +518,7 @@
     \]
     <p>As required</p>
     <div class="fragment box key">
-      <span class="box-title">Sanity check</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity check</span>
       <p>Negative, as the picture predicted ✓. Practise the other side on <strong>Problem Sheet 7 Q5</strong>: compute $\oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$ directly and check that you get the same number.</p>
     </div>
     <aside class="notes">
@@ -540,6 +540,8 @@
 <!-- ===================================================== Connection to Green (vertical stack) -->
 <section>
   <section>
+    <h3 class="sr-only">Connections to Green's theorem in the plane</h3>
+
     <span class="notes-ref">Notes §5.3</span>
     <p class="accent">Stokes' theorem generalises the circulation version of Green's theorem.</p>
     <p>To see this, let us view a planar region $\mathcal{D}$ as a flat surface with $z=0$, and suppose that
@@ -560,6 +562,8 @@
   </section>
 
   <section>
+    <h3 class="sr-only">Connections to Green's theorem in the plane (continued)</h3>
+
     <p>But the integrand in the RHS of Green's theorem is just the $\mathbf{k}$ component of the curl of $\mathbf{F}$, <em>i.e.</em></p>
     \[
     \iint_{\mathcal{D}}\left(\partial F_2/\partial x - \partial F_1/\partial y\right)\,\mathrm{d}x\mathrm{d}y =
@@ -593,7 +597,7 @@
     <tr><td>$\iint_S(\nabla\times\mathbf{F})\cdot\mathbf{n}\,\mathrm{d}\sigma$</td><td>a surface with an edge</td><td>Stokes</td><td>$\oint_{\partial S}\mathbf{F}\cdot\mathrm{d}\mathbf{r}$, or a simpler surface with the same edge</td></tr>
   </table>
   <div class="fragment box key">
-    <span class="box-title">Two clues</span>
+    <span class="box-title" role="heading" aria-level="4">Two clues</span>
     <p><strong>Is there a curl in the question?</strong> Think Stokes. <strong>Is the surface closed?</strong> Think Divergence. Then check orientation: outward $\mathbf{n}$ for Gauss; right-hand rule for Stokes and Green.</p>
   </div>
   <aside class="notes">A good slide to leave up while students start Sheets 7 and 8.</aside>
@@ -602,7 +606,7 @@
 <!-- ===================================================== NEW: quick check 2 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
     <p>$S$ is the whole sphere $x^2+y^2+z^2=1$ with the outward normal, and $\mathbf{F}$ is any smooth vector field. What is $\displaystyle\iint_S(\nabla\times\mathbf{F})\cdot\mathbf{n}\,\mathrm{d}\sigma$?</p>
     <ol class="choices">
       <li>$0$</li>
@@ -626,7 +630,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>$C$ and $\mathbf{n}$ not matched by the right-hand rule: the sign flips.</li>
         <li>Forgetting the chain rule in $\mathrm{d}\mathbf{r}/\mathrm{d}t$, e.g. writing $-\sin t$ for $\frac{\mathrm{d}}{\mathrm{d}t}(3\cos t)$.</li>
@@ -636,7 +640,7 @@
       </ul>
     </div>
     <div class="box theorem">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Does $\mathbf{F}$ mostly go with $C$ or against it? That predicts the sign.</li>
         <li>Try a flat surface with the same edge: often the curl is simple there.</li>
@@ -686,6 +690,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas
@@ -853,6 +858,20 @@
 	    top.addEventListener('pointerdown', function (e) { dragging = true; moveTo(e); e.preventDefault(); });
 	    window.addEventListener('pointermove', function (e) { if (dragging) moveTo(e); });
 	    window.addEventListener('pointerup', function () { dragging = false; });
+
+	    // keyboard alternative to dragging (accessibility, 2026-12-14): arrows move C, +/- change the radius.
+	    // stopPropagation keeps these keys from also changing slide while the map has focus.
+	    wrap.addEventListener('keydown', function (e) {
+	      var dx = 0.04 * (X1 - X0), dy = 0.04 * (Y1 - Y0), k = e.key;
+	      if (k === 'ArrowLeft') state.cx = Math.max(X0, state.cx - dx);
+	      else if (k === 'ArrowRight') state.cx = Math.min(X1, state.cx + dx);
+	      else if (k === 'ArrowUp') state.cy = Math.min(Y1, state.cy + dy);
+	      else if (k === 'ArrowDown') state.cy = Math.max(Y0, state.cy - dy);
+	      else if (k === '+' || k === '=') { slider.value = Math.min(+slider.max, +slider.value + 3); state.R = slider.value / 100; }
+	      else if (k === '-' || k === '_') { slider.value = Math.max(+slider.min, +slider.value - 3); state.R = slider.value / 100; }
+	      else return;
+	      e.preventDefault(); e.stopPropagation(); update();
+	    });
 
 	    // particles
 	    var P = [], N = 1300;

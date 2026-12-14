@@ -81,7 +81,7 @@
     <h3>Vector fields</h3>
     <p>A <strong>vector field</strong> is a function associating a vector to each point in a region of space</p>
     <div class="box example">
-      <span class="box-title">Example 3.1</span>
+      <span class="box-title" role="heading" aria-level="4">Example 3.1</span>
       <p>Examples of vector fields include</p>
       <div class="cols even">
         <figure>
@@ -105,7 +105,7 @@
     <h3>How to sketch a planar vector field</h3>
     <div class="cols even">
       <div class="box key">
-        <span class="box-title">Recipe</span>
+        <span class="box-title" role="heading" aria-level="4">Recipe</span>
         <ol>
           <li>Pick a grid of points, including some on the axes.</li>
           <li>At each point compute $\mathbf v(x,y)$ and draw a <strong>short</strong> arrow in that direction, starting at the point.</li>
@@ -131,7 +131,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 3.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 3.2</span>
       <p>Sketch the planar vector fields
       (i) $\mathbf{v}(x,y) =x^2\mathbf{i}+y^2\mathbf{j}$ and
       (ii) $\mathbf{v}(x,y) =\dfrac{-y\mathbf{i}+x\mathbf{j}}{x^2+y^2}$</p>
@@ -164,7 +164,7 @@
       \phi(\mathbf{r}) = \phi(x,y,z),\qquad (x,y,z)\in S\subset\mathbb{R}^3
     \]
     <div class="box definition">
-      <span class="box-title">Definition 3.1 (gradient)</span>
+      <span class="box-title" role="heading" aria-level="3">Definition 3.1 (gradient)</span>
       <p>The <strong>gradient</strong> of the scalar field $\phi$, denoted $\nabla\phi$, is the vector function composed of the partial
       derivatives of $\phi$, <em>i.e.</em></p>
       \[
@@ -181,7 +181,7 @@
     <div class="cols wide-left">
       <div>
         <div class="box example">
-          <span class="box-title">Example 3.3</span>
+          <span class="box-title" role="heading" aria-level="3">Example 3.3</span>
           <p>Find the directions in which $f(x,y)=x^2/2+y^2/2$ (a) increases most rapidly and (b) decreases most rapidly
           at the point $(1,1)$</p>
         </div>
@@ -221,7 +221,7 @@
     <span class="notes-ref">Notes §3.1</span>
     <p>We can use the gradient to find the tangent to a <em>level curve</em></p>
     <div class="box definition">
-      <span class="box-title">Definition 3.2 (level curves)</span>
+      <span class="box-title" role="heading" aria-level="3">Definition 3.2 (level curves)</span>
       <p>The set of points in the plane where a function $f(x,y)$ has a constant value, $f(x,y) = c$, is called a <strong>level curve</strong> of $f$</p>
     </div>
     <p class="fragment">The set of all points $(x, y, f(x,y))$ in space, for $(x, y)$ in the domain of $f$, is called the graph of $f$; it
@@ -229,7 +229,7 @@
     <p class="fragment accent">The above idea can be extended to obtain level surfaces (<em>i.e.</em> $f(x,y,z)=c$)</p>
     <p class="fragment"><strong>Importantly, $\nabla f$ evaluated at $(x,y)$ is normal to the level curve through $(x,y)$</strong></p>
     <div class="box key fragment">
-      <span class="box-title">Why?</span>
+      <span class="box-title" role="heading" aria-level="3">Why?</span>
       <p>Move along the level curve: $\mathbf r(t)$ with $f(\mathbf r(t)) = c$. By the chain rule
       $\dfrac{\mathrm d}{\mathrm dt}f(\mathbf r(t)) = \nabla f\cdot\mathbf r'(t) = 0$, so $\nabla f$ is perpendicular to the tangent $\mathbf r'(t)$.</p>
     </div>
@@ -237,7 +237,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 3.4</span>
+      <span class="box-title" role="heading" aria-level="3">Example 3.4</span>
       <p>The figure shows the graph of the surface $z = x^2+y^2$ along with level curves for $z=0.5, 1, \ldots, 4$</p>
     </div>
     <figure>
@@ -248,7 +248,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 3.5</span>
+      <span class="box-title" role="heading" aria-level="3">Example 3.5</span>
       <p>Graph $f(x,y)=100-x^2-y^2$ and plot the level curves $f(x,y)=0$ and $f(x,y)=75$</p>
     </div>
     <span class="solution-label">Solution</span>
@@ -271,7 +271,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 3.6</span>
+      <span class="box-title" role="heading" aria-level="3">Example 3.6</span>
       <p>Find the tangent plane and normal line of the surface $f(x,y,z) = x^2+y^2+z-9=0$ at $P_0(1,2,4)$</p>
     </div>
     <span class="solution-label">Solution</span>
@@ -295,7 +295,7 @@
 <!-- ===================================================== Divergence -->
 <section class="dense">
   <div class="box definition">
-    <span class="box-title">Definition 3.3 (divergence)</span>
+    <span class="box-title" role="heading" aria-level="3">Definition 3.3 (divergence)</span>
     <p>The <strong>divergence</strong> or <strong>flux density</strong> of a vector field $\mathbf{F} = M(x,y)\mathbf{i}+N(x,y)\mathbf{j}$
     at the point $(x,y)$ is</p>
     \[ \nabla\cdot\mathbf{F} = \frac{\partial M}{\partial x} + \frac{\partial N}{\partial y} \]
@@ -313,7 +313,7 @@
 <section>
   <section>
     <div class="box definition">
-      <span class="box-title">Definition 3.4 (2D curl)</span>
+      <span class="box-title" role="heading" aria-level="3">Definition 3.4 (2D curl)</span>
       <p>The <strong>curl</strong> or <strong>circulation density</strong> of a vector field $\mathbf{F}=M(x,y)\mathbf{i}+N(x,y)\mathbf{j}$ at
       the point $(x, y)$ is the scalar</p>
       \[ (\nabla\times\mathbf{F})\cdot\mathbf k = \frac{\partial N}{\partial x} - \frac{\partial M}{\partial y} \]
@@ -330,7 +330,7 @@
     <p>The curl is a vector quantity in 3D that points along the axis of rotation, with magnitude
     corresponding to the strength of rotation.</p>
     <div class="box definition">
-      <span class="box-title">Definition 3.5 (3D curl)</span>
+      <span class="box-title" role="heading" aria-level="3">Definition 3.5 (3D curl)</span>
       <p>The <strong>curl</strong> of a 3D vector field $\mathbf{F}=M(x,y,z)\mathbf{i}+N(x,y,z)\mathbf{j} + P(x,y,z)\mathbf{k}$ at
       the point $(x, y, z)$ is</p>
       \[
@@ -358,7 +358,7 @@
            alt="Four planar fields. Source (x, y): arrows point outwards, div 2, curl 0. Sink (minus x, minus y): arrows point inwards, div minus 2, curl 0. Rotation (minus y, x): arrows circle anticlockwise, div 0, curl 2k. Shear (y, 0): horizontal arrows pointing right above the axis and left below, div 0, curl minus k.">
     </figure>
     <div class="box key fragment">
-      <span class="box-title">The surprise: shear</span>
+      <span class="box-title" role="heading" aria-level="4">The surprise: shear</span>
       <p>$\mathbf F=(y,0)$ has straight-line arrows, yet its curl is $-\mathbf k$. A paddle wheel in it is pushed harder at the top than at the bottom,
       so it spins clockwise. Curl is about <strong>local</strong> spinning, not whether the arrows go round in circles.</p>
     </div>
@@ -376,7 +376,7 @@
       </tbody>
     </table>
     <div class="box check fragment">
-      <span class="box-title">Quick check (1 minute)</span>
+      <span class="box-title" role="heading" aria-level="4">Quick check (1 minute)</span>
       <p>Which of these expressions is meaningless? ($\phi$ is a scalar field and $\mathbf F$ a vector field.)</p>
       <ol class="choices">
         <li>$\nabla\cdot(\nabla\phi)$</li>
@@ -404,7 +404,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 3.7</span>
+      <span class="box-title" role="heading" aria-level="3">Example 3.7</span>
       <p>Consider the fields $\phi(x,y,z) = x^2+y^2+z^2$ and $\mathbf{F} = (x, y, z)$. Show that</p>
       \[
         \text{(i) } \nabla\phi = 2\mathbf{r}, \quad \text{(ii) } \nabla^2\phi = 6, \quad \text{(iii) } \nabla\cdot\mathbf{F}=3, \quad \text{(iv) } \nabla\times\mathbf{F}=\mathbf 0
@@ -451,7 +451,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 3.8</span>
+      <span class="box-title" role="heading" aria-level="3">Example 3.8</span>
       <p>Let $\phi(\mathbf{r}) = g(|\mathbf{r}|)$, where $g:\mathbb{R}\to\mathbb{R}$. Show that
       $\displaystyle \nabla \phi = \frac{g'(|\mathbf{r}|)}{|\mathbf{r}|}\,\mathbf{r}$</p>
     </div>
@@ -472,7 +472,7 @@
   <section>
     <h3>Example 3.8: why it is worth having</h3>
     <div class="box key">
-      <span class="box-title">Takeaway: use it as a formula</span>
+      <span class="box-title" role="heading" aria-level="4">Takeaway: use it as a formula</span>
       <ul>
         <li>$g(r)=r^2$: $\ \nabla(r^2) = \dfrac{2r}{r}\mathbf r = 2\mathbf r$, which agrees with Example 3.7(i) ✓.</li>
         <li>$g(r)=r$: $\ \nabla r = \mathbf r/r$, a <strong>unit</strong> vector pointing away from the origin. Distance from the origin grows fastest straight outwards.</li>
@@ -484,7 +484,7 @@
   <!-- NEW: quick check -->
   <section>
     <div class="box check">
-      <span class="box-title">Quick check (2 minutes)</span>
+      <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
       <p>What is the curl of $\mathbf F = (xy,\ yz,\ zx)$?</p>
       <ol class="choices">
         <li>$(-y,\ -z,\ -x)$</li>
@@ -507,7 +507,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Giving a scalar for grad, or a vector for div.</li>
         <li>Writing $\nabla\cdot\phi$ or $\nabla\times\phi$ for a scalar field: neither means anything.</li>
@@ -518,7 +518,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Type check: grad gives a vector, div a scalar, curl a vector.</li>
         <li>$\nabla\times(\nabla\phi)=\mathbf 0$ and $\nabla\cdot(\nabla\times\mathbf F)=0$ always (Sheet 3 Q6).</li>
@@ -569,6 +569,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas

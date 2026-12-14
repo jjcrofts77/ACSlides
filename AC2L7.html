@@ -60,7 +60,7 @@
     <p>where $f^{(n)}(x_0)$ is the $n$th derivative of $f$ at $x_0$.</p>
     <p class="fragment accent">The <em>Maclaurin series</em> is the expansion about $x_0=0$.</p>
     <div class="fragment box key">
-      <span class="box-title">Well-known series</span>
+      <span class="box-title" role="heading" aria-level="4">Well-known series</span>
       \[ \begin{align*}
         \sin x &=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots &
         e^x &= 1 + x +\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\\
@@ -116,7 +116,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 17.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 17.1</span>
       <p>The Taylor series of $f(x)=x^{-1}$ about $x_0=1$ is</p>
       \[ \frac{1}{x} = \sum_{n=0}^\infty \frac{f^{(n)}(1)}{n!}(x-1)^n = 1-(x-1)+(x-1)^2-(x-1)^3+\cdots \]
       <p>since $f^{(n)}(1)=(-1)^n n!$ for $n=0,1,2,\ldots$</p>
@@ -147,7 +147,7 @@
     <h3>Taylor series for complex functions</h3>
     <p>Conveniently, the results from real calculus carry over to complex functions.</p>
     <div class="fragment box theorem">
-      <span class="box-title">Taylor's theorem (complex)</span>
+      <span class="box-title" role="heading" aria-level="4">Taylor's theorem (complex)</span>
       <p>If $f(z)$ is analytic in the disc $|z-z_0| &lt; R$, then for every $z$ in that disc</p>
       \[ f(z) = \sum_{n=0}^\infty a_n(z-z_0)^n, \qquad a_n = \frac{f^{(n)}(z_0)}{n!} \]
     </div>
@@ -195,7 +195,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 17.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 17.2</span>
       <p>Find the Maclaurin series of $f(z)=\dfrac{1}{1-z}$ and its region of convergence.</p>
     </div>
     <div class="cols" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
@@ -222,7 +222,7 @@
     <p>We could also have used the binomial series with $p=-1$:</p>
     \[ \begin{align*} \frac{1}{1-z} = \left(1+(-z)\right)^{-1} &= 1+(-1)(-z)+\frac{(-1)(-2)}{2!}(-z)^2+\frac{(-1)(-2)(-3)}{3!}(-z)^3+\cdots\\ &= 1+z+z^2+z^3+\cdots \end{align*} \]
     <div class="fragment box key">
-      <span class="box-title">Binomial series</span>
+      <span class="box-title" role="heading" aria-level="4">Binomial series</span>
       \[ \left(1+z\right)^{p} =\sum_{k=0}^\infty \binom{p}{k} z^k = 1+pz+\frac{p(p-1)}{2!}z^2+\cdots, \qquad |z|<1 \]
     </div>
     <p class="fragment small">This is also the geometric series $\sum z^n$, which you know sums to $\dfrac{1}{1-z}$ when $|z|<1$.</p>
@@ -232,7 +232,7 @@
 <!-- ===================================================== Ex 17.3 -->
 <section>
   <div class="box example">
-    <span class="box-title">Example 17.3</span>
+    <span class="box-title" role="heading" aria-level="3">Example 17.3</span>
     <p>Let $f(z)=e^z$. Since $f^{(n)}(z)=e^z$, every $f^{(n)}(0)=1$, and</p>
     \[ \answer{e^z = \sum_{n=0}^\infty \frac{z^n}{n!} = 1 + z+ \frac{z^2}{2!}+\frac{z^3}{3!}+\cdots} \]
   </div>
@@ -244,7 +244,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 17.4</span>
+      <span class="box-title" role="heading" aria-level="3">Example 17.4</span>
       <p>Find the Maclaurin series of $f(z) = \dfrac{1}{1+z^2}$.</p>
     </div>
     <div class="fragment">
@@ -265,7 +265,7 @@
     <p>Therefore</p>
     \[ \frac{1}{1+z^2} = f(0) + f'(0)z + \frac{f''(0)}{2!}z^2+ \frac{f'''(0)}{3!}z^3+ \frac{f^{(4)}(0)}{4!}z^4+\cdots = \answer{1 -z^2+z^4-z^6+\cdots} \]
     <div class="fragment box key">
-      <span class="box-title">Much quicker: substitute into a known series</span>
+      <span class="box-title" role="heading" aria-level="4">Much quicker: substitute into a known series</span>
       <p>Replace $z$ by $-z^2$ in $\dfrac{1}{1-z} = 1+z+z^2+\cdots$:</p>
       \[ \frac{1}{1-(-z^2)} = 1+(-z^2)+(-z^2)^2+(-z^2)^3+\cdots = 1-z^2+z^4-\cdots \]
       <p>valid for $|-z^2|<1$, i.e. $|z|<1$, as the poles at $\pm i$ predict.</p>
@@ -278,7 +278,7 @@
   <section>
     <h3>Other useful Taylor series</h3>
     <div class="box key">
-      <span class="box-title">Valid for all $z\in\mathbb{C}$</span>
+      <span class="box-title" role="heading" aria-level="4">Valid for all $z\in\mathbb{C}$</span>
       \[ \begin{align*}
         \cos z &= \sum_{n=0}^\infty (-1)^n\frac{z^{2n}}{(2n)!}= 1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots\\
         \sin z &=\sum_{n=0}^\infty (-1)^n\frac{z^{2n+1}}{(2n+1)!} = z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots\\
@@ -290,7 +290,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 17.5</span>
+      <span class="box-title" role="heading" aria-level="3">Example 17.5</span>
       <p>Use the Taylor series on the previous slide to show that $\cosh z = \frac{1}{2}\left(e^z+e^{-z}\right)$.</p>
     </div>
     <div class="fragment">
@@ -324,7 +324,7 @@
 <!-- ===================================================== NEW: quick checks -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
     <p>(a) What is the radius of convergence of the Taylor series of $f(z)=\dfrac{1}{z-3}$ about $z_0=i$?</p>
     <ol class="choices">
       <li>$3$</li>
@@ -346,7 +346,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Measuring the radius from $0$ instead of from the centre $z_0$.</li>
         <li>Forgetting complex singularities: $1/(1+z^2)$ has radius $1$, not $\infty$.</li>
@@ -356,7 +356,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Put $z=z_0$: the series should give $f(z_0)$.</li>
         <li>Even functions ($\cos$, $\cosh$, $1/(1+z^2)$) have only even powers; odd functions only odd powers.</li>
@@ -406,6 +406,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

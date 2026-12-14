@@ -56,7 +56,7 @@
     <h3>Analytic functions: from $u$ to $f$</h3>
     <p class="accent">We can use the CR equations to find an analytic function from either its real part $u$ or its imaginary part $v$.</p>
     <div class="fragment box example">
-      <span class="box-title">Example 13.1</span>
+      <span class="box-title" role="heading" aria-level="4">Example 13.1</span>
       <p>Determine the analytic function $f(z) = u(x,y)+iv(x,y)$ whose real part is $u(x,y) = x^2-y^2$</p>
     </div>
     <div class="fragment">
@@ -87,7 +87,7 @@
     <h3>A recipe for the harmonic conjugate</h3>
     <div class="cols even" style="align-items:start">
       <div class="box key">
-        <span class="box-title">Given $u$, find $v$</span>
+        <span class="box-title" role="heading" aria-level="4">Given $u$, find $v$</span>
         <ol>
           <li><strong>Check</strong> that $u$ is harmonic: $u_{xx}+u_{yy}=0$. If not, <strong>no</strong> $v$ exists.</li>
           <li>Integrate $v_y = u_x$ with respect to $y$: $\ v = \int u_x\,\mathrm{d}y + \varphi(x)$.</li>
@@ -96,7 +96,7 @@
         </ol>
       </div>
       <div class="fragment box example">
-        <span class="box-title">Example 13.1 by the recipe</span>
+        <span class="box-title" role="heading" aria-level="4">Example 13.1 by the recipe</span>
         <p>1. $u_{xx}+u_{yy} = 2-2 = 0$ ✓</p>
         <p>2. $v = \int 2x\,\mathrm{d}y = 2xy+\varphi(x)$</p>
         <p>3. $v_x = 2y+\varphi'(x) = -u_y = 2y$, so $\varphi'(x) = 0$</p>
@@ -111,7 +111,7 @@
     <h3>Why $u$ must be harmonic</h3>
     <p>Lecture 12: the real and imaginary parts of an analytic function are harmonic. So if $u$ is <strong>not</strong> harmonic, the method must fail. Watch how.</p>
     <div class="box check">
-      <span class="box-title">Try $u = x^2+y^2$ (not harmonic: $u_{xx}+u_{yy}=4$)</span>
+      <span class="box-title" role="heading" aria-level="4">Try $u = x^2+y^2$ (not harmonic: $u_{xx}+u_{yy}=4$)</span>
       <p>$v_y = u_x = 2x$ gives $v = 2xy+\varphi(x)$. Then $v_x = 2y+\varphi'(x)$ must equal $-u_y = -2y$, so</p>
       \[ \varphi'(x) = -4y \]
       <p>impossible: the left side depends only on $x$. There is <strong>no</strong> analytic $f$ with real part $x^2+y^2$.</p>
@@ -143,7 +143,7 @@
 <!-- ===================================================== NEW: quick check 1 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
     <p>Which is a harmonic conjugate of $u = 2xy$?</p>
     <ol class="choices">
       <li>$v = y^2-x^2$</li>
@@ -167,7 +167,7 @@
     \[ x^2-y^2+i\left(2xy +K\right) = z^2+iK \]
     <p>In general this can be a bit tricky.</p>
     <div class="fragment box key">
-      <span class="box-title">Algorithm (for an analytic $f$)</span>
+      <span class="box-title" role="heading" aria-level="4">Algorithm (for an analytic $f$)</span>
       <ol>
         <li>Set $y=0$ in the expression for $f$</li>
         <li>Replace $x$ with $z$ in the resulting expression</li>
@@ -192,7 +192,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 13.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 13.2</span>
       <p>Using the algorithm, write $f = x^2-y^2+i(2xy+K)$ in terms of $z$.</p>
     </div>
     <div class="fragment">
@@ -207,7 +207,7 @@
 
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 13.3</span>
+      <span class="box-title" role="heading" aria-level="3">Example 13.3</span>
       <p>Using the algorithm, write $f = x(1-y)+i\left(\dfrac{x^2-y^2}{2}+y\right)$ in terms of $z$.</p>
     </div>
     <div class="fragment">
@@ -216,7 +216,7 @@
       \[ \answer{f(z) = z+i\frac{z^2}{2}} \]
     </div>
     <div class="fragment box key">
-      <span class="box-title">Check by substituting $z=x+iy$</span>
+      <span class="box-title" role="heading" aria-level="3">Check by substituting $z=x+iy$</span>
       <p>$i\dfrac{z^2}{2} = i\dfrac{x^2-y^2}{2} - xy$, so $z + i\dfrac{z^2}{2} = (x - xy) + i\left(y+\dfrac{x^2-y^2}{2}\right)$ ✓</p>
     </div>
   </section>
@@ -225,7 +225,7 @@
 <!-- ===================================================== NEW: quick check 2 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>The function $f = e^{-y}(\cos x+i\sin x)$ is analytic. Write it in terms of $z$.</p>
     <ol class="choices">
       <li>$e^{iz}$</li>
@@ -274,7 +274,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 13.4</span>
+      <span class="box-title" role="heading" aria-level="3">Example 13.4</span>
       <p>Show that the real and imaginary parts of $f(z)=z^3$ are harmonic.</p>
     </div>
     <div class="fragment">
@@ -307,7 +307,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 13.5</span>
+      <span class="box-title" role="heading" aria-level="3">Example 13.5</span>
       <p>Express the following functions in terms of $z$:</p>
       <p>(1) $\ f_1 = 2x+3+2iy+4i$ &emsp; (2) $\ f_2 = e^{-2x}\left(\cos 2y-i\sin 2y\right)$ &emsp; (3) $\ f_3 = x-iy$</p>
     </div>
@@ -325,7 +325,7 @@
     <h3>Example 13.5 (ctd)</h3>
     <p><strong>(3)</strong> $f_3 = x-iy$. Setting $y=0$ gives $f_3 = x$, and replacing $x$ by $z$ gives $f_3(z) = z$.</p>
     <div class="fragment box check">
-      <span class="box-title">This is wrong!</span>
+      <span class="box-title" role="heading" aria-level="4">This is wrong!</span>
       <p>$f_3 = x-iy = \bar{z}$, not $z$. The method breaks down because $\bar z$ is not analytic (Lecture 12, Example 12.2):
       it fails the CR test, since $u_x = 1 \neq -1 = v_y$.</p>
       <p>The $\bar z$ substitution shows it at once: $x - iy = \dfrac{z+\bar z}{2} - \dfrac{z-\bar z}{2} = \bar z$, and the $\bar z$ survives.</p>
@@ -338,7 +338,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 13.6</span>
+      <span class="box-title" role="heading" aria-level="3">Example 13.6</span>
       <p>If $u(x,y)=x(1-y)$, find $v(x,y)$.</p>
     </div>
     <div class="fragment">
@@ -387,7 +387,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Skipping the harmonic check and "finding" a $v$ for a $u$ that has none.</li>
         <li>Treating the constant of integration as a number: integrating in $y$ gives $+\varphi(x)$, not $+C$.</li>
@@ -398,7 +398,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>$\varphi'(x)$ must not depend on $y$. If it does, recheck.</li>
         <li>Check <strong>both</strong> CR equations with your final $u$ and $v$.</li>
@@ -451,6 +451,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

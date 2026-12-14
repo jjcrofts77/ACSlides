@@ -115,7 +115,7 @@
     <div class="cols wide-left">
       <div>
         <div class="box example">
-          <span class="box-title">Example 6.1</span>
+          <span class="box-title" role="heading" aria-level="3">Example 6.1</span>
           <p>Let $\mathbf{F} = \left(y^2-x^2\right)\mathbf{i}+\left(x^2+y^2\right)\mathbf{j}$
           and let $C$ be the boundary of the region $\mathcal{D}$ in the first quadrant bounded by the triangle
           $y=0$, $x=3$ and $y=x$, oriented counter-clockwise.</p>
@@ -202,11 +202,11 @@
   <section>
     <h3>Example 6.1: what to take away</h3>
     <div class="box theorem">
-      <span class="box-title">Tip: parametrise the easy way, then fix the sign</span>
+      <span class="box-title" role="heading" aria-level="4">Tip: parametrise the easy way, then fix the sign</span>
       <p>$C_3$ runs from $(3,3)$ down to $(0,0)$. It is easier to parametrise $-C_3$ (upwards, $t\in[0,1]$) and use $\int_{C_3} = -\int_{-C_3}$. Each piece of a straight-line path: $\mathbf{r}(t) = A + t(B-A)$, $t\in[0,1]$.</p>
     </div>
     <div class="fragment box key">
-      <span class="box-title">Look ahead</span>
+      <span class="box-title" role="heading" aria-level="4">Look ahead</span>
       <p>The loop integral is $9\neq0$. After today's Theorem 6.1, that tells us at once that $\mathbf{F}$ is <strong>not conservative</strong>.
       In Lecture 7, Green's theorem gives the same $9$ in one line: $\displaystyle\iint_\mathcal{D}(2x-2y)\,\mathrm{d}A = \int_0^3\!\!\int_0^x(2x-2y)\,\mathrm{d}y\,\mathrm{d}x = 9$.</p>
     </div>
@@ -231,7 +231,7 @@
     <h3>Conservative fields</h3>
     <div class="cols wide-left">
       <div class="box definition">
-        <span class="box-title">Definition 6.1</span>
+        <span class="box-title" role="heading" aria-level="4">Definition 6.1</span>
         <p>Let $\mathbf{F}$ be a field defined on an open region $\mathcal{D}$ in space, and suppose for any
         two points $A$ and $B$ the integral</p>
         \[
@@ -255,7 +255,7 @@
   <section>
     <h3>Potential functions</h3>
     <div class="box definition">
-      <span class="box-title">Definition 6.2</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 6.2</span>
       <p>If $\mathbf{F}$ is a field defined on $\mathcal{D}$ and $\mathbf{F} = \nabla f$
       for some scalar function $f$ on $\mathcal{D}$, then $f$ is called a <strong>potential function</strong> for $\mathbf{F}$</p>
     </div>
@@ -283,7 +283,7 @@
       \]
     </div>
     <div class="fragment box key">
-      <span class="box-title">Picture it</span>
+      <span class="box-title" role="heading" aria-level="4">Picture it</span>
       <p>$f$ is a height above a map, and $\nabla f\cdot\mathrm{d}\mathbf{r}$ is the climb on each small step. However you walk, the total climb is the height at the end minus the height at the start.</p>
     </div>
   </section>
@@ -293,7 +293,7 @@
     <p>The result on the previous slide tells us that for a conservative field $\mathbf{F}$ the line integral $\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$
     depends only on the endpoints and not the specific path joining them</p>
     <div class="fragment box theorem">
-      <span class="box-title">Theorem 6.1</span>
+      <span class="box-title" role="heading" aria-level="4">Theorem 6.1</span>
       <p>The following statements are equivalent:</p>
       <ol>
         <li>$\displaystyle \oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} = 0$ around every closed loop in $\mathcal{D}$</li>
@@ -301,7 +301,7 @@
       </ol>
     </div>
     <div class="fragment box key">
-      <span class="box-title">Why (see the picture two slides back)</span>
+      <span class="box-title" role="heading" aria-level="4">Why (see the picture two slides back)</span>
       <p>Going out along $C_1$ and back along $C_2$ reversed is a closed loop, so
       $\oint = \int_{C_1}-\int_{C_2}$. "Every loop gives $0$" is the same as "every pair of paths gives the same answer".</p>
     </div>
@@ -312,7 +312,7 @@
 <section>
   <span class="notes-ref">Notes §4.2.3</span>
   <div class="box example">
-    <span class="box-title">Example 6.2</span>
+    <span class="box-title" role="heading" aria-level="3">Example 6.2</span>
     <p>Find the work done by the conservative field $\mathbf{F} = (yz, xz, xy) = \nabla\left(xyz\right)$
     along any smooth curve $C$ joining $(-1, 3, 9)$ to $(1, 6, -4)$</p>
   </div>
@@ -334,7 +334,7 @@
 <!-- ===================================================== NEW: quick check 1 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>$\mathbf{F} = (y,\ x,\ 2z) = \nabla(xy+z^2)$. What is $\int_C\mathbf{F}\cdot\mathrm{d}\mathbf{r}$ along a wiggly curve $C$ from $(0,0,0)$ to $(1,2,3)$?</p>
     <ol class="choices">
       <li>$11$</li>
@@ -356,7 +356,7 @@
     <span class="notes-ref">Notes §4.2.3</span>
     <h3>Finding potentials for conservative fields</h3>
     <div class="box theorem">
-      <span class="box-title">Component test for conservative fields</span>
+      <span class="box-title" role="heading" aria-level="4">Component test for conservative fields</span>
       <p>Let $\mathbf{F} = (g(x,y,z), h(x,y,z), k(x,y,z))$ be a field on a <strong>simply connected</strong> domain $\mathcal{D}$ (for example all of $\mathbb{R}^3$), then $\mathbf{F}$ is <strong>conservative</strong>
       if and only if</p>
       \[
@@ -393,7 +393,7 @@
           <li class="fragment">But round the unit circle, $\mathbf{r}=(\cos t,\sin t)$: $\mathbf{F}\cdot\mathbf{r}'= \sin^2t+\cos^2t = 1$, so $\displaystyle\oint_C\mathbf{F}\cdot\mathrm{d}\mathbf{r} = 2\pi \neq 0$.</li>
         </ul>
         <div class="fragment box key">
-          <span class="box-title">So: not conservative on the punctured plane</span>
+          <span class="box-title" role="heading" aria-level="4">So: not conservative on the punctured plane</span>
           <p>Curl $=\mathbf{0}$ proves "conservative" only on a domain with <strong>no holes</strong> for a loop to wrap round (simply connected). You will meet this again in Term 2: $\oint\mathrm{d}z/z = 2\pi i$.</p>
         </div>
       </div>
@@ -410,7 +410,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 6.3</span>
+      <span class="box-title" role="heading" aria-level="3">Example 6.3</span>
       <p>Show that $\mathbf{F} = (e^x\cos{y}+yz,\ xz-e^x\sin{y},\ xy+z)$
       is conservative and find a potential function for it</p>
     </div>
@@ -481,13 +481,13 @@
   <section>
     <h3>Example 6.3: what to take away</h3>
     <div class="box key">
-      <span class="box-title">Always check: take the gradient of your answer</span>
+      <span class="box-title" role="heading" aria-level="4">Always check: take the gradient of your answer</span>
       \[
         \nabla\Big(e^x\cos y+xyz+\tfrac{z^2}{2}\Big) = \big(e^x\cos y+yz,\ -e^x\sin y+xz,\ xy+z\big) = \mathbf{F}\ ✓
       \]
     </div>
     <div class="fragment box theorem">
-      <span class="box-title">A quick way to guess $f$ (then check it)</span>
+      <span class="box-title" role="heading" aria-level="4">A quick way to guess $f$ (then check it)</span>
       <p>Integrate each component in its own variable and keep every <strong>different</strong> term once:</p>
       \[
         \int g\,\mathrm{d}x = e^x\cos y + xyz,\qquad \int h\,\mathrm{d}y = xyz + e^x\cos y,\qquad \int k\,\mathrm{d}z = xyz + \tfrac{z^2}{2}
@@ -506,7 +506,7 @@
     <li class="fragment"><strong>No:</strong> parametrise $C$ piece by piece and compute $\int_a^b\mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,\mathrm{d}t$, as in Example 6.1. (For a closed loop in the plane, Lecture 7 gives a shortcut.)</li>
   </ol>
   <div class="fragment box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="4">Quick check (2 minutes)</span>
     <p>Which of these fields on $\mathbb{R}^3$ are conservative? (More than one may be.)</p>
     <ol class="choices">
       <li>$(y,\ x,\ 0)$</li>
@@ -526,7 +526,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Changing the sign of a <em>scalar</em> line integral when the curve is reversed.</li>
         <li>Forgetting $|\mathbf{r}'(t)|$ in $\int f\,\mathrm{d}s$, or putting it into $\int\mathbf{F}\cdot\mathrm{d}\mathbf{r}$.</li>
@@ -537,7 +537,7 @@
       </ul>
     </div>
     <div class="box theorem">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Check a potential by taking its gradient.</li>
         <li>For a conservative field, any closed loop gives $0$.</li>
@@ -592,6 +592,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas

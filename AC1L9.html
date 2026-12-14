@@ -142,7 +142,7 @@
         <td>$\displaystyle\iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V = \iint_S\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}\sigma$</td></tr>
   </table>
   <div class="fragment box key">
-    <span class="box-title">In words</span>
+    <span class="box-title" role="heading" aria-level="4">In words</span>
     <p>Total "source strength" inside $=$ net flow out through the skin. The left side needs a <strong>volume</strong> integral (Lecture 4); the right side is a <strong>flux</strong> integral (Lecture 8).</p>
   </div>
   <aside class="notes">
@@ -156,26 +156,26 @@
   <h3>Green's theorem in the wind</h3>
   <div style="display:grid; grid-template-columns: 730px 1fr; gap: 1.2em; align-items: start;">
     <div>
-      <div class="wx-sim" data-mode="wind"><div class="wx-legend"></div></div>
+      <div class="wx-sim" data-mode="wind" tabindex="0" role="application" aria-label="Interactive map of a model wind field with a low-pressure system L on the left and a high-pressure system H on the right, a jet stream along the top, and moving streaks showing the wind. A circle C can be placed anywhere; the shading shows wind speed or divergence. Use the arrow keys to move the circle C, and plus or minus to change its radius. The two integrals below the map update as C moves."><div class="wx-legend"></div></div>
       <div class="wx-controls">
         <button data-set="wind">wind speed</button>
         <button data-set="div">divergence</button>
         <!-- For the Stokes lecture, uncomment:  <button data-set="curl">curl</button> -->
-        &nbsp;&nbsp; radius <input class="wx-radius" type="range" min="3" max="60" value="30" style="vertical-align:middle">
+        &nbsp;&nbsp; <label>radius <input class="wx-radius" type="range" min="3" max="60" value="30" style="vertical-align:middle"></label>
       </div>
-      <div class="wx-readout" data-show="flux">
+      <div class="wx-readout" aria-live="polite" data-show="flux">
         $\oint_C\mathbf{F}\cdot\mathbf{n}\,\mathrm{d}s=$ <b class="wx-line"></b>
         &nbsp;&nbsp;
         $\iint_\mathcal{R}\nabla\cdot\mathbf{F}\,\mathrm{d}x\mathrm{d}y=$ <b class="wx-area"></b>
       </div>
-      <div class="wx-readout" data-show="circ" style="display:none">
+      <div class="wx-readout" aria-live="polite" data-show="circ" style="display:none">
         $\oint_C\mathbf{F}\cdot\mathbf{T}\,\mathrm{d}s=$ <b class="wx-line"></b>
         &nbsp;&nbsp;
         $\iint_\mathcal{R}(\nabla\times\mathbf{F})\cdot\mathbf{k}\,\mathrm{d}x\mathrm{d}y=$ <b class="wx-area"></b>
       </div>
     </div>
     <div class="box check small">
-      <span class="box-title">Try this</span>
+      <span class="box-title" role="heading" aria-level="4">Try this</span>
       <ol>
         <li>Put $C$ on the low. Is the net flux <strong>in</strong> or <strong>out</strong>? Guess, then switch on divergence.</li>
         <li>Move $C$ to the high, then to an empty patch.</li>
@@ -207,7 +207,7 @@
          alt="Three small balls. Left: arrows point outward all round, a source with positive divergence. Middle: arrows point inward, a sink with negative divergence. Right: arrows pass straight through, as much in as out, zero divergence.">
   </figure>
   <div class="fragment box key">
-    <span class="box-title">Divergence is outflow per unit volume</span>
+    <span class="box-title" role="heading" aria-level="4">Divergence is outflow per unit volume</span>
     <p>For a tiny ball $B_\varepsilon$ around a point $P$:
     $\displaystyle\quad \nabla\cdot\mathbf{F}(P) \approx \frac{\text{flux out of } B_\varepsilon}{\text{volume of } B_\varepsilon}$,
     with equality in the limit $\varepsilon\to0$.</p>
@@ -252,7 +252,7 @@
         <figcaption>Gauss in 1840, painted by Christian Albrecht Jensen (public domain, via Wikimedia Commons)</figcaption>
       </figure>
       <div class="box key links">
-        <span class="box-title">Find out more</span>
+        <span class="box-title" role="heading" aria-level="4">Find out more</span>
         <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/" target="_blank" rel="noopener">MacTutor biography of Gauss</a></p>
         <p><a href="https://en.wikipedia.org/wiki/Divergence_theorem#History" target="_blank" rel="noopener">History of the divergence theorem</a></p>
       </div>
@@ -269,7 +269,7 @@
 <section>
   <span class="notes-ref">Notes §5.2</span>
   <div class="box theorem">
-    <span class="box-title">Theorem 9.1 (Gauss's Divergence Theorem)</span>
+    <span class="box-title" role="heading" aria-level="3">Theorem 9.1 (Gauss's Divergence Theorem)</span>
     <p>The flux of a vector field</p>
     \[
       \mathbf{F} = M(x,y,z)\mathbf{i}+N(x,y,z)\mathbf{j}+P(x,y,z)\mathbf{k}
@@ -295,7 +295,7 @@
   <h3>Before you use it: three checks</h3>
   <div class="cols wide-left">
     <div class="box key">
-      <span class="box-title">Checklist</span>
+      <span class="box-title" role="heading" aria-level="4">Checklist</span>
       <ol>
         <li class="fragment"><strong>Is $S$ closed?</strong> It must enclose a solid $\mathcal{D}$ completely: a sphere or a cube's surface, not a hemisphere on its own. If not, close it first (see later).</li>
         <li class="fragment"><strong>Is $\mathbf{n}$ outward?</strong> The theorem gives the <em>outward</em> flux. If the question wants inward, change the sign.</li>
@@ -319,7 +319,7 @@
 <!-- ===================================================== NEW: quick check 1 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>Which of these surfaces can you use the Divergence Theorem on <strong>directly</strong>?</p>
     <ol class="choices">
       <li>The hemisphere $x^2+y^2+z^2=1$, $z\ge0$</li>
@@ -357,7 +357,7 @@
     </figure>
   </div>
   <div class="fragment box key">
-    <span class="box-title">For our box</span>
+    <span class="box-title" role="heading" aria-level="4">For our box</span>
     <p>No air passes through the ground, so flux in through the sides $=$ flux out through the lid.
     The air that converges at the surface has to <strong>rise</strong>. Rising air cools and its water vapour condenses: that is why lows bring cloud and rain.</p>
   </div>
@@ -395,7 +395,7 @@
     <span class="notes-ref">Notes §5.2</span>
     <div class="cols wide-left">
       <div class="box example">
-        <span class="box-title">Example 9.1</span>
+        <span class="box-title" role="heading" aria-level="3">Example 9.1</span>
         <p>Find the flux of $\mathbf{F} = xy\mathbf{i}+yz\mathbf{j}+xz\mathbf{k}$
         outward through the surface of the cube cut from the first octant by the planes $x=1$, $y=1$ and $z=1$</p>
       </div>
@@ -434,7 +434,7 @@
     \]
     <p class="fragment accent">This is considerably less work than computing six surface integrals!</p>
     <div class="fragment box key">
-      <span class="box-title">What does it mean?</span>
+      <span class="box-title" role="heading" aria-level="4">What does it mean?</span>
       <p>The flux is positive, so the cube is a net <strong>source</strong>. That fits, because $\nabla\cdot\mathbf{F}=x+y+z\geq 0$ everywhere inside it, and it is largest at the corner $(1,1,1)$.</p>
     </div>
   </section>
@@ -451,7 +451,7 @@
       <tr><td colspan="3"><strong>Total</strong></td><td>$\tfrac32$ ✓</td></tr>
     </table>
     <div class="fragment box theorem">
-      <span class="box-title">Tip: use symmetry</span>
+      <span class="box-title" role="heading" aria-level="4">Tip: use symmetry</span>
       <p>By symmetry $\iiint x\,\mathrm{d}V = \iiint y\,\mathrm{d}V = \iiint z\,\mathrm{d}V = \tfrac12$ over the unit cube, so $\iiint(x+y+z)\,\mathrm{d}V = \tfrac32$ in one line.</p>
     </div>
     <aside class="notes">
@@ -472,7 +472,7 @@
     <tr><td>a ball, or part of one</td><td>$x=r\sin\phi\cos\theta,\ y=r\sin\phi\sin\theta,\ z=r\cos\phi$</td><td>$r^2\sin\phi\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\phi$</td></tr>
   </table>
   <div class="fragment box key">
-    <span class="box-title">Remember</span>
+    <span class="box-title" role="heading" aria-level="4">Remember</span>
     <p>$\phi$ is measured down from the $z$-axis, so a whole ball has $0\le\phi\le\pi$, and the top half has $0\le\phi\le\pi/2$. The factor $r$ or $r^2\sin\phi$ is $|\det J|$ from Lecture 4: never leave it out.</p>
   </div>
 </section>
@@ -483,7 +483,7 @@
     <span class="notes-ref">Notes §5.2</span>
     <div class="cols wide-left">
       <div class="box example">
-        <span class="box-title">Example 9.2</span>
+        <span class="box-title" role="heading" aria-level="3">Example 9.2</span>
         <p>Use the Divergence Theorem to find the outward normal flux of
         $\mathbf{F} = x^2\mathbf{i}-2xy\mathbf{j}+3xz\mathbf{k}$
         across the boundary of the region $\mathcal{D}$ cut from the first octant by the sphere
@@ -561,7 +561,7 @@
       <p class="accent">(Exercise to show this ...)</p>
     </div>
     <div class="fragment box theorem">
-      <span class="box-title">Tip: don't panic about the sign</span>
+      <span class="box-title" role="heading" aria-level="4">Tip: don't panic about the sign</span>
       <p>With the columns in the order $(r,\theta,\phi)$ you will find $\det J = -r^2\sin\phi$. Swapping two columns only changes the sign, and $\mathrm{d}V$ uses the <strong>absolute value</strong>: $\mathrm{d}V = r^2\sin\phi\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\phi$. Since $0\le\phi\le\pi$, $\sin\phi\ge0$.</p>
     </div>
     <aside class="notes">
@@ -595,7 +595,7 @@
   <section>
     <h3>Example 9.2: what to take away</h3>
     <div class="box theorem">
-      <span class="box-title">Shortcut: the integral separates</span>
+      <span class="box-title" role="heading" aria-level="4">Shortcut: the integral separates</span>
       <p>The limits are constants and the integrand is a product of a function of $r$, of $\theta$ and of $\phi$, so</p>
       \[
         \begin{align*}
@@ -606,7 +606,7 @@
       \]
     </div>
     <div class="fragment box key">
-      <span class="box-title">Sanity check: the sign</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity check: the sign</span>
       <p>$\nabla\cdot\mathbf{F}=3x\ge0$ throughout $\mathcal{D}$, so the outward flux must be positive ✓. On the three flat faces $\mathbf{F}\cdot\mathbf{n}$ is $-x^2$, $2xy$ or $-3xz$, which vanish there, so all $3\pi$ leaves through the curved face.</p>
     </div>
   </section>
@@ -632,7 +632,7 @@
     </figure>
   </div>
   <div class="fragment box key">
-    <span class="box-title">Recipe</span>
+    <span class="box-title" role="heading" aria-level="4">Recipe</span>
     <p>Flux through open $S$ $=$ $\iiint_\mathcal{D}\nabla\cdot\mathbf{F}\,\mathrm{d}V$ $-$ flux through the pieces you added. Choose added pieces that are flat, so $\mathbf{n}$ is constant.</p>
   </div>
   <aside class="notes">
@@ -644,7 +644,7 @@
 <!-- ===================================================== NEW: quick check 2 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
     <p>What is the outward flux of $\mathbf{F} = x\mathbf{i}+y\mathbf{j}+z\mathbf{k}$ through the sphere $x^2+y^2+z^2=4$?</p>
     <ol class="choices">
       <li>$16\pi$</li>
@@ -668,7 +668,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Using the theorem on a surface that is not closed. Close it, then subtract.</li>
         <li>Getting $\nabla\cdot\mathbf{F}$ wrong: it is $\partial M/\partial x+\partial N/\partial y+\partial P/\partial z$, a <strong>scalar</strong>, not a vector.</li>
@@ -679,7 +679,7 @@
       </ul>
     </div>
     <div class="box theorem">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>The sign of $\nabla\cdot\mathbf{F}$ in $\mathcal{D}$ predicts the sign of the flux.</li>
         <li>Constant divergence $c$: flux $= c\times$ volume.</li>
@@ -732,6 +732,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer; named colour: MathJax reads '#' as a parameter and splits options on commas
@@ -899,6 +900,20 @@
 	    top.addEventListener('pointerdown', function (e) { dragging = true; moveTo(e); e.preventDefault(); });
 	    window.addEventListener('pointermove', function (e) { if (dragging) moveTo(e); });
 	    window.addEventListener('pointerup', function () { dragging = false; });
+
+	    // keyboard alternative to dragging (accessibility, 2026-12-14): arrows move C, +/- change the radius.
+	    // stopPropagation keeps these keys from also changing slide while the map has focus.
+	    wrap.addEventListener('keydown', function (e) {
+	      var dx = 0.04 * (X1 - X0), dy = 0.04 * (Y1 - Y0), k = e.key;
+	      if (k === 'ArrowLeft') state.cx = Math.max(X0, state.cx - dx);
+	      else if (k === 'ArrowRight') state.cx = Math.min(X1, state.cx + dx);
+	      else if (k === 'ArrowUp') state.cy = Math.min(Y1, state.cy + dy);
+	      else if (k === 'ArrowDown') state.cy = Math.max(Y0, state.cy - dy);
+	      else if (k === '+' || k === '=') { slider.value = Math.min(+slider.max, +slider.value + 3); state.R = slider.value / 100; }
+	      else if (k === '-' || k === '_') { slider.value = Math.max(+slider.min, +slider.value - 3); state.R = slider.value / 100; }
+	      else return;
+	      e.preventDefault(); e.stopPropagation(); update();
+	    });
 
 	    // particles
 	    var P = [], N = 1300;

@@ -92,7 +92,7 @@
       </figure>
     </div>
     <div class="fragment box definition">
-      <span class="box-title">Definition 19.1 (residue)</span>
+      <span class="box-title" role="heading" aria-level="4">Definition 19.1 (residue)</span>
       <p>The coefficient $b_1$ in the Laurent series of $f$ about an isolated singularity $z_0$ is the <em>residue</em> of $f$ at $z_0$, written $\mathrm{Res}(f;z_0)$. So $\ \oint_\mathcal{C} f\,\mathrm{d}z = 2\pi i\,\mathrm{Res}(f;z_0)$ for a curve enclosing only $z_0$.</p>
     </div>
     <aside class="notes">Definition reworded: the original defined the residue as "the non-zero part of the integral"; it is b1, and the integral is 2 pi i times it.</aside>
@@ -103,7 +103,7 @@
 <section>
   <h3>The residue theorem</h3>
   <div class="box theorem">
-    <span class="box-title">Theorem 19.1 (Residue theorem)</span>
+    <span class="box-title" role="heading" aria-level="4">Theorem 19.1 (Residue theorem)</span>
     <p>If $f(z)$ is analytic on and inside the positively oriented simple closed path $\mathcal{C}$, except at finitely many isolated singularities $z_1, z_2, \ldots, z_m$ inside $\mathcal{C}$, then</p>
     \[ \oint_\mathcal{C} f(z)\,\mathrm{d}z = 2\pi i\sum_{k=1}^m \mathrm{Res}(f;z_k) \]
   </div>
@@ -129,7 +129,7 @@
   <section>
     <span class="notes-ref">Notes II §6.0.2</span>
     <div class="box example">
-      <span class="box-title">Example 19.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 19.1</span>
       <p>Find the singularities and corresponding residues of $\displaystyle f(z) = \frac{z^2+5z+3}{(z-1)(z+2)^2}$.</p>
     </div>
     <div class="fragment">
@@ -193,12 +193,12 @@
   <section>
     <h3>One more shortcut: $p/q'$</h3>
     <div class="box key">
-      <span class="box-title">Simple zero of the denominator</span>
+      <span class="box-title" role="heading" aria-level="4">Simple zero of the denominator</span>
       <p>If $f(z) = \dfrac{p(z)}{q(z)}$ with $p$, $q$ analytic at $z_0$, $p(z_0)\neq 0$, and $q$ has a <strong>simple</strong> zero at $z_0$, then</p>
       \[ \answer{\mathrm{Res}(f; z_0) = \frac{p(z_0)}{q'(z_0)}} \]
     </div>
     <div class="fragment box example">
-      <span class="box-title">Example</span>
+      <span class="box-title" role="heading" aria-level="4">Example</span>
       <p>$f(z) = \dfrac{e^z}{\sin z}$ at $z_0=0$: $\ p = e^z$, $q = \sin z$, $q'(0) = \cos 0 = 1$, so $\ \mathrm{Res}(f;0) = \dfrac{e^0}{1} = 1$.</p>
       <p class="small muted">No need to factorise $q$, which is why this rule is so useful.</p>
     </div>
@@ -225,7 +225,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 19.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 19.2</span>
       <p>Use the results on the previous slides to compute the residues of $\displaystyle f(z) = \frac{z^2+5z+3}{(z-1)(z+2)^2}$, verifying Example 19.1.</p>
     </div>
     <div class="fragment">
@@ -250,7 +250,7 @@
 <!-- ===================================================== NEW: Ex 19.3 -->
 <section>
   <div class="box example">
-    <span class="box-title">Example 19.3 (using the residue theorem)</span>
+    <span class="box-title" role="heading" aria-level="3">Example 19.3 (using the residue theorem)</span>
     <p>For the same $f$, evaluate $\displaystyle\oint_\mathcal{C} f(z)\,\mathrm{d}z$ anticlockwise round (a) $|z|=3$ and (b) $|z+2|=1$.</p>
   </div>
   <div class="fragment">
@@ -267,7 +267,7 @@
 <!-- ===================================================== NEW: quick checks -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (3 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (3 minutes)</span>
     <p>Find: &nbsp; (a) $\mathrm{Res}\left(\dfrac{1}{z^2+4};\,2i\right)$ &nbsp;&nbsp; (b) $\mathrm{Res}\left(\dfrac{e^z}{z^3};\,0\right)$ &nbsp;&nbsp; (c) $\mathrm{Res}\left(e^{1/z};\,0\right)$</p>
     <ol class="choices">
       <li>(a) $-\tfrac{i}{4}$, (b) $\tfrac12$, (c) $1$</li>
@@ -289,7 +289,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Including residues at singularities <strong>outside</strong> $\mathcal{C}$.</li>
         <li>Using the simple-pole formula at a pole of order $2$ or more (the limit is then infinite).</li>
@@ -299,7 +299,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Draw $\mathcal{C}$, mark every singularity, and tick those inside.</li>
         <li>Check a residue two ways when you can (Examples 19.1 and 19.2).</li>
@@ -349,6 +349,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

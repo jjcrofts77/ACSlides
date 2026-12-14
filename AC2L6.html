@@ -53,7 +53,7 @@
   <section>
     <span class="notes-ref">Notes II §4.0.6</span>
     <div class="box example">
-      <span class="box-title">Example 16.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 16.1</span>
       <p>Evaluate $\oint_\mathcal{C} f(z)\,\mathrm{d}z$ on the unit circle $|z|=1$ (anticlockwise) when</p>
       <p>(1) $\ f(z)=z$ &emsp; (2) $\ f(z)=\bar{z}$ &emsp; (3) $\ f(z) = z^{-n}$ for integer $n$</p>
     </div>
@@ -97,7 +97,7 @@
   <section>
     <h3>The one integral to remember</h3>
     <div class="box key">
-      <span class="box-title">Powers of $z$ round the unit circle (or any simple closed curve round $0$)</span>
+      <span class="box-title" role="heading" aria-level="4">Powers of $z$ round the unit circle (or any simple closed curve round $0$)</span>
       \[ \answer{\oint_\mathcal{C} z^{m}\,\mathrm{d}z = \begin{cases} 2\pi i & m=-1\\[1mm] 0 & m\neq-1 \end{cases}} \]
     </div>
     <ul>
@@ -112,7 +112,7 @@
 <!-- ===================================================== NEW: quick check 1 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>Evaluate $\displaystyle\oint_{|z|=1}\left(z^2 + \frac{3}{z} + \frac{1}{z^2}\right)\mathrm{d}z$, anticlockwise.</p>
     <ol class="choices">
       <li>$0$</li>
@@ -142,7 +142,7 @@
   <section>
     <span class="notes-ref">Notes II §4.0.7</span>
     <div class="box theorem">
-      <span class="box-title">Theorem 16.1 (Annulus theorem)</span>
+      <span class="box-title" role="heading" aria-level="3">Theorem 16.1 (Annulus theorem)</span>
       <p>Let $\mathcal{C}_2$ lie inside $\mathcal{C}_1$, both simple closed paths traversed in the <strong>same direction</strong>.
       If $f(z)$ is analytic on the closed annulus between them (including both curves), then</p>
       \[ \oint_{\mathcal{C}_1} f(z)\,\mathrm{d}z = \oint_{\mathcal{C}_2} f(z)\,\mathrm{d}z \]
@@ -231,7 +231,7 @@
 
   <section>
     <div class="box theorem">
-      <span class="box-title">Theorem 16.2 (Multiple annulus theorem)</span>
+      <span class="box-title" role="heading" aria-level="3">Theorem 16.2 (Multiple annulus theorem)</span>
       <p>If $f(z)$ is analytic on the closed domain $\mathcal{D}$, which is bounded by the curve $\mathcal{C}$ and contains $n$ holes bounded by the curves $\mathcal{C}_1, \mathcal{C}_2,\ldots, \mathcal{C}_n$, then</p>
       \[ \oint_{\mathcal{C}} f\,\mathrm{d}z = \oint_{\mathcal{C}_1} f\,\mathrm{d}z +\oint_{\mathcal{C}_2} f\,\mathrm{d}z+\cdots +\oint_{\mathcal{C}_n} f\,\mathrm{d}z \]
       <p>provided all the paths are traversed in the same direction.</p>
@@ -245,7 +245,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 16.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 16.2</span>
       <p>Compute $\displaystyle\oint_\mathcal{C}\left(\frac{3}{z+1}+\frac{4}{z-2i}\right)\mathrm{d}z$, where $\mathcal{C}$ is the circle $|z|=4$, anticlockwise.</p>
     </div>
     <div class="cols" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
@@ -293,7 +293,7 @@
 <!-- ===================================================== NEW: quick check 2 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
     <p>Evaluate $\displaystyle\oint_{\mathcal{C}}\left(\frac{1}{z-1}+\frac{5}{z-2}\right)\mathrm{d}z$, where $\mathcal{C}$ is the circle $|z|=\tfrac32$, anticlockwise.</p>
     <ol class="choices">
       <li>$12\pi i$</li>
@@ -313,7 +313,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Counting a singularity that lies <strong>outside</strong> $\mathcal{C}$.</li>
         <li>Small circles that overlap each other or cross $\mathcal{C}$: choose radii small enough.</li>
@@ -323,7 +323,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Sketch $\mathcal{C}$ and every singularity before you start.</li>
         <li>No singularities inside $\mathcal{C}$? The answer is $0$.</li>
@@ -372,6 +372,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

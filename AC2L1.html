@@ -63,17 +63,17 @@
   <div class="cols even">
     <div>
       <div class="box key">
-        <span class="box-title">Lecturer</span>
+        <span class="box-title" role="heading" aria-level="4">Lecturer</span>
         <p>Dr Jonathan Crofts<br>Office: Mary Anne Evans, room 303 (MAE 303)<br>Email: jonathan.crofts@ntu.ac.uk</p>
       </div>
       <div class="box key">
-        <span class="box-title">Office hour</span>
+        <span class="box-title" role="heading" aria-level="4">Office hour</span>
         <p>Monday 9:00–10:00</p>
       </div>
     </div>
     <div>
       <div class="box key">
-        <span class="box-title">Timetable (Thursdays)</span>
+        <span class="box-title" role="heading" aria-level="4">Timetable (Thursdays)</span>
         <p>Lecture: 14:00–15:00<br>Seminars: 15:00–16:00 or 16:00–17:00 (one group each)</p>
         <p class="small muted">Rooms and your seminar group: see your NTU timetable.</p>
       </div>
@@ -204,7 +204,7 @@
         the <strong>principal argument</strong> $\mathrm{Arg}\,z$ is the one in $(-\pi,\pi]$.</p>
       </div>
       <div class="fragment box check">
-        <span class="box-title">Watch the quadrant</span>
+        <span class="box-title" role="heading" aria-level="4">Watch the quadrant</span>
         <p>$\tan\theta = y/x$, but a calculator's $\tan^{-1}(y/x)$ always lies in $(-\pi/2,\pi/2)$: right half-plane only.</p>
         <p>$z=-1+i$: $\tan^{-1}(-1) = -\pi/4$, but $z$ is in the <strong>second</strong> quadrant, so $\mathrm{Arg}\,z = \pi-\pi/4 = 3\pi/4$.</p>
         <p class="small">Always sketch $z$ first, then pick the angle that points there.</p>
@@ -243,7 +243,7 @@
           \[ z^{-1} = \frac{1}{x+iy} = \frac{x-iy}{x^2+y^2} = \frac{\bar z}{|z|^2} \]</li>
       </ul>
       <div class="fragment box example">
-        <span class="box-title">Example 11.1</span>
+        <span class="box-title" role="heading" aria-level="4">Example 11.1</span>
         <p>If $z = 2+i$, then</p>
         \[ z^{-1} = \frac{1}{2+i}\cdot\frac{2-i}{2-i} = \frac{2-i}{5} \]
         <p><strong>Check:</strong> $z\,z^{-1} = \dfrac{(2+i)(2-i)}{5} = \dfrac{4+1}{5} = 1$ ✓</p>
@@ -257,7 +257,7 @@
     <p>$\dfrac{z_1}{z_2} = z_1z_2^{-1}$, so in practice: multiply top and bottom by the conjugate of the bottom.</p>
     \[ \frac{z_1}{z_2} = \frac{(x_1+iy_1)(x_2-iy_2)}{x_2^2+y_2^2} = \frac{x_1x_2+y_1y_2+i(x_2y_1-x_1y_2)}{x_2^2+y_2^2} \]
     <div class="fragment box key">
-      <span class="box-title">Note: no ordering</span>
+      <span class="box-title" role="heading" aria-level="4">Note: no ordering</span>
       <p>Unlike real numbers, complex numbers cannot be ordered: $z_1 \gt z_2$ makes no sense (just as for vectors).
       Real quantities built from them <em>can</em> be compared, e.g. $|z_1|\gt|z_2|$ or $\mathrm{Re}(z_1)\gt\mathrm{Re}(z_2)$.</p>
     </div>
@@ -267,7 +267,7 @@
 <!-- ===================================================== NEW: quick check 1 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>Write $\dfrac{3+i}{1-i}$ in the form $x+iy$.</p>
     <ol class="choices">
       <li>$1+2i$</li>
@@ -290,7 +290,7 @@
     <span class="notes-ref">Notes II §1.1</span>
     <h3>Exponential form and Euler's formula</h3>
     <div class="box theorem">
-      <span class="box-title">Euler's formula</span>
+      <span class="box-title" role="heading" aria-level="4">Euler's formula</span>
       \[ e^{i\theta} = \cos\theta + i\sin\theta \]
       <p>so every complex number can be written $z = r\left(\cos\theta+i\sin\theta\right) = r\,e^{i\theta}$, with $r=|z|$.</p>
     </div>
@@ -332,7 +332,7 @@
         <figcaption>Euler in 1753, pastel by Jakob Emanuel Handmann (Kunstmuseum Basel; public domain)</figcaption>
       </figure>
       <div class="box key links">
-        <span class="box-title">Find out more</span>
+        <span class="box-title" role="heading" aria-level="4">Find out more</span>
         <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Euler/" target="_blank" rel="noopener">MacTutor biography of Leonhard Euler</a></p>
         <p><a href="https://en.wikipedia.org/wiki/Euler%27s_formula" target="_blank" rel="noopener">Wikipedia: Euler's formula</a></p>
       </div>
@@ -371,14 +371,14 @@
   <section class="dense">
     <h3>De Moivre's theorem</h3>
     <div class="box theorem">
-      <span class="box-title">De Moivre's theorem</span>
+      <span class="box-title" role="heading" aria-level="4">De Moivre's theorem</span>
       <p>For every integer $n$,</p>
       \[ \left(\cos\theta+i\sin\theta\right)^n = \cos n\theta + i\sin n\theta,
          \qquad\text{equivalently}\qquad \left(r\,e^{i\theta}\right)^n = r^n e^{in\theta} \]
     </div>
     <p>It is the multiplication rule applied $n$ times: the modulus is raised to the power $n$, the argument is multiplied by $n$.</p>
     <div class="fragment box example">
-      <span class="box-title">Using it: a trigonometric identity</span>
+      <span class="box-title" role="heading" aria-level="4">Using it: a trigonometric identity</span>
       <p>Write $c=\cos\theta$, $s=\sin\theta$. Then $\cos3\theta+i\sin3\theta = (c+is)^3 = c^3+3ic^2s-3cs^2-is^3$. Real parts:</p>
       \[ \cos 3\theta = c^3-3cs^2 = c^3-3c(1-c^2) = \answer{4\cos^3\theta-3\cos\theta} \]
     </div>
@@ -411,7 +411,7 @@
         <figcaption>De Moivre in 1736 (artist unknown; public domain)</figcaption>
       </figure>
       <div class="box key links">
-        <span class="box-title">Find out more</span>
+        <span class="box-title" role="heading" aria-level="4">Find out more</span>
         <p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/" target="_blank" rel="noopener">MacTutor biography of Abraham de Moivre</a></p>
         <p><a href="https://en.wikipedia.org/wiki/De_Moivre%27s_formula" target="_blank" rel="noopener">Wikipedia: de Moivre's formula</a></p>
       </div>
@@ -433,7 +433,7 @@
       \[ z_k = \rho^{1/n}\,e^{i(\phi+2\pi k)/n},\qquad k = 0,1,\dots,n-1 \]
       <p>There are exactly $n$ roots, equally spaced round a circle of radius $\rho^{1/n}$.</p>
       <div class="fragment box example">
-        <span class="box-title">Example: $z^3 = 8$</span>
+        <span class="box-title" role="heading" aria-level="4">Example: $z^3 = 8$</span>
         <p>$8 = 8e^{i0}$, so $z_k = 2e^{2\pi ik/3}$: $\ z = 2,\ -1+i\sqrt3,\ -1-i\sqrt3$.
         <br>Check: $|{-1+i\sqrt3}| = 2$ and $3\cdot\tfrac{2\pi}{3} = 2\pi$, so $(-1+i\sqrt3)^3 = 8e^{2\pi i} = 8$ ✓</p>
       </div>
@@ -449,7 +449,7 @@
 <!-- ===================================================== NEW: quick checks 2 and 3 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>What is the principal argument $\mathrm{Arg}\,z \in(-\pi,\pi]$ of $z = -\sqrt3 - i$?</p>
     <ol class="choices">
       <li>$\pi/6$</li>
@@ -466,7 +466,7 @@
 
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>Use de Moivre's theorem to find $(1+i)^8$.</p>
     <ol class="choices">
       <li>$16$</li>
@@ -495,7 +495,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 11.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 11.2</span>
       <p>Compute</p>
       \[ \left|\frac{(1-i)(1+i)^5}{(i+i^2+\dots +i^{21})^{10}}\right| \]
     </div>
@@ -523,7 +523,7 @@
 <!-- ===================================================== Example 11.3 -->
 <section class="dense">
   <div class="box example">
-    <span class="box-title">Example 11.3</span>
+    <span class="box-title" role="heading" aria-level="3">Example 11.3</span>
     <p>Sketch the following regions in the complex plane: &nbsp; (a) $\mathrm{Re}(z)\gt\mathrm{Im}(z)$, &nbsp; (b) $|z-1|\gt2$</p>
   </div>
   <div class="cols" style="grid-template-columns:minmax(0,0.62fr) minmax(0,1.38fr)">
@@ -561,7 +561,7 @@
 <!-- ===================================================== NEW: quick check 4 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>Which set is described by $|z-1| = |z+1|$?</p>
     <ol class="choices">
       <li>The imaginary axis</li>
@@ -582,7 +582,7 @@
   <h3>Common mistakes, and how to catch them</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Taking $\arg z = \tan^{-1}(y/x)$ without checking the quadrant.</li>
         <li>Writing $|z|^2 = z^2$. In fact $|z|^2 = z\bar z$; for $z=i$, $z^2=-1$ but $|z|^2=1$.</li>
@@ -593,7 +593,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Sketch $z$ in the Argand diagram before writing down its argument.</li>
         <li>After dividing, multiply back: $(x+iy)\,z_2$ should give $z_1$.</li>
@@ -642,6 +642,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer

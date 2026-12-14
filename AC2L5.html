@@ -63,11 +63,11 @@
     <p>joining $z_1=z(a)$ to $z_2=z(b)$. Two important examples (Lecture 12's toolkit):</p>
     <div class="cols even">
       <div class="fragment box key">
-        <span class="box-title">Straight line from $z_1$ to $z_2$</span>
+        <span class="box-title" role="heading" aria-level="4">Straight line from $z_1$ to $z_2$</span>
         \[ z(t) = (1-t)z_1 + tz_2, \quad t\in[0,1] \]
       </div>
       <div class="fragment box key">
-        <span class="box-title">The unit circle, anticlockwise</span>
+        <span class="box-title" role="heading" aria-level="4">The unit circle, anticlockwise</span>
         \[ z(t) = \cos t+i\sin t = e^{it}, \quad t\in[0, 2\pi] \]
       </div>
     </div>
@@ -93,7 +93,7 @@
   <section>
     <h3>Fundamental theorem of contour integration</h3>
     <div class="box theorem">
-      <span class="box-title">Theorem 15.1 (FTCI)</span>
+      <span class="box-title" role="heading" aria-level="4">Theorem 15.1 (FTCI)</span>
       <p>If $f$ is continuous and has an antiderivative $F$ (so $F'=f$) on a domain containing the path $\mathcal{C}$ from $z_1$ to $z_2$, then</p>
       \[ \int_\mathcal{C}f(z)\,\mathrm{d}z = F(z_2)-F(z_1) \]
     </div>
@@ -117,7 +117,7 @@
     </div>
     <p class="fragment accent"><strong>So integrals of functions with an antiderivative are path independent.</strong></p>
     <div class="fragment box check">
-      <span class="box-title">Careful</span>
+      <span class="box-title" role="heading" aria-level="4">Careful</span>
       <p>"Analytic" is not enough on its own. $1/z$ is analytic everywhere except $0$, yet in Example 15.2 its integral round the unit circle is $2\pi i\neq 0$:
       it has no antiderivative on any domain containing a curve round $0$.</p>
     </div>
@@ -129,7 +129,7 @@
 <!-- ===================================================== NEW: quick check 1 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (1 minute)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (1 minute)</span>
     <p>Find $\displaystyle\int_\mathcal{C} z\,\mathrm{d}z$, where $\mathcal{C}$ is <em>any</em> path from $0$ to $i$.</p>
     <ol class="choices">
       <li>$-\tfrac12$</li>
@@ -149,7 +149,7 @@
   <section>
     <h3>Cauchy's integral theorem</h3>
     <div class="box theorem">
-      <span class="box-title">Theorem 15.2 (Cauchy's integral theorem)</span>
+      <span class="box-title" role="heading" aria-level="4">Theorem 15.2 (Cauchy's integral theorem)</span>
       <p>If $f(z)$ is analytic on and inside a simple closed curve $\mathcal{C}$, then</p>
       \[ \oint_\mathcal{C} f(z)\,\mathrm{d}z = 0 \]
     </div>
@@ -204,7 +204,7 @@
 <section>
   <h3>Contour integration using a path representation</h3>
   <div class="box definition">
-    <span class="box-title">Definition 15.3 (integration via a path)</span>
+    <span class="box-title" role="heading" aria-level="4">Definition 15.3 (integration via a path)</span>
     <p>Let $\mathcal{C}$ be a piecewise smooth path $z(t)$, $t\in[a,b]$, and let $f$ be continuous on $\mathcal{C}$. Then</p>
     \[ \int_\mathcal{C}f(z)\,\mathrm{d}z = \int_a^b f\big(z(t)\big)\,z'(t)\,\mathrm{d}t \]
   </div>
@@ -241,7 +241,7 @@
 <section>
   <section>
     <div class="box example">
-      <span class="box-title">Example 15.1</span>
+      <span class="box-title" role="heading" aria-level="3">Example 15.1</span>
       <p>Compute the integral of $f(z)=z^2$ along the straight line from $z_1=0$ to $z_2=1+i$:</p>
       <p>(1) using the fundamental theorem of contour integration; &nbsp;(2) by parametrising the line segment.</p>
     </div>
@@ -268,7 +268,7 @@
 <section>
   <section class="dense">
     <div class="box example">
-      <span class="box-title">Example 15.2</span>
+      <span class="box-title" role="heading" aria-level="3">Example 15.2</span>
       <p>By integrating $f(z)=1/z$ anticlockwise around the unit circle, show that $\displaystyle\oint_{\mathcal{C}}\frac{\mathrm{d}z}{z} = 2\pi i$.</p>
     </div>
     <div class="fragment">
@@ -328,7 +328,7 @@
   <section>
     <h3>Cauchy's derivative formula</h3>
     <div class="box theorem">
-      <span class="box-title">Theorem 15.4 (Cauchy's derivative formula)</span>
+      <span class="box-title" role="heading" aria-level="4">Theorem 15.4 (Cauchy's derivative formula)</span>
       <p>If $f(z)$ is analytic on and inside a positively oriented simple closed curve $\mathcal{C}$, and $z_0$ is a point inside $\mathcal{C}$, then</p>
       \[ f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint_\mathcal{C}\frac{f(z)}{(z-z_0)^{n+1}}\,\mathrm{d}z \]
     </div>
@@ -355,7 +355,7 @@
   <section>
     <h3>A recipe</h3>
     <div class="box key">
-      <span class="box-title">To evaluate $\displaystyle\oint_\mathcal{C}\frac{f(z)}{(z-z_0)^{n+1}}\,\mathrm{d}z$</span>
+      <span class="box-title" role="heading" aria-level="4">To evaluate $\displaystyle\oint_\mathcal{C}\frac{f(z)}{(z-z_0)^{n+1}}\,\mathrm{d}z$</span>
       <ol>
         <li><strong>Match the form:</strong> identify $f$, $z_0$ and $n$ (the power is $n+1$).</li>
         <li><strong>Check</strong> that $z_0$ lies inside $\mathcal{C}$ (if not, and $f$ is analytic, the answer is $0$).</li>
@@ -367,7 +367,7 @@
 
   <section>
     <div class="box example">
-      <span class="box-title">Example 15.3</span>
+      <span class="box-title" role="heading" aria-level="3">Example 15.3</span>
       <p>Use Cauchy's derivative formula to compute $\displaystyle I = \oint_\mathcal{C}\frac{z^3}{(z-2)^2}\,\mathrm{d}z$, where $\mathcal{C}$ is the circle $|z|=3$.</p>
     </div>
     <div class="fragment">
@@ -385,7 +385,7 @@
 <!-- ===================================================== NEW: quick check 2 -->
 <section>
   <div class="box check">
-    <span class="box-title">Quick check (2 minutes)</span>
+    <span class="box-title" role="heading" aria-level="3">Quick check (2 minutes)</span>
     <p>Evaluate, anticlockwise: &nbsp; (a) $\displaystyle\oint_{|z-i|=1}\frac{z^2}{z-i}\,\mathrm{d}z$ &nbsp;&nbsp; (b) $\displaystyle\oint_{|z|=1}\frac{z^2}{z-3}\,\mathrm{d}z$</p>
     <ol class="choices">
       <li>(a) $-2\pi i$, (b) $0$</li>
@@ -406,7 +406,7 @@
   <h3>Common mistakes</h3>
   <div class="cols even" style="align-items:start">
     <div class="box key">
-      <span class="box-title">Common mistakes</span>
+      <span class="box-title" role="heading" aria-level="4">Common mistakes</span>
       <ul>
         <li>Using Cauchy's theorem when there is a singularity <strong>inside</strong> $\mathcal{C}$ ($\oint \mathrm{d}z/z \neq 0$).</li>
         <li>Using the derivative formula when $z_0$ is <strong>outside</strong> $\mathcal{C}$.</li>
@@ -417,7 +417,7 @@
       </ul>
     </div>
     <div class="box check">
-      <span class="box-title">Sanity checks</span>
+      <span class="box-title" role="heading" aria-level="4">Sanity checks</span>
       <ul>
         <li>Mark every singularity, then draw $\mathcal{C}$: which are inside?</li>
         <li>If $f$ has an antiderivative, every closed contour gives $0$</li>
@@ -466,6 +466,7 @@
     transition: 'fade',
     transitionSpeed: 'fast',
     mathjax3: {
+      mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',   // local copy: works offline
       tex: {
         macros: {
           // boxed final answer
