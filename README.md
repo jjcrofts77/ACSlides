@@ -3,7 +3,7 @@
 Lecture slides for the NTU second-year module **Advanced Calculus**. Term 1 is vector calculus: calculus in several variables and the integral theorems of Green, Gauss and Stokes. Term 2 is complex analysis: calculus of complex functions, from analytic functions to contour integration and residues.
 
 - **Start here:** [all lectures](https://jjcrofts77.github.io/ACSlides/index.html)
-- **Lecture notes:** [Advanced Calculus online notes](https://jjcrofts77.github.io/Advanced-Calculus-MATH20471/intro.html)
+- **Lecture notes:** [Advanced Calculus online notes](https://jjcrofts77.github.io/Advanced-Calculus-MATH20472/intro.html)
 - **Problem sheets, timetable and assessment details:** [NOW](https://now.ntu.ac.uk/)
 
 ## What the module covers
